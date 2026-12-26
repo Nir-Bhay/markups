@@ -4,31 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index,follow">
-  <title>Mermaid Flowcharts in Markdown: A Practical Workflow | Markups</title>
-  <meta name="description" content="Start with the process you want to explain. Learn with an example and compatibility checks.">
+  <title>Mermaid Flowcharts in Markdown: A Practical Workflow | Markups Blog</title>
+  <meta name="description" content="Write Mermaid flowcharts in Markdown: fenced mermaid blocks, node shapes, edge labels, subgraphs, styling, common syntax errors, and renderer support on GitHub and Markups.">
   <link rel="canonical" href="https://markups.dev/blog/mermaid-flowchart-markdown">
   <link rel="stylesheet" href="/css/content-pages.css">
   <link rel="stylesheet" href="/css/editorial.css">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://markups.dev/blog/mermaid-flowchart-markdown">
   <meta property="og:title" content="Mermaid Flowcharts in Markdown: A Practical Workflow">
-  <meta property="og:description" content="Start with the process you want to explain. Learn with an example and compatibility checks.">
+  <meta property="og:description" content="Write Mermaid flowcharts in Markdown: fenced mermaid blocks, node shapes, edge labels, subgraphs, styling, common syntax errors, and renderer support on GitHub and Markups.">
   <meta property="og:image" content="https://markups.dev/image/og-image.png">
   <meta property="og:site_name" content="Markups">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mermaid Flowcharts in Markdown: A Practical Workflow">
-  <meta name="twitter:description" content="Start with the process you want to explain. Learn with an example and compatibility checks.">
+  <meta name="twitter:description" content="Write Mermaid flowcharts in Markdown: fenced mermaid blocks, node shapes, edge labels, subgraphs, styling, common syntax errors, and renderer support on GitHub and Markups.">
   <meta name="twitter:image" content="https://markups.dev/image/og-image.png">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org","@type":"Article",
     "headline":"Mermaid Flowcharts in Markdown: A Practical Workflow",
-    "description":"Start with the process you want to explain. Learn with an example and compatibility checks.",
-    "datePublished":"2026-11-04","dateModified":"2026-11-04",
+    "description":"Write Mermaid flowcharts in Markdown: fenced mermaid blocks, node shapes, edge labels, subgraphs, styling, common syntax errors, and renderer support on GitHub and Markups.",
+    "datePublished":"2026-11-04","dateModified":"2026-12-26",
     "author":{"@type":"Organization","name":"Markups Editorial","url":"https://markups.dev/blog"},
     "publisher":{"@type":"Organization","name":"Markups","url":"https://markups.dev","logo":{"@type":"ImageObject","url":"https://markups.dev/image/og-image.png"}},
     "mainEntityOfPage":"https://markups.dev/blog/mermaid-flowchart-markdown",
-    "articleSection":"Open-source documentation","inLanguage":"en"
+    "articleSection":"Markdown reference","inLanguage":"en"
   }
   </script>
 <link rel="stylesheet" href="/css/journal.css">
@@ -36,13 +36,103 @@
 <body class="journal-article"><a class="skip-editorial" href="#main-content">Skip to content</a><nav class="editorial-nav" aria-label="Site navigation"><a class="editorial-brand" href="/landing"><span>M</span> Markups<span class="journal-label"> / Journal</span></a><div><a href="/blog">Articles</a><a href="/markdown-guide">Markdown guide</a><a href="/blog/markdown-troubleshooting">Troubleshooting</a><a href="/" class="editorial-editor">Open editor ↗</a></div></nav>
   <div class="page-shell editorial-shell">
     <header class="hero">
-      <div class="eyebrow">Markups Blog · Open-source documentation</div>
+      <div class="eyebrow">Markdown reference</div>
       <h1>Mermaid Flowcharts in Markdown: A Practical Workflow</h1>
-      <p class="lede">Start with the process you want to explain. Learn with an example and compatibility checks.</p>
-      <div class="editorial-meta"><span>Markups Editorial</span><span>November 4, 2026</span><span>2 min read</span></div>
+      <p class="lede">Mermaid turns a fenced code block into a diagram. This guide covers the minimum working flowchart, node shapes, edge labels, subgraphs, styling, and the syntax errors that make a diagram fall back to plain text.</p>
+      <div class="editorial-meta"><span>Markups Editorial</span><span>Updated December 26, 2026</span><span>7 min read</span></div>
     </header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Markups</a></li><li><a href="/blog">Blog</a></li></ol></nav><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#section-1">Choose the structure for your readers</a><a href="#section-2">A small example to try</a><a href="#section-3">Check compatibility before sharing</a><a href="#section-4">A practical review checklist</a><a href="#section-5">Primary source and further reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body"><figure class="workflow-figure"><figcaption>A practical mental model</figcaption><ol><li><span>01</span><strong>Inspect the source</strong></li><li><span>02</span><strong>Check the renderer</strong></li><li><span>03</span><strong>Verify the destination</strong></li></ol><p>Each step answers a different question. Verify the final document in its actual destination.</p></figure><h2 id="section-1">Choose the structure for your readers</h2><p>Start with the process you want to explain. Give nodes stable identifiers and readable labels. TD lays out the process vertically; LR switches to a horizontal direction. Label decision branches with the actual conditions.</p><h2 id="section-2">A small example to try</h2><pre><code>flowchart TD
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Markups</a></li><li><a href="/blog">Blog</a></li></ol></nav><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#minimum">A minimal working flowchart</a><a href="#shapes">Node shapes and labels</a><a href="#edges">Edges and edge labels</a><a href="#subgraphs">Subgraphs and styling</a><a href="#errors">Common errors</a><a href="#support">Renderer support and accessibility</a><a href="#sources">Sources and further reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body">
+<p>Mermaid is a diagram extension, not part of Markdown. You write the diagram in a fenced code block whose info string is <code>mermaid</code>, and a renderer that supports Mermaid replaces the block with an SVG. If the destination does not support Mermaid, the same block renders as code, which is a valid fallback but not a diagram.</p>
+
+<h2 id="minimum">A minimal working flowchart</h2>
+<pre><code>```mermaid
+flowchart TD
   A[Draft] --&gt; B{Reviewed?}
   B --&gt;|No| A
-  B --&gt;|Yes| C[Publish]</code></pre><p>Paste this example into the editor and compare the source with its preview. Change one element at a time so you can identify which syntax controls the result.</p><h2 id="section-3">Check compatibility before sharing</h2><p>Place Mermaid syntax inside a fenced code block with the mermaid language marker. The destination needs Mermaid support. If it shows code instead, that does not necessarily mean the syntax is invalid. Include a written explanation for accessibility and readers without diagram support.</p><h2 id="section-4">A practical review checklist</h2><ol><li>Check headings and labels explain the content without extra context.</li><li>Test the example in the destination where people will read it.</li><li>Verify links and relative asset paths after moving the file.</li><li>Inspect exported documents separately from the live preview.</li><li>Keep the editable Markdown original alongside distributed copies.</li></ol><h2 id="section-5">Primary source and further reading</h2><p><a href="https://mermaid.js.org/syntax/flowchart.html">Read the specification or project documentation</a>. Explore the <a href="/markdown-guide">complete Markdown guide</a> and <a href="/seo/compatibility-lab">Compatibility Lab</a>.</p><aside class="editorial-note">Prepared with AI assistance using the linked primary documentation. Examples describe a writing workflow; support depends on the destination renderer and its configuration.</aside><p class="quiet-tool-link">Want to inspect a small example? <a href="/">Try it in a Markdown preview</a>, then verify your publishing destination.</p><p><a href="/blog">All Markdown articles</a></p></article></main></div><script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
+  B --&gt;|Yes| C[Publish]
+```</code></pre>
+<p>The first line declares the diagram type and direction. <code>flowchart TD</code> lays the chart out top to bottom; <code>LR</code> goes left to right, and <code>RL</code> and <code>BT</code> reverse those directions. <code>graph TD</code> is the older alias and still works in most renderers.</p>
+<p>Give every node a stable identifier and a readable label. The identifier (<code>A</code>, <code>B</code>, <code>C</code>) is what edges refer to; the label in brackets is what readers see. Reusing an identifier adds to the same node instead of creating a duplicate.</p>
+
+<h2 id="shapes">Node shapes and labels</h2>
+<p>The bracket style around a label selects the node shape:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Syntax</th><th>Shape</th><th>Typical use</th></tr></thead>
+  <tbody>
+    <tr><td><code>A[Text]</code></td><td>Rectangle</td><td>Process step</td></tr>
+    <tr><td><code>A(Text)</code></td><td>Rounded rectangle</td><td>Start or end step</td></tr>
+    <tr><td><code>A([Text])</code></td><td>Stadium</td><td>Terminal state</td></tr>
+    <tr><td><code>A{Text}</code></td><td>Diamond</td><td>Decision</td></tr>
+    <tr><td><code>A((Text))</code></td><td>Circle</td><td>Connector or event</td></tr>
+    <tr><td><code>A[[Text]]</code></td><td>Subroutine</td><td>Predefined process</td></tr>
+    <tr><td><code>A[(Text)]</code></td><td>Cylinder</td><td>Database or storage</td></tr>
+    <tr><td><code>A{{Text}}</code></td><td>Hexagon</td><td>Preparation</td></tr>
+  </tbody>
+</table></div>
+<p>When a label contains spaces, punctuation, or parentheses, wrap it in double quotes so the parser does not read the characters as shape syntax:</p>
+<pre><code>flowchart LR
+  A["Draft (v1)"] --&gt; B["Review: legal &amp; brand"]
+  B --&gt; C["Publish"]</code></pre>
+
+<h2 id="edges">Edges and edge labels</h2>
+<p>An arrow is written with dashes and a greater-than sign. The line style and arrowhead change with the syntax:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Syntax</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>A --&gt; B</code></td><td>Solid arrow</td></tr>
+    <tr><td><code>A --- B</code></td><td>Solid line without an arrowhead</td></tr>
+    <tr><td><code>A -.-&gt; B</code></td><td>Dotted arrow</td></tr>
+    <tr><td><code>A ==&gt; B</code></td><td>Thick arrow</td></tr>
+    <tr><td><code>A --&gt;|Yes| B</code></td><td>Arrow with a label</td></tr>
+    <tr><td><code>A -- Yes --&gt; B</code></td><td>Arrow with an inline label</td></tr>
+  </tbody>
+</table></div>
+<p>Edges can be chained on one line: <code>A --&gt; B --&gt; C</code>. Label decision branches with the actual condition, not just "yes" and "no", so the diagram still makes sense without the surrounding prose.</p>
+
+<h2 id="subgraphs">Subgraphs and styling</h2>
+<p>Group related nodes in a subgraph to show ownership or phases:</p>
+<pre><code>flowchart LR
+  subgraph Drafting
+    A[Outline] --&gt; B[Write]
+  end
+  subgraph Review
+    C[Edit] --&gt; D[Approve]
+  end
+  B --&gt; C
+  D --&gt; E[Publish]</code></pre>
+<p>For emphasis, define a class and apply it to nodes:</p>
+<pre><code>flowchart TD
+  A[Start] --&gt; B{Ready?}
+  B --&gt;|Yes| C[Ship]
+  classDef done fill:#d1fae5,stroke:#047857,color:#064e3b
+  class C done</code></pre>
+<p>Keep styling minimal. Colors that carry meaning in one theme can disappear in another, and a diagram that depends on color alone is hard to read in print or for color-blind readers.</p>
+
+<h2 id="errors">Common errors</h2>
+<ul>
+  <li><strong>Missing the <code>mermaid</code> info string.</strong> A plain fenced block renders as code even in a renderer that supports diagrams.</li>
+  <li><strong>Unquoted parentheses in a label.</strong> <code>A[Draft (v1)]</code> can be read as shape syntax; use <code>A["Draft (v1)"]</code>.</li>
+  <li><strong>Wrong arrow characters.</strong> <code>-&gt;</code> is not the same as <code>--&gt;</code>; the parser expects the Mermaid arrow syntax.</li>
+  <li><strong>Mixing diagram types.</strong> A flowchart cannot contain sequence-diagram statements such as <code>participant</code>.</li>
+  <li><strong>Relying on a renderer without Mermaid.</strong> If the destination shows the code block, the syntax may be valid and the renderer simply does not support diagrams.</li>
+</ul>
+
+<h2 id="support">Renderer support and accessibility</h2>
+<p>GitHub renders Mermaid code blocks in Markdown files, issues, and pull requests. Markups renders Mermaid in its live preview; the exported PDF is image-based, so the diagram is part of the page image rather than selectable text. Other tools may require a plugin or ignore the block entirely.</p>
+<p>Always include a short written explanation or a table next to the diagram. Readers using screen readers, plain-text views, or a renderer without Mermaid still need the information the diagram conveys. Keep the Mermaid source in the Markdown file so the diagram can be edited later.</p>
+<p>Try the examples in the <a href="/">Markups editor</a> or open the <a href="/seo/examples/mermaid">Mermaid examples page</a> for more diagrams. The <a href="/seo/compatibility-lab">Compatibility Lab</a> includes a Mermaid block in its downloadable test file.</p>
+
+<section class="article-sources"><h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://mermaid.js.org/syntax/flowchart.html">Mermaid documentation: Flowchart syntax</a></li>
+  <li><a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams">GitHub Docs: Creating diagrams</a></li>
+  <li><a href="/seo/examples/mermaid">Markups Mermaid examples</a> and the <a href="/markdown-guide">Markups Markdown guide</a></li>
+  <li><a href="/blog/commonmark-vs-gfm-markdown">CommonMark vs GFM: make Markdown portable</a></li>
+</ul>
+</section>
+<aside class="editorial-note">Prepared with AI assistance using the linked primary documentation. Examples describe a writing workflow; support depends on the destination renderer and its configuration.</aside>
+<p class="quiet-tool-link">Want to inspect a small example? <a href="/">Try it in a Markdown preview</a>, then verify your publishing destination.</p>
+<p><a href="/blog">All Markdown articles</a></p>
+</article></main></div>
+<script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
 </body></html>

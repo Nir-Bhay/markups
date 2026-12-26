@@ -5,25 +5,111 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index,follow">
   <title>Markdown Line Breaks Not Working? Diagnose the Renderer | Markups Blog</title>
-  <meta name="description" content="A newline appears in the source but disappears in the preview. First distinguish a soft break, a hard break and a new paragraph.">
+  <meta name="description" content="A single newline in Markdown is a soft break, and renderers display it differently. Learn hard breaks with two spaces or a backslash, why trailing spaces disappear, and where line breaks need HTML.">
   <link rel="canonical" href="https://markups.dev/blog/markdown-line-breaks-not-working">
   <link rel="stylesheet" href="/css/content-pages.css">
   <link rel="stylesheet" href="/css/editorial.css">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://markups.dev/blog/markdown-line-breaks-not-working">
   <meta property="og:title" content="Markdown Line Breaks Not Working? Diagnose the Renderer">
-  <meta property="og:description" content="A newline appears in the source but disappears in the preview. First distinguish a soft break, a hard break and a new paragraph.">
+  <meta property="og:description" content="A single newline in Markdown is a soft break, and renderers display it differently. Learn hard breaks with two spaces or a backslash, why trailing spaces disappear, and where line breaks need HTML.">
   <meta property="og:image" content="https://markups.dev/image/og-image.png">
   <meta property="og:site_name" content="Markups">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Markdown Line Breaks Not Working? Diagnose the Renderer">
-  <meta name="twitter:description" content="A newline appears in the source but disappears in the preview. First distinguish a soft break, a hard break and a new paragraph.">
+  <meta name="twitter:description" content="A single newline in Markdown is a soft break, and renderers display it differently. Learn hard breaks with two spaces or a backslash, why trailing spaces disappear, and where line breaks need HTML.">
   <meta name="twitter:image" content="https://markups.dev/image/og-image.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Markdown Line Breaks Not Working? Diagnose the Renderer", "description": "A newline appears in the source but disappears in the preview. First distinguish a soft break, a hard break and a new paragraph.", "datePublished": "2026-11-04", "dateModified": "2026-11-04", "author": {"@type": "Organization", "name": "Markups Editorial"}, "mainEntityOfPage": "https://markups.dev/blog/markdown-line-breaks-not-working", "inLanguage": "en"}</script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org","@type":"Article",
+    "headline":"Markdown Line Breaks Not Working? Diagnose the Renderer",
+    "description":"A single newline in Markdown is a soft break, and renderers display it differently. Learn hard breaks with two spaces or a backslash, why trailing spaces disappear, and where line breaks need HTML.",
+    "datePublished":"2026-11-04","dateModified":"2026-12-26",
+    "author":{"@type":"Organization","name":"Markups Editorial","url":"https://markups.dev/blog"},
+    "publisher":{"@type":"Organization","name":"Markups","url":"https://markups.dev","logo":{"@type":"ImageObject","url":"https://markups.dev/image/og-image.png"}},
+    "mainEntityOfPage":"https://markups.dev/blog/markdown-line-breaks-not-working",
+    "articleSection":"Troubleshooting","inLanguage":"en"
+  }
+  </script>
 <link rel="stylesheet" href="/css/journal.css">
 </head>
-<body class="journal-article"><a class="skip-editorial" href="#main-content">Skip to content</a><nav class="editorial-nav" aria-label="Site navigation"><a class="editorial-brand" href="/landing"><span>M</span> Markups<span class="journal-label"> / Journal</span></a><div><a href="/blog">Articles</a><a href="/markdown-guide">Markdown guide</a><a href="/blog/markdown-troubleshooting">Troubleshooting</a><a href="/" class="editorial-editor">Open editor ↗</a></div></nav><div class="page-shell editorial-shell"><header class="hero"><div class="eyebrow">Formatting</div><h1>Markdown Line Breaks Not Working? Diagnose the Renderer</h1><p class="lede">A newline appears in the source but disappears in the preview. First distinguish a soft break, a hard break and a new paragraph.</p><div class="editorial-meta"><span>Markups Editorial</span><span>November 4, 2026</span></div></header><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#section-1">Find the smallest failing example</a><a href="#section-2">Check the destination behavior</a><a href="#section-3">A repeatable debugging sequence</a><a href="#section-4">Keep the repair portable</a><a href="#section-5">When a preview tool helps</a><a href="#section-6">Sources and related reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body"><figure class="workflow-figure"><figcaption>A practical mental model</figcaption><ol><li><span>01</span><strong>Inspect the source</strong></li><li><span>02</span><strong>Check the renderer</strong></li><li><span>03</span><strong>Verify the destination</strong></li></ol><p>Each step answers a different question. Verify the final document in its actual destination.</p></figure><h2 id="section-1">Find the smallest failing example</h2><p>Under CommonMark, a single newline inside a paragraph is a soft break. A renderer can display it as a space. An empty line creates a separate paragraph. For an intentional hard break, use a backslash at the end of a line or two trailing spaces. A visible backslash can be easier to review because formatters sometimes remove trailing whitespace.</p><pre><code>First line\
+<body class="journal-article"><a class="skip-editorial" href="#main-content">Skip to content</a><nav class="editorial-nav" aria-label="Site navigation"><a class="editorial-brand" href="/landing"><span>M</span> Markups<span class="journal-label"> / Journal</span></a><div><a href="/blog">Articles</a><a href="/markdown-guide">Markdown guide</a><a href="/blog/markdown-troubleshooting">Troubleshooting</a><a href="/" class="editorial-editor">Open editor ↗</a></div></nav>
+  <div class="page-shell editorial-shell">
+    <header class="hero">
+      <div class="eyebrow">Troubleshooting</div>
+      <h1>Markdown Line Breaks Not Working? Diagnose the Renderer</h1>
+      <p class="lede">In Markdown, a single newline is a soft break and each renderer decides how to show it. If you need a visible break, use a hard-break syntax that survives formatting and check the destination's settings.</p>
+      <div class="editorial-meta"><span>Markups Editorial</span><span>Updated December 26, 2026</span><span>6 min read</span></div>
+    </header>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Markups</a></li><li><a href="/blog">Blog</a></li></ol></nav><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#soft-hard">Soft break vs hard break</a><a href="#renderers">Why the same source renders differently</a><a href="#trailing-spaces">The invisible trailing-space problem</a><a href="#where-not">Where hard breaks do not work</a><a href="#tables">Line breaks in tables and headings</a><a href="#choose">Which syntax to use</a><a href="#sources">Sources and further reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body">
+<p>If pressing Enter in your Markdown source does not produce a new line in the rendered page, nothing is broken. In CommonMark, a single line ending inside a paragraph is a <strong>soft break</strong>, and the renderer is free to display it as a space or as a line break. A visible break requires a <strong>hard break</strong> or a new paragraph.</p>
+
+<h2 id="soft-hard">Soft break vs hard break</h2>
+<p>CommonMark defines three ways to separate lines of text:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>What you write</th><th>What it means</th><th>Typical rendering</th></tr></thead>
+  <tbody>
+    <tr><td>One newline inside a paragraph</td><td>Soft break</td><td>A space, or a newline depending on the renderer</td></tr>
+    <tr><td>Two or more spaces, then a newline</td><td>Hard break</td><td>A line break (<code>&lt;br&gt;</code>)</td></tr>
+    <tr><td>A backslash, then a newline</td><td>Hard break</td><td>A line break (<code>&lt;br&gt;</code>)</td></tr>
+    <tr><td>A blank line</td><td>New paragraph</td><td>A separate <code>&lt;p&gt;</code> block with spacing</td></tr>
+  </tbody>
+</table></div>
+<p>Here is a paragraph with a backslash hard break after the first line:</p>
+<pre><code>First line\
 Second line
 
-A separate paragraph.</code></pre><h2 id="section-2">Check the destination behavior</h2><p>GitHub repository files and discussion fields do not always use identical newline behavior. Markups enables a parser breaks option, so its preview may differ from a strict CommonMark renderer. Test a saved document in the destination where readers will see it.</p><h2 id="section-3">A repeatable debugging sequence</h2><ol><li>Save the failing source before editing it.</li><li>Remove surrounding content until a few lines reproduce the symptom.</li><li>Compare that sample with the destination documentation.</li><li>Change one thing at a time and check both source and output.</li><li>Restore the surrounding document and inspect the delivered version.</li></ol><p>This separates syntax errors from missing renderer features and inaccessible files. An example that works in one preview can still fail in the final publishing workflow.</p><h2 id="section-4">Keep the repair portable</h2><p>Record any required renderer extensions beside the example. Keep essential meaning in ordinary paragraphs and retain the editable original. Check links, assets and formatting after moving the file. Previewing locally helps diagnose the source; the final check belongs where people will actually read it.</p><h2 id="section-5">When a preview tool helps</h2><p>A side-by-side preview makes small source changes easier to inspect. Markups is one option for trying the example, but its renderer settings can differ from the publishing destination. Compare the destination output before considering the problem solved.</p><section class="article-sources"><h2 id="section-6">Sources and related reading</h2><p><a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#line-breaks">Primary syntax documentation</a> and the <a href="/blog/commonmark-vs-gfm-markdown">CommonMark and GFM compatibility guide</a>.</p></section><aside class="editorial-note">Prepared with AI assistance using primary documentation. Renderer versions and configuration can affect these examples.</aside></article></main></div><script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
+A separate paragraph.</code></pre>
+<p>The backslash is removed from the output and the two lines stay in one paragraph with a visible break between them. The blank line starts a new paragraph, which is usually what you want for prose.</p>
+
+<h2 id="renderers">Why the same source renders differently</h2>
+<p>Renderers choose how to treat soft breaks, and some expose a setting for it:</p>
+<ul>
+  <li><strong>Strict CommonMark</strong> treats a soft break as a space in HTML output, because a newline in HTML text collapses to a space.</li>
+  <li><strong>Markups</strong> sets the parser's <code>breaks</code> option to true, so a single newline in the preview renders as a visible break. That is convenient for notes, but it means Markups output can differ from a strict CommonMark renderer.</li>
+  <li><strong>GitHub</strong> does not use identical newline behavior in every field. Issue and pull request comments render single newlines as visible breaks, while a Markdown file rendered as HTML follows the renderer's soft-break handling. Test the specific field where readers will see the text.</li>
+</ul>
+<p>This is why a document can look right in a local preview and collapse into one paragraph on another site. If the break matters, write it explicitly instead of relying on the renderer's soft-break setting.</p>
+
+<h2 id="trailing-spaces">The invisible trailing-space problem</h2>
+<p>The two-space hard break is easy to lose. Editors that trim trailing whitespace on save, Markdown formatters, and pre-commit hooks can remove the spaces without changing anything visible in the source. The backslash hard break is visible in the editor and survives trimming, which makes it easier to review and diff.</p>
+<pre><code>Line one with two trailing spaces  
+Line two
+
+Line one with a backslash\
+Line two</code></pre>
+<p>Both are valid CommonMark. Prefer the backslash form when the file passes through formatters or multiple editors, and check the rendered output after any automated formatting run.</p>
+
+<h2 id="where-not">Where hard breaks do not work</h2>
+<p>CommonMark hard breaks separate inline content inside a block. They do not work at the end of a paragraph, a heading, or another block element, because there is no following inline content to break to. To separate two paragraphs, use a blank line. To put a break inside a heading, you generally cannot; headings are single-line blocks.</p>
+
+<h2 id="tables">Line breaks in tables and headings</h2>
+<p>Table cells are inline content, so a raw newline ends the row. When a cell needs two lines, use an HTML line break element inside the cell:</p>
+<pre><code>| Field | Notes |
+| --- | --- |
+| Status | Draft&lt;br&gt;Needs review |</code></pre>
+<p>Renderers that allow raw HTML display the break; renderers that strip HTML may show the text or drop it. Keep the cell readable without the break when the table has to travel between tools.</p>
+
+<h2 id="choose">Which syntax to use</h2>
+<ul>
+  <li><strong>Separate ideas:</strong> use a blank line and a new paragraph.</li>
+  <li><strong>Address lines or poetry:</strong> use a backslash hard break so the break is explicit and visible in the source.</li>
+  <li><strong>Short lines in a note-taking preview:</strong> a single newline may be enough in Markups, but do not rely on it for published documents.</li>
+  <li><strong>Inside a table cell:</strong> use <code>&lt;br&gt;</code> if the destination allows raw HTML.</li>
+</ul>
+<p>Paste the examples into the <a href="/">Markups editor</a> to compare source and preview, then open the same file in the destination where readers will see it. The <a href="/seo/cheatsheet">Markdown cheatsheet</a> lists the basic line-break syntax, and the <a href="/markdown-guide">Markdown guide</a> explains the renderer options Markups enables.</p>
+
+<section class="article-sources"><h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://spec.commonmark.org/0.31.2/#hard-line-breaks">CommonMark specification: Hard line breaks</a> and <a href="https://spec.commonmark.org/0.31.2/#soft-line-breaks">Soft line breaks</a></li>
+  <li><a href="https://github.github.com/gfm/">GitHub Flavored Markdown specification</a></li>
+  <li><a href="/markdown-guide#markups-support">Markups Markdown guide: line breaks and renderer options</a></li>
+  <li><a href="/blog/commonmark-vs-gfm-markdown">CommonMark vs GFM: make Markdown portable</a></li>
+</ul>
+</section>
+<aside class="editorial-note">Prepared with AI assistance using the linked primary documentation. Examples describe a writing workflow; support depends on the destination renderer and its configuration.</aside>
+<p class="quiet-tool-link">Want to inspect a small example? <a href="/">Try it in a Markdown preview</a>, then verify your publishing destination.</p>
+<p><a href="/blog">All Markdown articles</a></p>
+</article></main></div>
+<script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
 </body></html>

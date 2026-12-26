@@ -5,22 +5,113 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index,follow">
   <title>Markdown Images Not Showing? Fix Paths and Access | Markups Blog</title>
-  <meta name="description" content="A broken image often means the asset cannot be found or accessed. Changing Markdown punctuation cannot repair a missing file.">
+  <meta name="description" content="A broken image in Markdown is usually a path or access problem, not a syntax problem. Check relative paths, spaces, letter case, and the actual image response with examples.">
   <link rel="canonical" href="https://markups.dev/blog/markdown-images-not-showing">
   <link rel="stylesheet" href="/css/content-pages.css">
   <link rel="stylesheet" href="/css/editorial.css">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://markups.dev/blog/markdown-images-not-showing">
   <meta property="og:title" content="Markdown Images Not Showing? Fix Paths and Access">
-  <meta property="og:description" content="A broken image often means the asset cannot be found or accessed. Changing Markdown punctuation cannot repair a missing file.">
+  <meta property="og:description" content="A broken image in Markdown is usually a path or access problem, not a syntax problem. Check relative paths, spaces, letter case, and the actual image response with examples.">
   <meta property="og:image" content="https://markups.dev/image/og-image.png">
   <meta property="og:site_name" content="Markups">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Markdown Images Not Showing? Fix Paths and Access">
-  <meta name="twitter:description" content="A broken image often means the asset cannot be found or accessed. Changing Markdown punctuation cannot repair a missing file.">
+  <meta name="twitter:description" content="A broken image in Markdown is usually a path or access problem, not a syntax problem. Check relative paths, spaces, letter case, and the actual image response with examples.">
   <meta name="twitter:image" content="https://markups.dev/image/og-image.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Markdown Images Not Showing? Fix Paths and Access", "description": "A broken image often means the asset cannot be found or accessed. Changing Markdown punctuation cannot repair a missing file.", "datePublished": "2026-11-04", "dateModified": "2026-11-04", "author": {"@type": "Organization", "name": "Markups Editorial"}, "mainEntityOfPage": "https://markups.dev/blog/markdown-images-not-showing", "inLanguage": "en"}</script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org","@type":"Article",
+    "headline":"Markdown Images Not Showing? Fix Paths and Access",
+    "description":"A broken image in Markdown is usually a path or access problem, not a syntax problem. Check relative paths, spaces, letter case, and the actual image response with examples.",
+    "datePublished":"2026-11-04","dateModified":"2026-12-26",
+    "author":{"@type":"Organization","name":"Markups Editorial","url":"https://markups.dev/blog"},
+    "publisher":{"@type":"Organization","name":"Markups","url":"https://markups.dev","logo":{"@type":"ImageObject","url":"https://markups.dev/image/og-image.png"}},
+    "mainEntityOfPage":"https://markups.dev/blog/markdown-images-not-showing",
+    "articleSection":"Troubleshooting","inLanguage":"en"
+  }
+  </script>
 <link rel="stylesheet" href="/css/journal.css">
 </head>
-<body class="journal-article"><a class="skip-editorial" href="#main-content">Skip to content</a><nav class="editorial-nav" aria-label="Site navigation"><a class="editorial-brand" href="/landing"><span>M</span> Markups<span class="journal-label"> / Journal</span></a><div><a href="/blog">Articles</a><a href="/markdown-guide">Markdown guide</a><a href="/blog/markdown-troubleshooting">Troubleshooting</a><a href="/" class="editorial-editor">Open editor ↗</a></div></nav><div class="page-shell editorial-shell"><header class="hero"><div class="eyebrow">Troubleshooting</div><h1>Markdown Images Not Showing? Fix Paths and Access</h1><p class="lede">A broken image often means the asset cannot be found or accessed. Changing Markdown punctuation cannot repair a missing file.</p><div class="editorial-meta"><span>Markups Editorial</span><span>November 4, 2026</span></div></header><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#section-1">Find the smallest failing example</a><a href="#section-2">Check the destination behavior</a><a href="#section-3">A repeatable debugging sequence</a><a href="#section-4">Keep the repair portable</a><a href="#section-5">When a preview tool helps</a><a href="#section-6">Sources and related reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body"><figure class="workflow-figure"><figcaption>A practical mental model</figcaption><ol><li><span>01</span><strong>Inspect the source</strong></li><li><span>02</span><strong>Check the renderer</strong></li><li><span>03</span><strong>Verify the destination</strong></li></ol><p>Each step answers a different question. Verify the final document in its actual destination.</p></figure><h2 id="section-1">Find the smallest failing example</h2><p>Resolve the path relative to the Markdown document location. A reference from docs/guide.md to ./images/architecture.png expects docs/images/architecture.png. Moving the document can break that relationship. Check spelling and letter case, especially when moving from a Windows machine to a case-sensitive host.</p><pre><code>![Architecture overview](./images/architecture.png)</code></pre><h2 id="section-2">Check the destination behavior</h2><p>Open the resolved image URL directly. A login page returning HTTP 200 is still not an image. Local disk paths are not generally accessible to a hosted browser editor or another reader. Package assets with the document or choose a stable public URL you have permission to publish.</p><h2 id="section-3">A repeatable debugging sequence</h2><ol><li>Save the failing source before editing it.</li><li>Remove surrounding content until a few lines reproduce the symptom.</li><li>Compare that sample with the destination documentation.</li><li>Change one thing at a time and check both source and output.</li><li>Restore the surrounding document and inspect the delivered version.</li></ol><p>This separates syntax errors from missing renderer features and inaccessible files. An example that works in one preview can still fail in the final publishing workflow.</p><h2 id="section-4">Keep the repair portable</h2><p>Record any required renderer extensions beside the example. Keep essential meaning in ordinary paragraphs and retain the editable original. Check links, assets and formatting after moving the file. Previewing locally helps diagnose the source; the final check belongs where people will actually read it.</p><h2 id="section-5">When a preview tool helps</h2><p>A side-by-side preview makes small source changes easier to inspect. Markups is one option for trying the example, but its renderer settings can differ from the publishing destination. Compare the destination output before considering the problem solved.</p><section class="article-sources"><h2 id="section-6">Sources and related reading</h2><p><a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#images">Primary syntax documentation</a> and the <a href="/blog/commonmark-vs-gfm-markdown">CommonMark and GFM compatibility guide</a>.</p></section><aside class="editorial-note">Prepared with AI assistance using primary documentation. Renderer versions and configuration can affect these examples.</aside></article></main></div><script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
+<body class="journal-article"><a class="skip-editorial" href="#main-content">Skip to content</a><nav class="editorial-nav" aria-label="Site navigation"><a class="editorial-brand" href="/landing"><span>M</span> Markups<span class="journal-label"> / Journal</span></a><div><a href="/blog">Articles</a><a href="/markdown-guide">Markdown guide</a><a href="/blog/markdown-troubleshooting">Troubleshooting</a><a href="/" class="editorial-editor">Open editor ↗</a></div></nav>
+  <div class="page-shell editorial-shell">
+    <header class="hero">
+      <div class="eyebrow">Troubleshooting</div>
+      <h1>Markdown Images Not Showing? Fix Paths and Access</h1>
+      <p class="lede">The image syntax is usually fine. What fails is the browser resolving the path or loading the file. Work through syntax, path resolution, letter case, and access in that order.</p>
+      <div class="editorial-meta"><span>Markups Editorial</span><span>Updated December 26, 2026</span><span>6 min read</span></div>
+    </header>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Markups</a></li><li><a href="/blog">Blog</a></li></ol></nav><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#syntax">Check the image syntax</a><a href="#paths">Resolve the path from the Markdown file</a><a href="#case">Letter case, spaces, and extensions</a><a href="#access">Check what the URL actually returns</a><a href="#html">Sizing images with HTML</a><a href="#diagnosis">Diagnosis table</a><a href="#sources">Sources and further reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body">
+<p>A Markdown image is an inline element with a destination URL. If the image does not appear, the browser either could not resolve that URL or could not load what it returned. The alt text you see in place of the image is the clue: the Markdown was parsed, so the problem is the destination, not the brackets.</p>
+
+<h2 id="syntax">Check the image syntax</h2>
+<p>An image starts with an exclamation mark, followed by alt text in square brackets and a destination in parentheses:</p>
+<pre><code>![Architecture overview](./images/architecture.png)</code></pre>
+<p>Three syntax slips produce a broken image or no image at all:</p>
+<ul>
+  <li><strong>Missing exclamation mark.</strong> <code>[Architecture](./images/architecture.png)</code> is a link, not an image.</li>
+  <li><strong>Spaces in the destination.</strong> A destination with spaces must be wrapped in angle brackets or percent-encoded. <code>![Diagram](my image.png)</code> breaks; <code>![Diagram](&lt;my image.png&gt;)</code> and <code>![Diagram](my%20image.png)</code> work.</li>
+  <li><strong>Parentheses in the file name.</strong> A destination containing parentheses needs escaping or angle brackets: <code>![Chart](&lt;chart (final).png&gt;)</code>.</li>
+</ul>
+<p>The alt text is not optional decoration. It is what readers see when the image fails, and it is what screen readers announce. Describe the content, not the file name.</p>
+
+<h2 id="paths">Resolve the path from the Markdown file</h2>
+<p>A relative destination is resolved from the folder that contains the Markdown document, not from the folder you opened in your editor and not from the repository root. Given this layout:</p>
+<pre><code>project/
+  docs/
+    guide.md
+    images/
+      architecture.png
+  assets/
+    logo.png</code></pre>
+<p>Inside <code>docs/guide.md</code>, the correct destinations are:</p>
+<pre><code>![Architecture](./images/architecture.png)
+![Logo](../assets/logo.png)</code></pre>
+<p>Moving the Markdown file to another folder changes what <code>./</code> and <code>../</code> mean. A leading slash such as <code>/images/logo.png</code> is root-relative, and what counts as the root depends on the host: on GitHub it points at the repository root, on a static site it points at the site root, and in a local preview it may point at the preview server root. When in doubt, prefer a relative path that travels with the document.</p>
+
+<h2 id="case">Letter case, spaces, and extensions</h2>
+<p>Windows and default macOS file systems are usually case-insensitive; Linux servers and GitHub are case-sensitive. A file saved as <code>Architecture.PNG</code> will load on your laptop and return a 404 from a Linux host when the Markdown says <code>architecture.png</code>. Check the exact spelling, including the extension, and avoid spaces in asset file names when you can. If you cannot rename the file, percent-encode the space as <code>%20</code> or use angle brackets around the destination.</p>
+
+<h2 id="access">Check what the URL actually returns</h2>
+<p>Open the resolved image URL directly in a browser tab. You should see the image itself, not a page that contains it. Common outcomes:</p>
+<ul>
+  <li><strong>A 404 page.</strong> The path is wrong, the file was not committed, or the case differs.</li>
+  <li><strong>A login or permission page.</strong> The image is in a private repository or behind authentication, so other readers cannot load it either.</li>
+  <li><strong>An HTML page that returns HTTP 200.</strong> A soft 404 is still not an image; the browser will show a broken image icon.</li>
+  <li><strong>A local disk path.</strong> Destinations such as <code>C:\Users\me\diagram.png</code> or <code>file:///...</code> only work on your machine. A hosted editor or another reader cannot access your disk. Upload the file or use a stable public URL you have permission to publish.</li>
+</ul>
+<p>If the image is hosted elsewhere, check whether the host blocks hotlinking or requires a referrer. If it is in the same repository, confirm the file is committed and that the path in the Markdown matches the committed path exactly.</p>
+
+<h2 id="html">Sizing images with HTML</h2>
+<p>Markdown image syntax has no width or height. When you need a specific size, an HTML <code>img</code> element works in renderers that allow raw HTML:</p>
+<pre><code>&lt;img src="./images/architecture.png" alt="Architecture overview" width="480"&gt;</code></pre>
+<p>Many renderers sanitize HTML and may strip attributes or the element entirely. If the destination does not allow raw HTML, resize the image file instead and keep the Markdown syntax.</p>
+
+<h2 id="diagnosis">Diagnosis table</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td>Alt text appears, no image</td><td>Destination cannot be resolved or loaded</td><td>Open the URL directly and check the response</td></tr>
+    <tr><td>Link text appears instead of an image</td><td>Missing <code>!</code> before the brackets</td><td>Add the exclamation mark</td></tr>
+    <tr><td>Works locally, broken on the host</td><td>Case-sensitive path or uncommitted file</td><td>Match the exact file name and commit the asset</td></tr>
+    <tr><td>Works in one folder, not another</td><td>Relative path resolved from a different document folder</td><td>Fix <code>./</code> and <code>../</code> for the document's location</td></tr>
+    <tr><td>Broken only for other people</td><td>Local disk path or private resource</td><td>Publish the image or use a public URL</td></tr>
+    <tr><td>Image loads but is huge</td><td>Markdown has no size syntax</td><td>Resize the file or use an allowed <code>img</code> element</td></tr>
+  </tbody>
+</table></div>
+<p>For a quick syntax check, paste the example into the <a href="/">Markups editor</a> and compare the preview with the source. The <a href="/seo/cheatsheet">Markdown cheatsheet</a> has a short image and link reference, and the <a href="/seo/compatibility-lab">Compatibility Lab</a> covers renderer differences.</p>
+
+<section class="article-sources"><h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://spec.commonmark.org/0.31.2/#images">CommonMark specification: Images</a> and <a href="https://spec.commonmark.org/0.31.2/#links">Links</a> (destination rules for spaces and parentheses)</li>
+  <li><a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#images">GitHub Docs: Basic writing and formatting syntax — Images</a></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img">MDN: The Image Embed element</a></li>
+  <li><a href="/blog/markdown-links-not-working">Markdown links not working</a> and the <a href="/markdown-guide">Markups Markdown guide</a></li>
+</ul>
+</section>
+<aside class="editorial-note">Prepared with AI assistance using the linked primary documentation. Examples describe a writing workflow; support depends on the destination renderer and its configuration.</aside>
+<p class="quiet-tool-link">Want to inspect a small example? <a href="/">Try it in a Markdown preview</a>, then verify your publishing destination.</p>
+<p><a href="/blog">All Markdown articles</a></p>
+</article></main></div>
+<script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
 </body></html>

@@ -5,25 +5,117 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index,follow">
   <title>Markdown Nested Lists Breaking? Check Indentation | Markups Blog</title>
-  <meta name="description" content="A child item becomes code, a paragraph escapes its list, or numbering restarts. Check where the content begins relative to the parent marker.">
+  <meta name="description" content="Nested Markdown lists break when indentation does not match the parent item's content column. Learn the marker-width rule for bullets and numbered lists, tabs vs spaces, and multi-digit markers.">
   <link rel="canonical" href="https://markups.dev/blog/markdown-nested-lists-indentation">
   <link rel="stylesheet" href="/css/content-pages.css">
   <link rel="stylesheet" href="/css/editorial.css">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://markups.dev/blog/markdown-nested-lists-indentation">
   <meta property="og:title" content="Markdown Nested Lists Breaking? Check Indentation">
-  <meta property="og:description" content="A child item becomes code, a paragraph escapes its list, or numbering restarts. Check where the content begins relative to the parent marker.">
+  <meta property="og:description" content="Nested Markdown lists break when indentation does not match the parent item's content column. Learn the marker-width rule for bullets and numbered lists, tabs vs spaces, and multi-digit markers.">
   <meta property="og:image" content="https://markups.dev/image/og-image.png">
   <meta property="og:site_name" content="Markups">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Markdown Nested Lists Breaking? Check Indentation">
-  <meta name="twitter:description" content="A child item becomes code, a paragraph escapes its list, or numbering restarts. Check where the content begins relative to the parent marker.">
+  <meta name="twitter:description" content="Nested Markdown lists break when indentation does not match the parent item's content column. Learn the marker-width rule for bullets and numbered lists, tabs vs spaces, and multi-digit markers.">
   <meta name="twitter:image" content="https://markups.dev/image/og-image.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Markdown Nested Lists Breaking? Check Indentation", "description": "A child item becomes code, a paragraph escapes its list, or numbering restarts. Check where the content begins relative to the parent marker.", "datePublished": "2026-11-04", "dateModified": "2026-11-04", "author": {"@type": "Organization", "name": "Markups Editorial"}, "mainEntityOfPage": "https://markups.dev/blog/markdown-nested-lists-indentation", "inLanguage": "en"}</script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org","@type":"Article",
+    "headline":"Markdown Nested Lists Breaking? Check Indentation",
+    "description":"Nested Markdown lists break when indentation does not match the parent item's content column. Learn the marker-width rule for bullets and numbered lists, tabs vs spaces, and multi-digit markers.",
+    "datePublished":"2026-11-04","dateModified":"2026-12-26",
+    "author":{"@type":"Organization","name":"Markups Editorial","url":"https://markups.dev/blog"},
+    "publisher":{"@type":"Organization","name":"Markups","url":"https://markups.dev","logo":{"@type":"ImageObject","url":"https://markups.dev/image/og-image.png"}},
+    "mainEntityOfPage":"https://markups.dev/blog/markdown-nested-lists-indentation",
+    "articleSection":"Troubleshooting","inLanguage":"en"
+  }
+  </script>
 <link rel="stylesheet" href="/css/journal.css">
 </head>
-<body class="journal-article"><a class="skip-editorial" href="#main-content">Skip to content</a><nav class="editorial-nav" aria-label="Site navigation"><a class="editorial-brand" href="/landing"><span>M</span> Markups<span class="journal-label"> / Journal</span></a><div><a href="/blog">Articles</a><a href="/markdown-guide">Markdown guide</a><a href="/blog/markdown-troubleshooting">Troubleshooting</a><a href="/" class="editorial-editor">Open editor ↗</a></div></nav><div class="page-shell editorial-shell"><header class="hero"><div class="eyebrow">Formatting</div><h1>Markdown Nested Lists Breaking? Check Indentation</h1><p class="lede">A child item becomes code, a paragraph escapes its list, or numbering restarts. Check where the content begins relative to the parent marker.</p><div class="editorial-meta"><span>Markups Editorial</span><span>November 4, 2026</span></div></header><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#section-1">Find the smallest failing example</a><a href="#section-2">Check the destination behavior</a><a href="#section-3">A repeatable debugging sequence</a><a href="#section-4">Keep the repair portable</a><a href="#section-5">When a preview tool helps</a><a href="#section-6">Sources and related reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body"><figure class="workflow-figure"><figcaption>A practical mental model</figcaption><ol><li><span>01</span><strong>Inspect the source</strong></li><li><span>02</span><strong>Check the renderer</strong></li><li><span>03</span><strong>Verify the destination</strong></li></ol><p>Each step answers a different question. Verify the final document in its actual destination.</p></figure><h2 id="section-1">Find the smallest failing example</h2><p>Align nested content with the parent item content and keep that alignment consistent. Required indentation depends on the marker width and following spaces; one fixed number is not a universal rule for every numbered item. Spaces make indentation easier to review than tabs displayed at different widths.</p><pre><code>1. Prepare the draft
-   - Check links
-   - Review examples
-2. Publish the result</code></pre><h2 id="section-2">Check the destination behavior</h2><p>Reduce the example to one parent item, one child and one continuation paragraph. Empty lines can change a tight list into a loose list with paragraph spacing. If a code block belongs inside the item, align its fence with the parent content. Restore the rest one block at a time.</p><h2 id="section-3">A repeatable debugging sequence</h2><ol><li>Save the failing source before editing it.</li><li>Remove surrounding content until a few lines reproduce the symptom.</li><li>Compare that sample with the destination documentation.</li><li>Change one thing at a time and check both source and output.</li><li>Restore the surrounding document and inspect the delivered version.</li></ol><p>This separates syntax errors from missing renderer features and inaccessible files. An example that works in one preview can still fail in the final publishing workflow.</p><h2 id="section-4">Keep the repair portable</h2><p>Record any required renderer extensions beside the example. Keep essential meaning in ordinary paragraphs and retain the editable original. Check links, assets and formatting after moving the file. Previewing locally helps diagnose the source; the final check belongs where people will actually read it.</p><h2 id="section-5">When a preview tool helps</h2><p>A side-by-side preview makes small source changes easier to inspect. Markups is one option for trying the example, but its renderer settings can differ from the publishing destination. Compare the destination output before considering the problem solved.</p><section class="article-sources"><h2 id="section-6">Sources and related reading</h2><p><a href="https://spec.commonmark.org/0.31.2/#list-items">Primary syntax documentation</a> and the <a href="/blog/commonmark-vs-gfm-markdown">CommonMark and GFM compatibility guide</a>.</p></section><aside class="editorial-note">Prepared with AI assistance using primary documentation. Renderer versions and configuration can affect these examples.</aside></article></main></div><script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
+<body class="journal-article"><a class="skip-editorial" href="#main-content">Skip to content</a><nav class="editorial-nav" aria-label="Site navigation"><a class="editorial-brand" href="/landing"><span>M</span> Markups<span class="journal-label"> / Journal</span></a><div><a href="/blog">Articles</a><a href="/markdown-guide">Markdown guide</a><a href="/blog/markdown-troubleshooting">Troubleshooting</a><a href="/" class="editorial-editor">Open editor ↗</a></div></nav>
+  <div class="page-shell editorial-shell">
+    <header class="hero">
+      <div class="eyebrow">Troubleshooting</div>
+      <h1>Markdown Nested Lists Breaking? Check Indentation</h1>
+      <p class="lede">A nested list is not indented by a fixed number of spaces. It has to line up with the parent item's content column, and that column depends on the width of the marker. Here is the rule and the cases that break it.</p>
+      <div class="editorial-meta"><span>Markups Editorial</span><span>Updated December 26, 2026</span><span>6 min read</span></div>
+    </header>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Markups</a></li><li><a href="/blog">Blog</a></li></ol></nav><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#content-column">Indent to the content column</a><a href="#bullets">Bullet lists: two spaces</a><a href="#numbered">Numbered lists: three spaces</a><a href="#multi-digit">Multi-digit markers change the column</a><a href="#tabs">Tabs and mixed indentation</a><a href="#loose">Loose lists and blank lines</a><a href="#diagnosis">Diagnosis table</a><a href="#sources">Sources and further reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body">
+<p>If a nested list in Markdown renders as a flat list, or a sublist turns into a separate list below the parent, the indentation is not aligned with the parent item's content. CommonMark does not use one universal indent width. It uses the width of the list marker plus the spaces that follow it.</p>
+
+<h2 id="content-column">Indent to the content column</h2>
+<p>In CommonMark, a list item begins with a marker (such as <code>-</code>, <code>*</code>, or <code>1.</code>) followed by one to four spaces. The content of the item starts after the marker and those spaces. That position is the <strong>content column</strong>, and nested blocks must be indented to it.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Parent marker</th><th>Marker width</th><th>Space after marker</th><th>Content column</th></tr></thead>
+  <tbody>
+    <tr><td><code>- </code></td><td>1</td><td>1</td><td>2 spaces</td></tr>
+    <tr><td><code>* </code></td><td>1</td><td>1</td><td>2 spaces</td></tr>
+    <tr><td><code>1. </code></td><td>2</td><td>1</td><td>3 spaces</td></tr>
+    <tr><td><code>10. </code></td><td>3</td><td>1</td><td>4 spaces</td></tr>
+  </tbody>
+</table></div>
+<p>Indent the nested list to that column and it becomes a child of the item. Indent it less and it becomes a sibling list; indent it much more and it can become an indented code block.</p>
+
+<h2 id="bullets">Bullet lists: two spaces</h2>
+<p>With a <code>- </code> marker, the content column is 2, so two spaces nest a sublist:</p>
+<pre><code>- Draft the outline
+  - Collect examples
+  - Check sources
+- Review the draft</code></pre>
+<p>Four spaces also nest under a bullet in many renderers, because the extra indentation is still inside the item's content. Two spaces is the smallest reliable choice and keeps the source compact. The same rule applies to <code>*</code> and <code>+</code> markers.</p>
+
+<h2 id="numbered">Numbered lists: three spaces</h2>
+<p>An ordered list marker such as <code>1. </code> is two characters wide, so the content column is 3. Two spaces are not enough: the sublist is treated as a new top-level list instead of a child.</p>
+<pre><code>1. Install the editor
+   - Download the release
+   - Open the app
+2. Create a document</code></pre>
+<p>This is the most common nested-list bug: the source looks aligned, but the sublist uses two spaces under a numbered item and renders flat. Use three spaces for single-digit ordered markers.</p>
+
+<h2 id="multi-digit">Multi-digit markers change the column</h2>
+<p>When an ordered list reaches <code>10.</code>, the marker becomes three characters wide and the content column moves to 4. If the nested content under item 10 still uses three spaces, it is no longer indented far enough to belong to the item.</p>
+<pre><code>9. Ninth step
+   - Nested under nine
+10. Tenth step
+    - Nested under ten</code></pre>
+<p>Renumbering a long list can therefore break nesting that worked before. If a list is likely to pass nine items, consider using bullets for the nested level or re-indent the affected items after renumbering.</p>
+
+<h2 id="tabs">Tabs and mixed indentation</h2>
+<p>CommonMark expands tabs to the next four-column tab stop before parsing. A tab can therefore equal two, three, or four spaces depending on where it appears in the line. Mixing tabs and spaces produces indentation that looks aligned in one editor and misaligned in another. Use spaces only, and configure your editor to insert spaces for tabs in Markdown files.</p>
+
+<h2 id="loose">Loose lists and blank lines</h2>
+<p>A blank line between items makes a list <em>loose</em>: each item's content is wrapped in a paragraph, which adds vertical spacing. A blank line before a nested list still nests if the indentation is correct, but the blank line changes the spacing of the whole list. If you want a tight list, keep items on consecutive lines without blank lines between them.</p>
+<pre><code>- First item
+
+  - Nested item after a blank line
+
+- Second item</code></pre>
+
+<h2 id="diagnosis">Diagnosis table</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td>Sublist renders as a separate flat list</td><td>Indentation is less than the parent's content column</td><td>Use 2 spaces under bullets, 3 under single-digit numbers</td></tr>
+    <tr><td>Nested list turns into code</td><td>Indentation is far beyond the content column</td><td>Reduce indentation to the content column</td></tr>
+    <tr><td>Works for items 1–9, breaks at 10</td><td>Marker width increased from 2 to 3</td><td>Indent nested content under 10. by 4 spaces</td></tr>
+    <tr><td>Looks aligned in one editor, not another</td><td>Tabs mixed with spaces</td><td>Replace tabs with spaces</td></tr>
+    <tr><td>Spacing changes after adding a blank line</td><td>The list became loose</td><td>Remove blank lines between items for a tight list</td></tr>
+  </tbody>
+</table></div>
+<p>Paste the examples into the <a href="/">Markups editor</a> to compare the source and the rendered list. The <a href="/seo/cheatsheet">Markdown cheatsheet</a> has a short list reference, and the <a href="/markdown-guide">Markdown guide</a> covers list syntax and renderer behavior.</p>
+
+<section class="article-sources"><h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://spec.commonmark.org/0.31.2/#list-items">CommonMark specification: List items</a> and <a href="https://spec.commonmark.org/0.31.2/#lists">Lists</a></li>
+  <li><a href="https://spec.commonmark.org/0.31.2/#tabs">CommonMark specification: Tabs</a></li>
+  <li><a href="https://github.github.com/gfm/#task-list-items-extension-">GFM specification: Task list items</a></li>
+  <li><a href="/markdown-guide">Markups Markdown guide</a> and the <a href="/blog/commonmark-vs-gfm-markdown">CommonMark vs GFM guide</a></li>
+</ul>
+</section>
+<aside class="editorial-note">Prepared with AI assistance using the linked primary documentation. Examples describe a writing workflow; support depends on the destination renderer and its configuration.</aside>
+<p class="quiet-tool-link">Want to inspect a small example? <a href="/">Try it in a Markdown preview</a>, then verify your publishing destination.</p>
+<p><a href="/blog">All Markdown articles</a></p>
+</article></main></div>
+<script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
 </body></html>

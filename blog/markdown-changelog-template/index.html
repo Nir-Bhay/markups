@@ -4,31 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index,follow">
-  <title>A Markdown Changelog Template People Can Read | Markups</title>
-  <meta name="description" content="Write for people upgrading the project. Learn with an example and compatibility checks.">
+  <title>A Markdown Changelog Template People Can Read | Markups Blog</title>
+  <meta name="description" content="A CHANGELOG.md template in Keep a Changelog format: the six change categories, Unreleased section, Semantic Versioning, ISO dates, and before/after examples of entries people can actually use.">
   <link rel="canonical" href="https://markups.dev/blog/markdown-changelog-template">
   <link rel="stylesheet" href="/css/content-pages.css">
   <link rel="stylesheet" href="/css/editorial.css">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://markups.dev/blog/markdown-changelog-template">
   <meta property="og:title" content="A Markdown Changelog Template People Can Read">
-  <meta property="og:description" content="Write for people upgrading the project. Learn with an example and compatibility checks.">
+  <meta property="og:description" content="A CHANGELOG.md template in Keep a Changelog format: the six change categories, Unreleased section, Semantic Versioning, ISO dates, and before/after examples of entries people can actually use.">
   <meta property="og:image" content="https://markups.dev/image/og-image.png">
   <meta property="og:site_name" content="Markups">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="A Markdown Changelog Template People Can Read">
-  <meta name="twitter:description" content="Write for people upgrading the project. Learn with an example and compatibility checks.">
+  <meta name="twitter:description" content="A CHANGELOG.md template in Keep a Changelog format: the six change categories, Unreleased section, Semantic Versioning, ISO dates, and before/after examples of entries people can actually use.">
   <meta name="twitter:image" content="https://markups.dev/image/og-image.png">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org","@type":"Article",
     "headline":"A Markdown Changelog Template People Can Read",
-    "description":"Write for people upgrading the project. Learn with an example and compatibility checks.",
-    "datePublished":"2026-11-04","dateModified":"2026-11-04",
+    "description":"A CHANGELOG.md template in Keep a Changelog format: the six change categories, Unreleased section, Semantic Versioning, ISO dates, and before/after examples of entries people can actually use.",
+    "datePublished":"2026-11-04","dateModified":"2026-12-26",
     "author":{"@type":"Organization","name":"Markups Editorial","url":"https://markups.dev/blog"},
     "publisher":{"@type":"Organization","name":"Markups","url":"https://markups.dev","logo":{"@type":"ImageObject","url":"https://markups.dev/image/og-image.png"}},
     "mainEntityOfPage":"https://markups.dev/blog/markdown-changelog-template",
-    "articleSection":"Open-source documentation","inLanguage":"en"
+    "articleSection":"Template","inLanguage":"en"
   }
   </script>
 <link rel="stylesheet" href="/css/journal.css">
@@ -36,17 +36,131 @@
 <body class="journal-article"><a class="skip-editorial" href="#main-content">Skip to content</a><nav class="editorial-nav" aria-label="Site navigation"><a class="editorial-brand" href="/landing"><span>M</span> Markups<span class="journal-label"> / Journal</span></a><div><a href="/blog">Articles</a><a href="/markdown-guide">Markdown guide</a><a href="/blog/markdown-troubleshooting">Troubleshooting</a><a href="/" class="editorial-editor">Open editor ↗</a></div></nav>
   <div class="page-shell editorial-shell">
     <header class="hero">
-      <div class="eyebrow">Markups Blog · Open-source documentation</div>
+      <div class="eyebrow">Template</div>
       <h1>A Markdown Changelog Template People Can Read</h1>
-      <p class="lede">Write for people upgrading the project. Learn with an example and compatibility checks.</p>
-      <div class="editorial-meta"><span>Markups Editorial</span><span>November 4, 2026</span><span>2 min read</span></div>
+      <p class="lede">A changelog is for the people upgrading your project, not a copy of the commit log. This template follows the Keep a Changelog format: an Unreleased section, six change categories, Semantic Versioning, and ISO dates.</p>
+      <div class="editorial-meta"><span>Markups Editorial</span><span>Updated December 26, 2026</span><span>7 min read</span></div>
     </header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Markups</a></li><li><a href="/blog">Blog</a></li></ol></nav><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#section-1">Choose the structure for your readers</a><a href="#section-2">A small example to try</a><a href="#section-3">Check compatibility before sharing</a><a href="#section-4">A practical review checklist</a><a href="#section-5">Primary source and further reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body"><figure class="workflow-figure"><figcaption>A practical mental model</figcaption><ol><li><span>01</span><strong>Inspect the source</strong></li><li><span>02</span><strong>Check the renderer</strong></li><li><span>03</span><strong>Verify the destination</strong></li></ol><p>Each step answers a different question. Verify the final document in its actual destination.</p></figure><h2 id="section-1">Choose the structure for your readers</h2><p>Write for people upgrading the project. A useful changelog selects meaningful behavior changes instead of copying a raw commit list. Keep an Unreleased section while development continues, then move entries under a version and date when a release ships.</p><h2 id="section-2">A small example to try</h2><pre><code># Changelog
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Markups</a></li><li><a href="/blog">Blog</a></li></ol></nav><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#template">The template</a><a href="#categories">The six categories</a><a href="#entries">Writing entries people understand</a><a href="#versioning">Versioning and dates</a><a href="#keeping">Keeping it current</a><a href="#sources">Sources and further reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body">
+<p>A changelog answers one question for a reader: what changed in this release, and do I need to do anything about it? A raw commit list does not answer that. The Keep a Changelog convention gives the file a predictable shape so readers can scan it, and Semantic Versioning gives the version numbers meaning.</p>
+
+<h2 id="template">The template</h2>
+<p>Copy this into <code>CHANGELOG.md</code> at the repository root and replace the entries with real changes:</p>
+<pre><code># Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
 ### Added
-- Describe a user-visible capability.
+
+- Export a document as standalone HTML.
 
 ### Fixed
-- Explain the symptom that was resolved.</code></pre><p>Paste this example into the editor and compare the source with its preview. Change one element at a time so you can identify which syntax controls the result.</p><h2 id="section-3">Check compatibility before sharing</h2><p>Use Added, Changed, Deprecated, Removed, Fixed and Security categories where relevant. Explain breaking changes and link migration instructions. Verify release links and dates. A changelog is factual release history: do not present an experimental branch as an available product capability.</p><h2 id="section-4">A practical review checklist</h2><ol><li>Check headings and labels explain the content without extra context.</li><li>Test the example in the destination where people will read it.</li><li>Verify links and relative asset paths after moving the file.</li><li>Inspect exported documents separately from the live preview.</li><li>Keep the editable Markdown original alongside distributed copies.</li></ol><h2 id="section-5">Primary source and further reading</h2><p><a href="https://keepachangelog.com/en/1.1.0/">Read the specification or project documentation</a>. Explore the <a href="/markdown-guide">complete Markdown guide</a> and <a href="/seo/compatibility-lab">Compatibility Lab</a>.</p><aside class="editorial-note">Prepared with AI assistance using the linked primary documentation. Examples describe a writing workflow; support depends on the destination renderer and its configuration.</aside><p class="quiet-tool-link">Want to inspect a small example? <a href="/">Try it in a Markdown preview</a>, then verify your publishing destination.</p><p><a href="/blog">All Markdown articles</a></p></article></main></div><script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
+
+- Fix the preview scroll position jumping after a save.
+
+## [1.2.0] - 2026-12-26
+
+### Added
+
+- Add a visual Markdown table generator at `/tools/markdown-table-editor`.
+
+### Changed
+
+- Lazy-load the editor engine so the first page load is smaller.
+
+### Fixed
+
+- Fix the landing page shipping two H1 headings.
+
+### Security
+
+- Update dependencies to clear known advisories.
+
+## [1.1.0] - 2026-11-05
+
+### Added
+
+- Add a downloadable Markdown compatibility test file.
+
+## [1.0.0] - 2026-04-26
+
+### Added
+
+- First public release.
+
+[Unreleased]: https://github.com/OWNER/REPO/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/OWNER/REPO/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/OWNER/REPO/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/OWNER/REPO/releases/tag/v1.0.0</code></pre>
+<p>The reference-style links at the bottom turn each version heading into a link to the diff or release. They are optional, but they make the file much more useful when a reader wants to see the full set of code changes behind an entry.</p>
+
+<h2 id="categories">The six categories</h2>
+<p>Keep a Changelog defines six change types. Use the ones that apply to a release and leave the rest out:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Category</th><th>What belongs there</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Added</strong></td><td>New features and capabilities</td><td>Add a visual Markdown table generator</td></tr>
+    <tr><td><strong>Changed</strong></td><td>Changes to existing behavior</td><td>Lazy-load the editor engine to reduce initial JavaScript</td></tr>
+    <tr><td><strong>Deprecated</strong></td><td>Features that still work but will be removed</td><td>Deprecate the legacy export endpoint</td></tr>
+    <tr><td><strong>Removed</strong></td><td>Features removed in this release</td><td>Remove the old settings panel</td></tr>
+    <tr><td><strong>Fixed</strong></td><td>Bug fixes</td><td>Fix the preview scroll position after saving</td></tr>
+    <tr><td><strong>Security</strong></td><td>Vulnerability fixes and dependency updates</td><td>Update a dependency to clear a known advisory</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="entries">Writing entries people understand</h2>
+<p>An entry should describe the user-visible effect, not the internal change. Compare these pairs:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Instead of</th><th>Write</th></tr></thead>
+  <tbody>
+    <tr><td>fix bug</td><td>Fix the crash when saving an empty document</td></tr>
+    <tr><td>refactor parser</td><td>Fix nested lists rendering flat under numbered items</td></tr>
+    <tr><td>update deps</td><td>Update the PDF library to clear a known security advisory</td></tr>
+    <tr><td>new feature</td><td>Add CSV paste support to the Markdown table generator</td></tr>
+  </tbody>
+</table></div>
+<p>For breaking changes, say what breaks and what to do instead. A short migration note under the entry is worth more than a long explanation elsewhere:</p>
+<pre><code>### Changed
+
+- The export menu now downloads `.html` files instead of `.htm`.
+  Update scripts that match the old extension.</code></pre>
+<p>Link to the issue or pull request when it helps a reader find details, but do not replace the explanation with a link. The changelog should still make sense if the link stops working.</p>
+
+<h2 id="versioning">Versioning and dates</h2>
+<p>Semantic Versioning uses three numbers, <code>MAJOR.MINOR.PATCH</code>:</p>
+<ul>
+  <li><strong>MAJOR</strong> for incompatible changes.</li>
+  <li><strong>MINOR</strong> for new features that stay backward compatible.</li>
+  <li><strong>PATCH</strong> for backward-compatible bug fixes.</li>
+</ul>
+<p>Use ISO 8601 dates in <code>YYYY-MM-DD</code> form, such as <code>2026-12-26</code>. They sort correctly and are unambiguous across regions. Keep the version heading format consistent: <code>## [1.2.0] - 2026-12-26</code>.</p>
+
+<h2 id="keeping">Keeping it current</h2>
+<ul>
+  <li>Add entries to <code>[Unreleased]</code> as work lands, not at release time when the details are already forgotten.</li>
+  <li>At release, move the entries under the new version and date, then start a fresh Unreleased section.</li>
+  <li>Do not present an unreleased or experimental branch as an available feature. A changelog is a record of what shipped.</li>
+  <li>Link the changelog from the README and from release notes so readers can find it.</li>
+  <li>Keep the file in Markdown so it renders on GitHub, GitLab, and in the editor. Headings and lists are all the formatting it needs.</li>
+</ul>
+<p>Paste the template into the <a href="/">Markups editor</a> to adapt it to your project. The <a href="/seo/cheatsheet">Markdown cheatsheet</a> covers headings, lists, and links, and the <a href="/blog/github-readme-template">GitHub README template</a> shows where to link the changelog.</p>
+
+<section class="article-sources"><h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog 1.1.0</a></li>
+  <li><a href="https://semver.org/">Semantic Versioning 2.0.0</a></li>
+  <li><a href="https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases">GitHub Docs: About releases</a></li>
+  <li><a href="/blog/github-readme-template">GitHub README template</a> and the <a href="/markdown-guide">Markups Markdown guide</a></li>
+</ul>
+</section>
+<aside class="editorial-note">Prepared with AI assistance using the linked primary documentation. Examples describe a writing workflow; support depends on the destination renderer and its configuration.</aside>
+<p class="quiet-tool-link">Want to inspect a small example? <a href="/">Try it in a Markdown preview</a>, then verify your publishing destination.</p>
+<p><a href="/blog">All Markdown articles</a></p>
+</article></main></div>
+<script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
 </body></html>
