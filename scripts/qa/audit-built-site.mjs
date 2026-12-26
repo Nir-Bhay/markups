@@ -26,7 +26,8 @@ function walk(dir) {
     return statSync(file).isDirectory() ? walk(file) : [file];
   });
 }
-const htmlFiles = walk(root).filter((p) => p.endsWith('.html'));
+// Google Search Console verification files are plain tokens, not pages.
+const htmlFiles = walk(root).filter((p) => p.endsWith('.html') && !/^google[0-9a-f]+\.html$/i.test(p.split(/[\\/]/).pop()));
 const htmlByPath = new Map();
 for (const file of htmlFiles) {
   const rel = relative(root, file).replaceAll('\\', '/');
