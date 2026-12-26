@@ -49,7 +49,7 @@
   },
   "overrides": {
     "eslint": {
-      "minimatch": "11.0.1"
+      "minimatch": "11.0.27"
     },
     "brace-expansion": "^1.1.21",
     "dompurify": "^3.4.17",
@@ -68,7 +68,7 @@
     "fake-indexeddb": "^6.2.6",
     "jsdom": "^30.1.3",
     "typescript": "5.9.3",
-    "vite": "^8.3.5",
+    "vite": "~8.3.8",
     "vitest": "^5.0.5"
   },
   "dependencies": {
