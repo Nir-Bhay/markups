@@ -5,25 +5,123 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index,follow">
   <title>Markdown Code Block Not Highlighting? Check Fences | Markups Blog</title>
-  <meta name="description" content="Code displayed as prose and code displayed without color are different problems. Establish whether the parser recognized a fenced block first.">
+  <meta name="description" content="Code shown as plain prose and code shown without color are different problems. Check fences, language identifiers, and renderer support with working examples.">
   <link rel="canonical" href="https://markups.dev/blog/markdown-code-block-not-highlighting">
   <link rel="stylesheet" href="/css/content-pages.css">
   <link rel="stylesheet" href="/css/editorial.css">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://markups.dev/blog/markdown-code-block-not-highlighting">
   <meta property="og:title" content="Markdown Code Block Not Highlighting? Check Fences">
-  <meta property="og:description" content="Code displayed as prose and code displayed without color are different problems. Establish whether the parser recognized a fenced block first.">
+  <meta property="og:description" content="Code shown as plain prose and code shown without color are different problems. Check fences, language identifiers, and renderer support with working examples.">
   <meta property="og:image" content="https://markups.dev/image/og-image.png">
   <meta property="og:site_name" content="Markups">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Markdown Code Block Not Highlighting? Check Fences">
-  <meta name="twitter:description" content="Code displayed as prose and code displayed without color are different problems. Establish whether the parser recognized a fenced block first.">
+  <meta name="twitter:description" content="Code shown as plain prose and code shown without color are different problems. Check fences, language identifiers, and renderer support with working examples.">
   <meta name="twitter:image" content="https://markups.dev/image/og-image.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Markdown Code Block Not Highlighting? Check Fences", "description": "Code displayed as prose and code displayed without color are different problems. Establish whether the parser recognized a fenced block first.", "datePublished": "2026-11-04", "dateModified": "2026-11-04", "author": {"@type": "Organization", "name": "Markups Editorial"}, "mainEntityOfPage": "https://markups.dev/blog/markdown-code-block-not-highlighting", "inLanguage": "en"}</script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org","@type":"Article",
+    "headline":"Markdown Code Block Not Highlighting? Check Fences",
+    "description":"Code shown as plain prose and code shown without color are different problems. Check fences, language identifiers, and renderer support with working examples.",
+    "datePublished":"2026-11-04","dateModified":"2026-12-26",
+    "author":{"@type":"Organization","name":"Markups Editorial","url":"https://markups.dev/blog"},
+    "publisher":{"@type":"Organization","name":"Markups","url":"https://markups.dev","logo":{"@type":"ImageObject","url":"https://markups.dev/image/og-image.png"}},
+    "mainEntityOfPage":"https://markups.dev/blog/markdown-code-block-not-highlighting",
+    "articleSection":"Troubleshooting","inLanguage":"en"
+  }
+  </script>
 <link rel="stylesheet" href="/css/journal.css">
 </head>
-<body class="journal-article"><a class="skip-editorial" href="#main-content">Skip to content</a><nav class="editorial-nav" aria-label="Site navigation"><a class="editorial-brand" href="/landing"><span>M</span> Markups<span class="journal-label"> / Journal</span></a><div><a href="/blog">Articles</a><a href="/markdown-guide">Markdown guide</a><a href="/blog/markdown-troubleshooting">Troubleshooting</a><a href="/" class="editorial-editor">Open editor ↗</a></div></nav><div class="page-shell editorial-shell"><header class="hero"><div class="eyebrow">Troubleshooting</div><h1>Markdown Code Block Not Highlighting? Check Fences</h1><p class="lede">Code displayed as prose and code displayed without color are different problems. Establish whether the parser recognized a fenced block first.</p><div class="editorial-meta"><span>Markups Editorial</span><span>November 4, 2026</span></div></header><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#section-1">Find the smallest failing example</a><a href="#section-2">Check the destination behavior</a><a href="#section-3">A repeatable debugging sequence</a><a href="#section-4">Keep the repair portable</a><a href="#section-5">When a preview tool helps</a><a href="#section-6">Sources and related reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body"><figure class="workflow-figure"><figcaption>A practical mental model</figcaption><ol><li><span>01</span><strong>Inspect the source</strong></li><li><span>02</span><strong>Check the renderer</strong></li><li><span>03</span><strong>Verify the destination</strong></li></ol><p>Each step answers a different question. Verify the final document in its actual destination.</p></figure><h2 id="section-1">Find the smallest failing example</h2><p>Use matching opening and closing fences. Put a language identifier directly after the opening fence. Fences may use backticks or tildes; the closing fence must match the character and be long enough. To show a fenced example inside another code block, use a longer outer fence.</p><pre><code>~~~javascript
-const message = &quot;A reproducible example&quot;;
+<body class="journal-article"><a class="skip-editorial" href="#main-content">Skip to content</a><nav class="editorial-nav" aria-label="Site navigation"><a class="editorial-brand" href="/landing"><span>M</span> Markups<span class="journal-label"> / Journal</span></a><div><a href="/blog">Articles</a><a href="/markdown-guide">Markdown guide</a><a href="/blog/markdown-troubleshooting">Troubleshooting</a><a href="/" class="editorial-editor">Open editor ↗</a></div></nav>
+  <div class="page-shell editorial-shell">
+    <header class="hero">
+      <div class="eyebrow">Troubleshooting</div>
+      <h1>Markdown Code Block Not Highlighting? Check Fences</h1>
+      <p class="lede">Code shown as plain prose and code shown without color are different problems. The first is a fence or indentation bug; the second usually means the renderer has no grammar for the language you named. Here is how to tell them apart.</p>
+      <div class="editorial-meta"><span>Markups Editorial</span><span>Updated December 26, 2026</span><span>6 min read</span></div>
+    </header>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Markups</a></li><li><a href="/blog">Blog</a></li></ol></nav><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#two-failures">Two different failures</a><a href="#fences">Check the fence first</a><a href="#language">Name a language the renderer knows</a><a href="#nested-fences">Show a fence inside a code block</a><a href="#diagnosis">Diagnosis table</a><a href="#checklist">Checklist before publishing</a><a href="#sources">Sources and further reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body">
+<p>When a Markdown code block does not highlight, first decide which of two things went wrong. Either the parser never recognized a code block at all, so your code is being rendered as ordinary text, or it recognized the block but the renderer has no syntax grammar for the language identifier you used. The fixes are different, and the rendered output tells you which one you have.</p>
+
+<h2 id="two-failures">Two different failures</h2>
+<p>Open the rendered page and look at the code itself, not the colors:</p>
+<ul>
+  <li><strong>Code appears as a paragraph.</strong> Backticks, asterisks, and underscores inside the code are being interpreted as formatting, lines wrap together, and the block has no border or background. The fence was not recognized.</li>
+  <li><strong>Code appears in a monospace block but has no colors.</strong> The fence worked. The renderer either received no language identifier or does not include a grammar for the one you named.</li>
+</ul>
+<p>That distinction matters because adding a language name will never fix a broken fence, and fixing the fence will not make an unknown language highlight.</p>
+
+<h2 id="fences">Check the fence first</h2>
+<p>A fenced code block opens with at least three backticks (<code>```</code>) or three tildes (<code>~~~</code>) and closes with a fence of the same character that is at least as long. The language identifier goes on the same line as the opening fence, after the backticks.</p>
+<pre><code>```javascript
+const message = "A reproducible example";
 console.log(message);
-~~~</code></pre><h2 id="section-2">Check the destination behavior</h2><p>A language identifier requests highlighting, but the destination must include that language grammar. Uncolored code can still be a correctly parsed block. Compare identifiers with the destination documentation and preserve indentation required by the programming language.</p><h2 id="section-3">A repeatable debugging sequence</h2><ol><li>Save the failing source before editing it.</li><li>Remove surrounding content until a few lines reproduce the symptom.</li><li>Compare that sample with the destination documentation.</li><li>Change one thing at a time and check both source and output.</li><li>Restore the surrounding document and inspect the delivered version.</li></ol><p>This separates syntax errors from missing renderer features and inaccessible files. An example that works in one preview can still fail in the final publishing workflow.</p><h2 id="section-4">Keep the repair portable</h2><p>Record any required renderer extensions beside the example. Keep essential meaning in ordinary paragraphs and retain the editable original. Check links, assets and formatting after moving the file. Previewing locally helps diagnose the source; the final check belongs where people will actually read it.</p><h2 id="section-5">When a preview tool helps</h2><p>A side-by-side preview makes small source changes easier to inspect. Markups is one option for trying the example, but its renderer settings can differ from the publishing destination. Compare the destination output before considering the problem solved.</p><section class="article-sources"><h2 id="section-6">Sources and related reading</h2><p><a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-and-highlighting-code-blocks">Primary syntax documentation</a> and the <a href="/blog/commonmark-vs-gfm-markdown">CommonMark and GFM compatibility guide</a>.</p></section><aside class="editorial-note">Prepared with AI assistance using primary documentation. Renderer versions and configuration can affect these examples.</aside></article></main></div><script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
+```</code></pre>
+<p>The most common fence mistakes:</p>
+<ul>
+  <li><strong>Mismatched characters.</strong> Opening with <code>```</code> and closing with <code>~~~</code> leaves the block open, so the rest of the document is swallowed into the code block.</li>
+  <li><strong>A closing fence that is too short.</strong> If the opening fence is four backticks, three backticks do not close it.</li>
+  <li><strong>The language on the wrong line.</strong> Putting <code>javascript</code> on the line after the opening fence makes it part of the code, not an info string.</li>
+  <li><strong>Backticks inside a backtick info string.</strong> The CommonMark specification does not allow backtick characters in the info string of a backtick fence. Use a tilde fence if the info string needs one.</li>
+  <li><strong>Indented code that cannot interrupt a paragraph.</strong> An indented code block needs four spaces and a blank line before it. Fenced blocks can interrupt a paragraph; indented blocks cannot.</li>
+</ul>
+<p>If you use indented code blocks instead of fences, remember that they cannot carry a language identifier at all, so they will never be highlighted.</p>
+
+<h2 id="language">Name a language the renderer knows</h2>
+<p>The first word after the opening fence is the info string, and renderers treat it as the language name. Use the lowercase identifier the renderer documents. Common aliases such as <code>js</code>, <code>ts</code>, <code>py</code>, <code>sh</code>, <code>yml</code>, <code>md</code>, and <code>html</code> are widely recognized, but a display name like <code>JavaScript</code> or <code>C++</code> may not match a case-sensitive lookup table.</p>
+<p>What happens next depends on the destination:</p>
+<ul>
+  <li><strong>GitHub</strong> uses its Linguist language definitions to highlight code blocks in READMEs, issues, and pull requests. A language name it does not recognize renders as plain monospace text.</li>
+  <li><strong>Markups</strong> highlights fenced code with Prism for the languages bundled with the application, including JavaScript, TypeScript, Python, JSON, Markdown, CSS, HTML/XML, Bash, YAML, Java, C, C++, C#, Rust, Go, and SQL. Unknown labels fall back to plain text.</li>
+  <li><strong>Static site generators and documentation tools</strong> usually ship a highlighter such as Prism, highlight.js, or Shiki with its own list of supported languages and aliases.</li>
+</ul>
+<p>If the block is rendered correctly but stays gray, try a common alias first, then check the destination's supported-language list. Uncolored code is still valid Markdown; it is a renderer capability gap, not a syntax error.</p>
+
+<h2 id="nested-fences">Show a fence inside a code block</h2>
+<p>When you are documenting Markdown itself, the example contains triple backticks. Close the outer block with a longer fence so the inner one is treated as content:</p>
+<pre><code>````markdown
+```javascript
+console.log("inside the example");
+```
+````</code></pre>
+<p>The outer fence has four backticks, so the inner three-backtick lines stay inside the example. A tilde fence around a backtick example works the same way.</p>
+
+<h2 id="diagnosis">Diagnosis table</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td>Backticks visible in the output</td><td>Fence not closed or mismatched characters</td><td>Match the fence character and length; close the block</td></tr>
+    <tr><td>Rest of the document is inside the code block</td><td>Missing or too-short closing fence</td><td>Add a closing fence at least as long as the opening one</td></tr>
+    <tr><td>Language name appears as the first line of code</td><td>Identifier placed on the next line</td><td>Put the identifier on the opening fence line</td></tr>
+    <tr><td>Monospace block, no colors</td><td>No language identifier, or the renderer lacks that grammar</td><td>Add a lowercase identifier the destination supports</td></tr>
+    <tr><td>Code is indented but not highlighted</td><td>Indented code block cannot carry a language</td><td>Convert to a fenced block with an info string</td></tr>
+    <tr><td>Inner fence breaks the example</td><td>Outer fence is the same length as the inner one</td><td>Use a longer outer fence or tildes</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="checklist">Checklist before publishing</h2>
+<ol>
+  <li>Open the rendered page and confirm the code is inside a code block, not a paragraph.</li>
+  <li>Check that the opening and closing fences use the same character and that the closing fence is at least as long.</li>
+  <li>Use a lowercase language identifier that the destination documents.</li>
+  <li>Keep the original indentation of the code; do not let a formatter reflow it.</li>
+  <li>If the example contains a fence, wrap it in a longer fence.</li>
+  <li>Preview in the destination where readers will see the document, not only in a local editor.</li>
+</ol>
+<p>For the fence rules themselves, see the CommonMark specification. For the extension list and GitHub behavior, see the GFM specification and GitHub's code block documentation. The <a href="/seo/compatibility-lab">Markdown Compatibility Lab</a> has a downloadable test file with code blocks you can run through a preview.</p>
+
+<section class="article-sources"><h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://spec.commonmark.org/0.31.2/#fenced-code-blocks">CommonMark specification: Fenced code blocks</a> and <a href="https://spec.commonmark.org/0.31.2/#indented-code-blocks">Indented code blocks</a></li>
+  <li><a href="https://github.github.com/gfm/">GitHub Flavored Markdown specification</a></li>
+  <li><a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-and-highlighting-code-blocks">GitHub Docs: Creating and highlighting code blocks</a></li>
+  <li><a href="/markdown-guide#markups-support">Markups Markdown guide: supported code highlighting</a> and the <a href="/blog/commonmark-vs-gfm-markdown">CommonMark vs GFM guide</a></li>
+</ul>
+</section>
+<aside class="editorial-note">Prepared with AI assistance using the linked primary documentation. Examples describe a writing workflow; support depends on the destination renderer and its configuration.</aside>
+<p class="quiet-tool-link">Want to inspect a small example? <a href="/">Try it in a Markdown preview</a>, then verify your publishing destination.</p>
+<p><a href="/blog">All Markdown articles</a></p>
+</article></main></div>
+<script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
 </body></html>

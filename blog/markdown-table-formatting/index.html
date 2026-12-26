@@ -4,31 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index,follow">
-  <title>Markdown Tables: Alignment and Readable Source | Markups</title>
-  <meta name="description" content="Tables compare repeated attributes. Learn with an example and compatibility checks.">
+  <title>Markdown Tables: Alignment and Readable Source | Markups Blog</title>
+  <meta name="description" content="GitHub Flavored Markdown table syntax with working examples: alignment colons, escaped pipes, inline formatting, readable padded source, and the mistakes that break a table.">
   <link rel="canonical" href="https://markups.dev/blog/markdown-table-formatting">
   <link rel="stylesheet" href="/css/content-pages.css">
   <link rel="stylesheet" href="/css/editorial.css">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://markups.dev/blog/markdown-table-formatting">
   <meta property="og:title" content="Markdown Tables: Alignment and Readable Source">
-  <meta property="og:description" content="Tables compare repeated attributes. Learn with an example and compatibility checks.">
+  <meta property="og:description" content="GitHub Flavored Markdown table syntax with working examples: alignment colons, escaped pipes, inline formatting, readable padded source, and the mistakes that break a table.">
   <meta property="og:image" content="https://markups.dev/image/og-image.png">
   <meta property="og:site_name" content="Markups">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Markdown Tables: Alignment and Readable Source">
-  <meta name="twitter:description" content="Tables compare repeated attributes. Learn with an example and compatibility checks.">
+  <meta name="twitter:description" content="GitHub Flavored Markdown table syntax with working examples: alignment colons, escaped pipes, inline formatting, readable padded source, and the mistakes that break a table.">
   <meta name="twitter:image" content="https://markups.dev/image/og-image.png">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org","@type":"Article",
     "headline":"Markdown Tables: Alignment and Readable Source",
-    "description":"Tables compare repeated attributes. Learn with an example and compatibility checks.",
-    "datePublished":"2026-11-04","dateModified":"2026-11-04",
+    "description":"GitHub Flavored Markdown table syntax with working examples: alignment colons, escaped pipes, inline formatting, readable padded source, and the mistakes that break a table.",
+    "datePublished":"2026-11-04","dateModified":"2026-12-26",
     "author":{"@type":"Organization","name":"Markups Editorial","url":"https://markups.dev/blog"},
     "publisher":{"@type":"Organization","name":"Markups","url":"https://markups.dev","logo":{"@type":"ImageObject","url":"https://markups.dev/image/og-image.png"}},
     "mainEntityOfPage":"https://markups.dev/blog/markdown-table-formatting",
-    "articleSection":"Open-source documentation","inLanguage":"en"
+    "articleSection":"Markdown reference","inLanguage":"en"
   }
   </script>
 <link rel="stylesheet" href="/css/journal.css">
@@ -36,12 +36,97 @@
 <body class="journal-article"><a class="skip-editorial" href="#main-content">Skip to content</a><nav class="editorial-nav" aria-label="Site navigation"><a class="editorial-brand" href="/landing"><span>M</span> Markups<span class="journal-label"> / Journal</span></a><div><a href="/blog">Articles</a><a href="/markdown-guide">Markdown guide</a><a href="/blog/markdown-troubleshooting">Troubleshooting</a><a href="/" class="editorial-editor">Open editor ↗</a></div></nav>
   <div class="page-shell editorial-shell">
     <header class="hero">
-      <div class="eyebrow">Markups Blog · Open-source documentation</div>
+      <div class="eyebrow">Markdown reference</div>
       <h1>Markdown Tables: Alignment and Readable Source</h1>
-      <p class="lede">Tables compare repeated attributes. Learn with an example and compatibility checks.</p>
-      <div class="editorial-meta"><span>Markups Editorial</span><span>November 4, 2026</span><span>2 min read</span></div>
+      <p class="lede">Tables are a GitHub Flavored Markdown extension, not core CommonMark. This guide covers the minimum valid table, alignment colons, escaped pipes, inline content, and how to keep the source readable for the next person who edits it.</p>
+      <div class="editorial-meta"><span>Markups Editorial</span><span>Updated December 26, 2026</span><span>7 min read</span></div>
     </header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Markups</a></li><li><a href="/blog">Blog</a></li></ol></nav><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#section-1">Choose the structure for your readers</a><a href="#section-2">A small example to try</a><a href="#section-3">Check compatibility before sharing</a><a href="#section-4">A practical review checklist</a><a href="#section-5">Primary source and further reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body"><figure class="workflow-figure"><figcaption>A practical mental model</figcaption><ol><li><span>01</span><strong>Inspect the source</strong></li><li><span>02</span><strong>Check the renderer</strong></li><li><span>03</span><strong>Verify the destination</strong></li></ol><p>Each step answers a different question. Verify the final document in its actual destination.</p></figure><h2 id="section-1">Choose the structure for your readers</h2><p>Tables compare repeated attributes. Use descriptive headers, short cells and a delimiter row. Colons in the delimiter row control left, right or centered alignment. Escape a literal pipe inside a cell with a backslash.</p><h2 id="section-2">A small example to try</h2><pre><code>| Task | Owner | Status |
-| :--- | :--- | :---: |
-| Review docs | Team | Ready |</code></pre><p>Paste this example into the editor and compare the source with its preview. Change one element at a time so you can identify which syntax controls the result.</p><h2 id="section-3">Check compatibility before sharing</h2><p>Tables are a GFM extension rather than core CommonMark. Keep essential explanations outside the table. Wide tables are difficult on phones; reduce columns or split the information. Preview the destination renderer and exported output.</p><h2 id="section-4">A practical review checklist</h2><ol><li>Check headings and labels explain the content without extra context.</li><li>Test the example in the destination where people will read it.</li><li>Verify links and relative asset paths after moving the file.</li><li>Inspect exported documents separately from the live preview.</li><li>Keep the editable Markdown original alongside distributed copies.</li></ol><h2 id="section-5">Primary source and further reading</h2><p><a href="https://github.github.com/gfm/#tables-extension-">Read the specification or project documentation</a>. Explore the <a href="/markdown-guide">complete Markdown guide</a> and <a href="/seo/compatibility-lab">Compatibility Lab</a>. To build a table without typing pipes by hand, use the <a href="/tools/markdown-table-editor">Markdown table generator</a>.</p><aside class="editorial-note">Prepared with AI assistance using the linked primary documentation. Examples describe a writing workflow; support depends on the destination renderer and its configuration.</aside><p class="quiet-tool-link">Want to inspect a small example? <a href="/">Try it in a Markdown preview</a>, then verify your publishing destination.</p><p><a href="/blog">All Markdown articles</a></p></article></main></div><script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Markups</a></li><li><a href="/blog">Blog</a></li></ol></nav><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#minimum">The minimum valid table</a><a href="#alignment">Alignment with colons</a><a href="#cells">Pipes, inline content, and line breaks</a><a href="#readable">Readable source</a><a href="#mistakes">Mistakes that break a table</a><a href="#compatibility">CommonMark vs GFM</a><a href="#sources">Sources and further reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body">
+<p>A Markdown table is a header row, a delimiter row, and zero or more body rows. Pipes separate cells, and the delimiter row uses hyphens with optional colons to set alignment. The syntax is compact, but a single missing delimiter or unescaped pipe can turn the whole table back into plain text.</p>
+
+<h2 id="minimum">The minimum valid table</h2>
+<pre><code>| Task | Owner | Status |
+| --- | --- | --- |
+| Draft outline | Maya | Done |
+| Review examples | Team | In progress |</code></pre>
+<p>Three rules make this valid:</p>
+<ul>
+  <li>The header row and the delimiter row must have the same number of cells. If they do not match, the table is not recognized.</li>
+  <li>The delimiter row cells contain only hyphens and optional colons. Spaces around them are allowed.</li>
+  <li>Body rows may have fewer cells than the header (empty cells are inserted) or more (the excess is ignored), but keeping every row the same width is easier to read.</li>
+</ul>
+<p>Leading and trailing pipes are optional in GFM. They are recommended because they make row boundaries obvious and let you add or remove columns without breaking the alignment of the source.</p>
+
+<h2 id="alignment">Alignment with colons</h2>
+<p>Put a colon on the left, the right, or both sides of the hyphens in a delimiter cell:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Delimiter</th><th>Alignment</th><th>Example column</th></tr></thead>
+  <tbody>
+    <tr><td><code>---</code></td><td>Default (renderer decides)</td><td>Notes</td></tr>
+    <tr><td><code>:---</code></td><td>Left</td><td>Task names</td></tr>
+    <tr><td><code>:---:</code></td><td>Center</td><td>Status badges</td></tr>
+    <tr><td><code>---:</code></td><td>Right</td><td>Numbers and dates</td></tr>
+  </tbody>
+</table></div>
+<pre><code>| Item | Count | Status |
+| :--- | ---: | :---: |
+| Drafts | 12 | Open |
+| Reviews | 3 | Done |</code></pre>
+<p>Alignment is a rendering hint. GitHub applies it to the column's cells, and most GFM renderers do the same. A strict CommonMark renderer does not recognize the table at all, so alignment is not a portability feature.</p>
+
+<h2 id="cells">Pipes, inline content, and line breaks</h2>
+<p>Cell content is parsed as inline Markdown, so emphasis, code spans, and links work inside cells:</p>
+<pre><code>| Command | What it does |
+| --- | --- |
+| `npm run build` | Builds the **production** bundle |
+| [Docs](/docs) | Opens the documentation |</code></pre>
+<p>To put a literal pipe inside a cell, escape it with a backslash. This applies inside code spans too, because the pipe would otherwise end the cell:</p>
+<pre><code>| Expression | Meaning |
+| --- | --- |
+| `a \| b` | Bitwise OR |
+| `x \|\| y` | Logical OR |</code></pre>
+<p>Tables have no merged cells and no multi-line cells. A raw newline ends the row. If a cell needs a second line, use an HTML break element where raw HTML is allowed:</p>
+<pre><code>| Field | Notes |
+| --- | --- |
+| Status | Draft&lt;br&gt;Needs review |</code></pre>
+
+<h2 id="readable">Readable source</h2>
+<p>Padded columns make the Markdown source much easier to review and diff. Compare a compact table with the same table padded to column width:</p>
+<pre><code>| Task | Owner | Status |
+| --- | --- | --- |
+| Draft outline | Maya | Done |
+| Review | Team | In progress |</code></pre>
+<pre><code>| Task          | Owner | Status      |
+| ------------- | ----- | ----------- |
+| Draft outline | Maya  | Done        |
+| Review        | Team  | In progress |</code></pre>
+<p>Both render identically. The padded version keeps the pipes in a vertical line, so a missing cell or a shifted column is visible immediately. Padding the delimiter row with hyphens to the same width is the convention used by formatters such as Prettier.</p>
+<p>You do not have to align the pipes by hand. The <a href="/tools/markdown-table-editor">Markdown table generator</a> lets you edit cells in a grid, set alignment per column, paste from a spreadsheet, and copy padded GFM source.</p>
+
+<h2 id="mistakes">Mistakes that break a table</h2>
+<ul>
+  <li><strong>Missing delimiter row.</strong> A header row followed directly by body rows is just text with pipes.</li>
+  <li><strong>Delimiter cell count mismatch.</strong> Three headers and two delimiter cells means no table.</li>
+  <li><strong>Unescaped pipe in a cell.</strong> The row splits into an extra column and the table shifts.</li>
+  <li><strong>Blank line inside the table.</strong> The table ends at the first empty line; the remaining rows render as text.</li>
+  <li><strong>Text immediately before the table.</strong> Leave a blank line before the header row so the table starts as its own block.</li>
+  <li><strong>Delimiter row with letters or spaces inside a cell.</strong> A delimiter cell may contain only hyphens, optional colons, and surrounding spaces.</li>
+</ul>
+
+<h2 id="compatibility">CommonMark vs GFM</h2>
+<p>Tables are defined in the GitHub Flavored Markdown specification as an extension. GitHub, GitLab, Markups, and most modern Markdown tools render them. A strict CommonMark renderer shows the pipes as plain text. Before publishing, check the destination renderer and preview the exported document. The <a href="/seo/compatibility-lab">Markdown Compatibility Lab</a> includes a table in its downloadable test file, and the <a href="/blog/commonmark-vs-gfm-markdown">CommonMark vs GFM guide</a> explains the extension model.</p>
+
+<section class="article-sources"><h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://github.github.com/gfm/#tables-extension-">GFM specification: Tables (extension)</a></li>
+  <li><a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables">GitHub Docs: Organizing information with tables</a></li>
+  <li><a href="https://spec.commonmark.org/0.31.2/">CommonMark specification</a></li>
+  <li><a href="/tools/markdown-table-editor">Markdown table generator</a>, the <a href="/seo/cheatsheet">Markdown cheatsheet</a>, and the <a href="/markdown-guide">Markups Markdown guide</a></li>
+</ul>
+</section>
+<aside class="editorial-note">Prepared with AI assistance using the linked primary documentation. Examples describe a writing workflow; support depends on the destination renderer and its configuration.</aside>
+<p class="quiet-tool-link">Want to inspect a small example? <a href="/">Try it in a Markdown preview</a>, then verify your publishing destination.</p>
+<p><a href="/blog">All Markdown articles</a></p>
+</article></main></div>
+<script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
 </body></html>

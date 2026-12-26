@@ -4,31 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index,follow">
-  <title>CommonMark vs GFM: Differences and Examples | Markups</title>
-  <meta name="description" content="See which Markdown features are core CommonMark or GFM extensions, compare concrete examples, and check why a destination may render them differently.">
+  <title>CommonMark vs GFM: Make Markdown Portable | Markups Blog</title>
+  <meta name="description" content="CommonMark is the standardized core; GitHub Flavored Markdown is a strict superset that adds tables, task lists, strikethrough, and autolinks. Compare the dialects and write Markdown that travels.">
   <link rel="canonical" href="https://markups.dev/blog/commonmark-vs-gfm-markdown">
   <link rel="stylesheet" href="/css/content-pages.css">
   <link rel="stylesheet" href="/css/editorial.css">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://markups.dev/blog/commonmark-vs-gfm-markdown">
-  <meta property="og:title" content="CommonMark vs GFM: Differences and Examples">
-  <meta property="og:description" content="See which Markdown features are core CommonMark or GFM extensions, compare concrete examples, and check why a destination may render them differently.">
+  <meta property="og:title" content="CommonMark vs GFM: Make Markdown Portable">
+  <meta property="og:description" content="CommonMark is the standardized core; GitHub Flavored Markdown is a strict superset that adds tables, task lists, strikethrough, and autolinks. Compare the dialects and write Markdown that travels.">
   <meta property="og:image" content="https://markups.dev/image/og-image.png">
   <meta property="og:site_name" content="Markups">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CommonMark vs GFM: Differences and Examples">
-  <meta name="twitter:description" content="See which Markdown features are core CommonMark or GFM extensions, compare concrete examples, and check why a destination may render them differently.">
+  <meta name="twitter:title" content="CommonMark vs GFM: Make Markdown Portable">
+  <meta name="twitter:description" content="CommonMark is the standardized core; GitHub Flavored Markdown is a strict superset that adds tables, task lists, strikethrough, and autolinks. Compare the dialects and write Markdown that travels.">
   <meta name="twitter:image" content="https://markups.dev/image/og-image.png">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org","@type":"Article",
-    "headline":"CommonMark vs GFM: Differences and Examples",
-    "description":"See which Markdown features are core CommonMark or GFM extensions, compare concrete examples, and check why a destination may render them differently.",
-    "datePublished":"2026-11-04","dateModified":"2026-11-05",
+    "headline":"CommonMark vs GFM: Make Markdown Portable",
+    "description":"CommonMark is the standardized core; GitHub Flavored Markdown is a strict superset that adds tables, task lists, strikethrough, and autolinks. Compare the dialects and write Markdown that travels.",
+    "datePublished":"2026-11-04","dateModified":"2026-12-26",
     "author":{"@type":"Organization","name":"Markups Editorial","url":"https://markups.dev/blog"},
     "publisher":{"@type":"Organization","name":"Markups","url":"https://markups.dev","logo":{"@type":"ImageObject","url":"https://markups.dev/image/og-image.png"}},
     "mainEntityOfPage":"https://markups.dev/blog/commonmark-vs-gfm-markdown",
-    "articleSection":"Open-source documentation","inLanguage":"en"
+    "articleSection":"Markdown reference","inLanguage":"en"
   }
   </script>
 <link rel="stylesheet" href="/css/journal.css">
@@ -36,82 +36,80 @@
 <body class="journal-article"><a class="skip-editorial" href="#main-content">Skip to content</a><nav class="editorial-nav" aria-label="Site navigation"><a class="editorial-brand" href="/landing"><span>M</span> Markups<span class="journal-label"> / Journal</span></a><div><a href="/blog">Articles</a><a href="/markdown-guide">Markdown guide</a><a href="/blog/markdown-troubleshooting">Troubleshooting</a><a href="/" class="editorial-editor">Open editor ↗</a></div></nav>
   <div class="page-shell editorial-shell">
     <header class="hero">
-      <div class="eyebrow">Markups Blog · Open-source documentation</div>
-      <h1>CommonMark vs GFM: What Changes?</h1>
-      <p class="lede">A preview works in one place and breaks in another. Find out whether the cause is core Markdown syntax, a GFM extension, or a renderer-specific setting.</p>
-      <div class="editorial-meta"><span>Markups Editorial</span><span>November 4, 2026</span><span>4 min read</span></div>
+      <div class="eyebrow">Markdown reference</div>
+      <h1>CommonMark vs GFM: Make Markdown Portable</h1>
+      <p class="lede">CommonMark defines a standardized core syntax. GitHub Flavored Markdown builds on it and adds specific extensions. Knowing which features belong to which layer explains why the same file looks different in two tools.</p>
+      <div class="editorial-meta"><span>Markups Editorial</span><span>Updated December 26, 2026</span><span>7 min read</span></div>
     </header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Markups</a></li><li><a href="/blog">Blog</a></li></ol></nav><main class="editorial-main" id="main-content">
-  <aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#symptom">Why output differs</a><a href="#comparison">Compare the syntax</a><a href="#examples">Try both examples</a><a href="#debug">Debug a mismatch</a><a href="#portable">Keep it portable</a><a href="#sources">Primary specifications</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside>
-  <article class="card article-body">
-    <p><strong>If Markdown looks different between tools, the source may be valid in both.</strong> Markdown is interpreted by a renderer. CommonMark defines a core syntax; GitHub Flavored Markdown (GFM) builds on CommonMark and adds specific extensions. A third product can support only part of either set, or apply its own settings.</p>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Markups</a></li><li><a href="/blog">Blog</a></li></ol></nav><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#layers">Two layers: core and extensions</a><a href="#gfm-adds">What GFM adds</a><a href="#same">What stays the same</a><a href="#why-differs">Why the same source renders differently</a><a href="#portable">Write Markdown that travels</a><a href="#table">Compatibility table</a><a href="#sources">Sources and further reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body">
+<p>If Markdown looks different between two tools, the source may be valid in both. Markdown is interpreted by a renderer. CommonMark specifies a core syntax; GitHub Flavored Markdown (GFM) is a strict superset of CommonMark that adds extensions. A third product can support only part of either set, or apply its own settings on top.</p>
 
-    <h2 id="symptom">Why output differs between a preview and GitHub</h2>
-    <p>Start by separating three questions: does the syntax belong to the specification you expect, does the destination implement that feature, and are renderer options changing the result? A local preview demonstrates that preview's behavior; it cannot guarantee another site or export will match.</p>
+<h2 id="layers">Two layers: core and extensions</h2>
+<p>CommonMark is a specification with a reference implementation and a test suite. It covers the syntax people use every day: headings, paragraphs, emphasis, lists, links, images, code blocks, blockquotes, and hard line breaks. GFM is based on the CommonMark specification and adds features that GitHub needed for user content. The GFM specification describes itself as a strict superset of CommonMark, with the additions marked as extensions.</p>
+<p>That means every valid CommonMark document is also valid GFM. The reverse is not true: a document that uses a GFM extension may render as plain text in a strict CommonMark renderer.</p>
 
-    <h2 id="comparison">CommonMark and GFM at a glance</h2>
-    <div class="table-scroll"><table><thead><tr><th>Syntax or behavior</th><th>CommonMark core</th><th>GFM specification</th></tr></thead><tbody>
-      <tr><td>Headings, paragraphs, emphasis, links, lists, blockquotes and fenced code</td><td>Yes</td><td>Yes</td></tr>
-      <tr><td>Pipe tables</td><td>No</td><td>Extension</td></tr>
-      <tr><td>Task-list markers such as <code>- [ ]</code></td><td>No</td><td>Extension</td></tr>
-      <tr><td>Strikethrough such as <code>~~text~~</code></td><td>No</td><td>Extension</td></tr>
-      <tr><td>Bare-URL autolinking</td><td>Not part of the core syntax</td><td>Extension</td></tr>
-      <tr><td>Math, Mermaid diagrams, and alert callouts</td><td>No</td><td>Not defined by the GFM specification</td></tr>
-    </tbody></table></div>
-    <p>GFM documents extensions such as tables, task-list items, strikethrough, and autolinks. Math and diagram fences need additional renderer support. A platform may add more features of its own, so “supports Markdown” is not a complete compatibility statement.</p>
+<h2 id="gfm-adds">What GFM adds</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Extension</th><th>Example</th><th>In strict CommonMark</th></tr></thead>
+  <tbody>
+    <tr><td>Tables</td><td><code>| A | B |</code> with a delimiter row</td><td>Shown as text with pipes</td></tr>
+    <tr><td>Task list items</td><td><code>- [x] Done</code></td><td>Shown as a list item with literal brackets</td></tr>
+    <tr><td>Strikethrough</td><td><code>~~old~~</code></td><td>Shown with literal tildes</td></tr>
+    <tr><td>Autolinks</td><td><code>www.example.com</code></td><td>Not linked unless written as a full URL or angle-bracket autolink</td></tr>
+    <tr><td>Disallowed raw HTML</td><td>Certain tags are filtered</td><td>Raw HTML rules differ</td></tr>
+  </tbody>
+</table></div>
+<p>GitHub also performs post-processing and sanitization after GFM is converted to HTML. A table or task list that renders on GitHub may still be stripped or restyled by another host.</p>
 
-    <h2 id="examples">Compare a core example with GFM extensions</h2>
-    <p>This first sample uses CommonMark core structures:</p>
-    <pre><code>## Release review
+<h2 id="same">What stays the same</h2>
+<p>Core syntax behaves the same in both specifications: ATX headings (<code>#</code>), paragraphs, emphasis with <code>*</code> or <code>_</code>, bullet and ordered lists, inline links and images, fenced and indented code blocks, blockquotes, and backslash escapes. If a document uses only these features, it travels well between CommonMark and GFM renderers.</p>
+<p>Renderer settings can still change the output. Soft line breaks, heading IDs, syntax highlighting, and HTML sanitization are implementation choices rather than dialect features.</p>
 
-The package is ready for review.
+<h2 id="why-differs">Why the same source renders differently</h2>
+<ul>
+  <li><strong>Soft line breaks.</strong> CommonMark treats a single newline inside a paragraph as a soft break that may render as a space. Markups sets the parser's <code>breaks</code> option to true, so a single newline renders as a visible break in its preview. The same file can look like one paragraph elsewhere.</li>
+  <li><strong>Heading IDs.</strong> Fragment links depend on the IDs the renderer generates. Markups uses a heading-ID extension; another renderer may slug headings differently.</li>
+  <li><strong>Extensions beyond GFM.</strong> Math (KaTeX or MathJax), Mermaid diagrams, footnotes, and emoji shortcodes are not part of CommonMark or the GFM specification. Each depends on the renderer.</li>
+  <li><strong>HTML sanitization.</strong> One renderer allows raw HTML and another strips it, so an <code>&lt;img&gt;</code> or <code>&lt;br&gt;</code> can disappear.</li>
+  <li><strong>Syntax highlighting.</strong> A language identifier requests highlighting, but the renderer must include a grammar for that language.</li>
+</ul>
 
-- Check the changelog
-- Verify the install steps
+<h2 id="portable">Write Markdown that travels</h2>
+<ol>
+  <li>Keep essential meaning in core syntax: headings, paragraphs, lists, links, and code blocks.</li>
+  <li>Treat tables, task lists, strikethrough, math, and diagrams as enhancements. Do not put information in a table that readers cannot get from the surrounding prose.</li>
+  <li>Write hard line breaks explicitly with a backslash or two trailing spaces when the break matters.</li>
+  <li>Use lowercase language identifiers for fenced code blocks.</li>
+  <li>Test the document in the destination renderer, not only in a local preview.</li>
+  <li>Keep the editable Markdown source alongside any exported HTML or PDF.</li>
+</ol>
 
-```sh
-npm test
-```</code></pre>
-    <p>Now try a GFM sample. The table, task markers, strikethrough, and bare URL depend on the destination implementing those extensions:</p>
-    <pre><code>| Check | Status |
-| --- | --- |
-| Changelog | Ready |
-| Install steps | Review |
+<h2 id="table">Compatibility table</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Feature</th><th>CommonMark</th><th>GFM</th><th>Markups preview</th></tr></thead>
+  <tbody>
+    <tr><td>Headings, lists, links, images, code</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Tables</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Task lists</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Strikethrough</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Single newline as a visible break</td><td>Renderer choice</td><td>Renderer choice</td><td>Yes (<code>breaks</code> enabled)</td></tr>
+    <tr><td>Math</td><td>No</td><td>No</td><td>KaTeX</td></tr>
+    <tr><td>Mermaid diagrams</td><td>No</td><td>No</td><td>Yes</td></tr>
+  </tbody>
+</table></div>
+<p>The <a href="/seo/compatibility-lab">Markdown Compatibility Lab</a> has a downloadable test file covering tables, math, Mermaid, and code blocks. The <a href="/seo/cheatsheet">Markdown cheatsheet</a> is a quick syntax reference, and the <a href="/markdown-guide">Markups Markdown guide</a> lists what the Markups renderer supports today.</p>
 
-- [x] Run the tests
-- [ ] Verify the release
-
-~~Old command~~
-
-https://example.com</code></pre>
-    <p>If a table displays as pipes or <code>~~text~~</code> stays unchanged, check the renderer before rewriting the whole document. A valid extension can simply be unsupported there.</p>
-
-    <h2 id="debug">Debug a mismatch with a small test</h2>
-    <ol>
-      <li>Copy the smallest source sample that shows the problem. Remove private or unrelated document text.</li>
-      <li>Record the destination, its Markdown flavor if documented, and any relevant option or plugin.</li>
-      <li>Compare one feature at a time: a table, task list, autolink, or line break.</li>
-      <li>Inspect the saved file and final destination separately from the live preview.</li>
-      <li>Keep the original Markdown so you can switch renderers without losing source structure.</li>
-    </ol>
-    <p>Line breaks are a common false alarm: CommonMark treats an ordinary newline inside a paragraph as a soft break. A renderer may output that as a space or line ending; a blank line starts a new paragraph, while two trailing spaces or a backslash before the newline create a hard break. Some renderers also offer an option that turns soft breaks into hard breaks.</p>
-
-    <h2 id="portable">Keep the document portable</h2>
-    <ul>
-      <li>Use core syntax when the same source must render in many destinations.</li>
-      <li>When using GFM-only features, label the requirement and preview the target platform.</li>
-      <li>Keep essential instructions in prose instead of relying on a table or checkbox alone.</li>
-      <li>Check links and relative image paths after moving the Markdown file.</li>
-      <li>Inspect each export format independently; a browser preview does not validate a PDF or another application's renderer.</li>
-    </ul>
-    <p>For a quick compatibility check, paste the examples into <a href="/">the Markups preview</a>, then test the same source in its intended destination. Markups is one renderer in that comparison, not a guarantee that every destination behaves the same.</p>
-
-    <section class="article-sources"><h2 id="sources">Primary specifications and related guides</h2><ul>
-      <li><a href="https://spec.commonmark.org/0.31.2/">CommonMark specification 0.31.2</a> — core syntax and line-break rules.</li>
-      <li><a href="https://github.github.com/gfm/">GitHub Flavored Markdown specification</a> — tables, task-list items, strikethrough, and autolinks.</li>
-      <li><a href="/markdown-guide">Markdown guide</a> and <a href="/seo/compatibility-lab">renderer compatibility lab</a>.</li>
-    </ul></section>
-    <aside class="editorial-note">Examples were checked against the linked primary specifications on November 5, 2026. Destination support and configuration can change; verify the renderer where the document will be read.</aside>
-  </article>
-</main></div><script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
+<section class="article-sources"><h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://spec.commonmark.org/0.31.2/">CommonMark specification</a></li>
+  <li><a href="https://github.github.com/gfm/">GitHub Flavored Markdown specification</a></li>
+  <li><a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">GitHub Docs: Basic writing and formatting syntax</a></li>
+  <li><a href="/markdown-guide#markups-support">Markups Markdown guide: what Markups supports today</a></li>
+</ul>
+</section>
+<aside class="editorial-note">Prepared with AI assistance using the linked primary documentation. Examples describe a writing workflow; support depends on the destination renderer and its configuration.</aside>
+<p class="quiet-tool-link">Want to inspect a small example? <a href="/">Try it in a Markdown preview</a>, then verify your publishing destination.</p>
+<p><a href="/blog">All Markdown articles</a></p>
+</article></main></div>
+<script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
 </body></html>

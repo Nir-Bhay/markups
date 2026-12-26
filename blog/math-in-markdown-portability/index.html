@@ -4,31 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index,follow">
-  <title>Math in Markdown: KaTeX Syntax and Portability | Markups</title>
-  <meta name="description" content="Math is a renderer extension, so delimiters and commands depend on the application. Learn with an example and compatibility checks.">
+  <title>Math in Markdown: KaTeX Syntax and Portability | Markups Blog</title>
+  <meta name="description" content="Write math in Markdown with inline and display delimiters, understand KaTeX vs MathJax differences, avoid dollar-sign pitfalls, and check formulas in the destination renderer.">
   <link rel="canonical" href="https://markups.dev/blog/math-in-markdown-portability">
   <link rel="stylesheet" href="/css/content-pages.css">
   <link rel="stylesheet" href="/css/editorial.css">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://markups.dev/blog/math-in-markdown-portability">
   <meta property="og:title" content="Math in Markdown: KaTeX Syntax and Portability">
-  <meta property="og:description" content="Math is a renderer extension, so delimiters and commands depend on the application. Learn with an example and compatibility checks.">
+  <meta property="og:description" content="Write math in Markdown with inline and display delimiters, understand KaTeX vs MathJax differences, avoid dollar-sign pitfalls, and check formulas in the destination renderer.">
   <meta property="og:image" content="https://markups.dev/image/og-image.png">
   <meta property="og:site_name" content="Markups">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Math in Markdown: KaTeX Syntax and Portability">
-  <meta name="twitter:description" content="Math is a renderer extension, so delimiters and commands depend on the application. Learn with an example and compatibility checks.">
+  <meta name="twitter:description" content="Write math in Markdown with inline and display delimiters, understand KaTeX vs MathJax differences, avoid dollar-sign pitfalls, and check formulas in the destination renderer.">
   <meta name="twitter:image" content="https://markups.dev/image/og-image.png">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org","@type":"Article",
     "headline":"Math in Markdown: KaTeX Syntax and Portability",
-    "description":"Math is a renderer extension, so delimiters and commands depend on the application. Learn with an example and compatibility checks.",
-    "datePublished":"2026-11-04","dateModified":"2026-11-04",
+    "description":"Write math in Markdown with inline and display delimiters, understand KaTeX vs MathJax differences, avoid dollar-sign pitfalls, and check formulas in the destination renderer.",
+    "datePublished":"2026-11-04","dateModified":"2026-12-26",
     "author":{"@type":"Organization","name":"Markups Editorial","url":"https://markups.dev/blog"},
     "publisher":{"@type":"Organization","name":"Markups","url":"https://markups.dev","logo":{"@type":"ImageObject","url":"https://markups.dev/image/og-image.png"}},
     "mainEntityOfPage":"https://markups.dev/blog/math-in-markdown-portability",
-    "articleSection":"Open-source documentation","inLanguage":"en"
+    "articleSection":"Markdown reference","inLanguage":"en"
   }
   </script>
 <link rel="stylesheet" href="/css/journal.css">
@@ -36,15 +36,84 @@
 <body class="journal-article"><a class="skip-editorial" href="#main-content">Skip to content</a><nav class="editorial-nav" aria-label="Site navigation"><a class="editorial-brand" href="/landing"><span>M</span> Markups<span class="journal-label"> / Journal</span></a><div><a href="/blog">Articles</a><a href="/markdown-guide">Markdown guide</a><a href="/blog/markdown-troubleshooting">Troubleshooting</a><a href="/" class="editorial-editor">Open editor ↗</a></div></nav>
   <div class="page-shell editorial-shell">
     <header class="hero">
-      <div class="eyebrow">Markups Blog · Open-source documentation</div>
+      <div class="eyebrow">Markdown reference</div>
       <h1>Math in Markdown: KaTeX Syntax and Portability</h1>
-      <p class="lede">Math is a renderer extension, so delimiters and commands depend on the application. Learn with an example and compatibility checks.</p>
-      <div class="editorial-meta"><span>Markups Editorial</span><span>November 4, 2026</span><span>2 min read</span></div>
+      <p class="lede">Math is a renderer extension, so delimiters and supported commands depend on the application. This guide covers inline and display math, the dollar-sign pitfalls, and what changes between KaTeX and MathJax.</p>
+      <div class="editorial-meta"><span>Markups Editorial</span><span>Updated December 26, 2026</span><span>7 min read</span></div>
     </header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Markups</a></li><li><a href="/blog">Blog</a></li></ol></nav><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#section-1">Choose the structure for your readers</a><a href="#section-2">A small example to try</a><a href="#section-3">Check compatibility before sharing</a><a href="#section-4">A practical review checklist</a><a href="#section-5">Primary source and further reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body"><figure class="workflow-figure"><figcaption>A practical mental model</figcaption><ol><li><span>01</span><strong>Inspect the source</strong></li><li><span>02</span><strong>Check the renderer</strong></li><li><span>03</span><strong>Verify the destination</strong></li></ol><p>Each step answers a different question. Verify the final document in its actual destination.</p></figure><h2 id="section-1">Choose the structure for your readers</h2><p>Math is a renderer extension, so delimiters and commands depend on the application. Define variables, units and assumptions in ordinary prose before introducing the equation. A formula alone rarely explains the reasoning.</p><h2 id="section-2">A small example to try</h2><pre><code>Inline: $E = mc^2$
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Markups</a></li><li><a href="/blog">Blog</a></li></ol></nav><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#delimiters">Inline and display math</a><a href="#renderers">Delimiters across renderers</a><a href="#dollars">Dollar signs in prose</a><a href="#katex">KaTeX vs MathJax</a><a href="#portable">A portable math checklist</a><a href="#export">Exports and math</a><a href="#sources">Sources and further reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body">
+<p>Markdown has no math syntax in its core specification. Math support comes from a renderer extension, usually KaTeX or MathJax, and the extension decides which delimiters and LaTeX commands work. That is why the same formula can render in one preview and appear as raw text in another.</p>
+
+<h2 id="delimiters">Inline and display math</h2>
+<p>The most common convention wraps inline math in single dollar signs and display math in double dollar signs:</p>
+<pre><code>Inline: $E = mc^2$
 
 Display:
+
 $$
-x = \frac{a}{b}
-$$</code></pre><p>Paste this example into the editor and compare the source with its preview. Change one element at a time so you can identify which syntax controls the result.</p><h2 id="section-3">Check compatibility before sharing</h2><p>Markups uses KaTeX. Check its supported-functions reference before relying on LaTeX packages or custom macros. Reduce failing formulas to a minimal expression. Test inline math, display math and unusual commands in the final destination. Markups PDF output is image-based; preserve your original Markdown.</p><h2 id="section-4">A practical review checklist</h2><ol><li>Check headings and labels explain the content without extra context.</li><li>Test the example in the destination where people will read it.</li><li>Verify links and relative asset paths after moving the file.</li><li>Inspect exported documents separately from the live preview.</li><li>Keep the editable Markdown original alongside distributed copies.</li></ol><h2 id="section-5">Primary source and further reading</h2><p><a href="https://katex.org/docs/supported.html">Read the specification or project documentation</a>. Explore the <a href="/markdown-guide">complete Markdown guide</a> and <a href="/seo/compatibility-lab">Compatibility Lab</a>.</p><aside class="editorial-note">Prepared with AI assistance using the linked primary documentation. Examples describe a writing workflow; support depends on the destination renderer and its configuration.</aside><p class="quiet-tool-link">Want to inspect a small example? <a href="/">Try it in a Markdown preview</a>, then verify your publishing destination.</p><p><a href="/blog">All Markdown articles</a></p></article></main></div><script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$</code></pre>
+<p>Inline math sits in the flow of a sentence. Display math is centered on its own line and is easier to read for fractions, sums, and matrices. Markups renders both with KaTeX.</p>
+<pre><code>$$
+\sum_{i=1}^{n} i = \frac{n(n+1)}{2}
+$$</code></pre>
+<p>Define variables, units, and assumptions in ordinary prose before the equation. A formula on its own rarely explains the reasoning, and readers using a renderer without math support will only see the source.</p>
+
+<h2 id="renderers">Delimiters across renderers</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Destination</th><th>Engine</th><th>Delimiters</th></tr></thead>
+  <tbody>
+    <tr><td>Markups</td><td>KaTeX</td><td><code>$...$</code> inline, <code>$$...$$</code> display</td></tr>
+    <tr><td>GitHub (Markdown files, issues)</td><td>MathJax</td><td><code>$...$</code> inline, <code>$$...$$</code> display</td></tr>
+    <tr><td>MathJax-based sites</td><td>MathJax</td><td>Often <code>\(...\)</code> and <code>\[...\]</code>, sometimes <code>$...$</code></td></tr>
+    <tr><td>Pandoc</td><td>Various</td><td><code>$...$</code> and <code>$$...$$</code></td></tr>
+    <tr><td>Strict CommonMark renderer</td><td>None</td><td>No math; dollar signs stay as text</td></tr>
+  </tbody>
+</table></div>
+<p>GitHub's documentation states that it supports LaTeX-formatted math in Markdown and uses MathJax as its rendering engine. Markups uses KaTeX. Both accept the dollar-sign delimiters for common formulas, but they do not implement the same command set.</p>
+
+<h2 id="dollars">Dollar signs in prose</h2>
+<p>Because <code>$</code> is a math delimiter in many renderers, a sentence with two prices can be mistaken for an equation: <code>It costs $5 and $10</code> may render the text between the dollar signs as math. The safe habits are:</p>
+<ul>
+  <li>Escape a literal dollar sign with a backslash: <code>\$5</code>.</li>
+  <li>Put prices or code-like strings in a code span: <code>`$5`</code>.</li>
+  <li>Keep a space after a currency dollar sign and avoid pairing two of them in one sentence.</li>
+</ul>
+<p>Markups is careful not to consume currency prose as inline math, but other renderers may not be. If a document contains prices, test it in the destination.</p>
+
+<h2 id="katex">KaTeX vs MathJax</h2>
+<p>KaTeX is built for speed and renders during page load; MathJax supports a broader set of LaTeX packages and macros. For everyday formulas the two overlap heavily, but portability problems appear around the edges:</p>
+<ul>
+  <li><strong>Package-specific commands.</strong> KaTeX does not load LaTeX packages, so commands that depend on a package are not available. Check the KaTeX supported-functions list before using one.</li>
+  <li><strong>Custom macros.</strong> Macros must be configured by the host page. A macro that works on one site may be undefined on another.</li>
+  <li><strong>Cross-references.</strong> Commands such as <code>\label</code> and <code>\ref</code> are not part of the KaTeX core; use explicit equation numbers or plain text references instead.</li>
+  <li><strong>Error handling.</strong> KaTeX renders an error in place of a formula it cannot parse. Reduce a failing formula to the smallest expression that still fails, then check the command in the supported-functions list.</li>
+</ul>
+
+<h2 id="portable">A portable math checklist</h2>
+<ol>
+  <li>Use <code>$...$</code> for inline math and <code>$$...$$</code> for display math.</li>
+  <li>Stick to standard commands such as <code>\frac</code>, <code>\sqrt</code>, <code>\sum</code>, <code>\int</code>, <code>\left</code>, <code>\right</code>, and Greek letters.</li>
+  <li>Escape literal dollar signs in prose with <code>\$</code>.</li>
+  <li>Keep the equation in its own paragraph with blank lines around the display block.</li>
+  <li>Test the formula in the destination renderer, not only in a local preview.</li>
+  <li>Keep the original Markdown source alongside any exported document.</li>
+</ol>
+
+<h2 id="export">Exports and math</h2>
+<p>Exports can behave differently from the live preview. Markups PDF output is image-based, so formulas are part of the page image rather than selectable text. Inspect any exported HTML or PDF separately and confirm that the math is readable and complete. The <a href="/seo/examples/math">KaTeX math examples page</a> has more formulas to try, and the <a href="/seo/compatibility-lab">Compatibility Lab</a> includes a math block in its downloadable test file.</p>
+
+<section class="article-sources"><h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://katex.org/docs/supported.html">KaTeX documentation: Supported functions</a></li>
+  <li><a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions">GitHub Docs: Writing mathematical expressions</a></li>
+  <li><a href="/seo/examples/math">Markups KaTeX math examples</a> and the <a href="/markdown-guide">Markups Markdown guide</a></li>
+  <li><a href="/blog/commonmark-vs-gfm-markdown">CommonMark vs GFM: make Markdown portable</a></li>
+</ul>
+</section>
+<aside class="editorial-note">Prepared with AI assistance using the linked primary documentation. Examples describe a writing workflow; support depends on the destination renderer and its configuration.</aside>
+<p class="quiet-tool-link">Want to inspect a small example? <a href="/">Try it in a Markdown preview</a>, then verify your publishing destination.</p>
+<p><a href="/blog">All Markdown articles</a></p>
+</article></main></div>
+<script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
 </body></html>

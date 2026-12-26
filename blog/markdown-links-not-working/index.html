@@ -5,24 +5,108 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index,follow">
   <title>Markdown Links Not Working? Check Paths and Headings | Markups Blog</title>
-  <meta name="description" content="Valid Markdown can still point to the wrong destination. Separate the label readers see from the address the browser actually opens.">
+  <meta name="description" content="Fix broken Markdown links: relative vs root-relative paths, heading anchor IDs, spaces and parentheses in URLs, reference links, and links that 404 only after publishing.">
   <link rel="canonical" href="https://markups.dev/blog/markdown-links-not-working">
   <link rel="stylesheet" href="/css/content-pages.css">
   <link rel="stylesheet" href="/css/editorial.css">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://markups.dev/blog/markdown-links-not-working">
   <meta property="og:title" content="Markdown Links Not Working? Check Paths and Headings">
-  <meta property="og:description" content="Valid Markdown can still point to the wrong destination. Separate the label readers see from the address the browser actually opens.">
+  <meta property="og:description" content="Fix broken Markdown links: relative vs root-relative paths, heading anchor IDs, spaces and parentheses in URLs, reference links, and links that 404 only after publishing.">
   <meta property="og:image" content="https://markups.dev/image/og-image.png">
   <meta property="og:site_name" content="Markups">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Markdown Links Not Working? Check Paths and Headings">
-  <meta name="twitter:description" content="Valid Markdown can still point to the wrong destination. Separate the label readers see from the address the browser actually opens.">
+  <meta name="twitter:description" content="Fix broken Markdown links: relative vs root-relative paths, heading anchor IDs, spaces and parentheses in URLs, reference links, and links that 404 only after publishing.">
   <meta name="twitter:image" content="https://markups.dev/image/og-image.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Markdown Links Not Working? Check Paths and Headings", "description": "Valid Markdown can still point to the wrong destination. Separate the label readers see from the address the browser actually opens.", "datePublished": "2026-11-04", "dateModified": "2026-11-04", "author": {"@type": "Organization", "name": "Markups Editorial"}, "mainEntityOfPage": "https://markups.dev/blog/markdown-links-not-working", "inLanguage": "en"}</script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org","@type":"Article",
+    "headline":"Markdown Links Not Working? Check Paths and Headings",
+    "description":"Fix broken Markdown links: relative vs root-relative paths, heading anchor IDs, spaces and parentheses in URLs, reference links, and links that 404 only after publishing.",
+    "datePublished":"2026-11-04","dateModified":"2026-12-26",
+    "author":{"@type":"Organization","name":"Markups Editorial","url":"https://markups.dev/blog"},
+    "publisher":{"@type":"Organization","name":"Markups","url":"https://markups.dev","logo":{"@type":"ImageObject","url":"https://markups.dev/image/og-image.png"}},
+    "mainEntityOfPage":"https://markups.dev/blog/markdown-links-not-working",
+    "articleSection":"Troubleshooting","inLanguage":"en"
+  }
+  </script>
 <link rel="stylesheet" href="/css/journal.css">
 </head>
-<body class="journal-article"><a class="skip-editorial" href="#main-content">Skip to content</a><nav class="editorial-nav" aria-label="Site navigation"><a class="editorial-brand" href="/landing"><span>M</span> Markups<span class="journal-label"> / Journal</span></a><div><a href="/blog">Articles</a><a href="/markdown-guide">Markdown guide</a><a href="/blog/markdown-troubleshooting">Troubleshooting</a><a href="/" class="editorial-editor">Open editor ↗</a></div></nav><div class="page-shell editorial-shell"><header class="hero"><div class="eyebrow">Troubleshooting</div><h1>Markdown Links Not Working? Check Paths and Headings</h1><p class="lede">Valid Markdown can still point to the wrong destination. Separate the label readers see from the address the browser actually opens.</p><div class="editorial-meta"><span>Markups Editorial</span><span>November 4, 2026</span></div></header><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#section-1">Find the smallest failing example</a><a href="#section-2">Check the destination behavior</a><a href="#section-3">A repeatable debugging sequence</a><a href="#section-4">Keep the repair portable</a><a href="#section-5">When a preview tool helps</a><a href="#section-6">Sources and related reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body"><figure class="workflow-figure"><figcaption>A practical mental model</figcaption><ol><li><span>01</span><strong>Inspect the source</strong></li><li><span>02</span><strong>Check the renderer</strong></li><li><span>03</span><strong>Verify the destination</strong></li></ol><p>Each step answers a different question. Verify the final document in its actual destination.</p></figure><h2 id="section-1">Find the smallest failing example</h2><p>A relative link starts at the current document folder. A root-relative link starts at the website root. Neither automatically means the root of every repository or documentation project. Inspect the rendered destination and its final response after redirects.</p><pre><code>[Setup guide](./docs/setup.md)
+<body class="journal-article"><a class="skip-editorial" href="#main-content">Skip to content</a><nav class="editorial-nav" aria-label="Site navigation"><a class="editorial-brand" href="/landing"><span>M</span> Markups<span class="journal-label"> / Journal</span></a><div><a href="/blog">Articles</a><a href="/markdown-guide">Markdown guide</a><a href="/blog/markdown-troubleshooting">Troubleshooting</a><a href="/" class="editorial-editor">Open editor ↗</a></div></nav>
+  <div class="page-shell editorial-shell">
+    <header class="hero">
+      <div class="eyebrow">Troubleshooting</div>
+      <h1>Markdown Links Not Working? Check Paths and Headings</h1>
+      <p class="lede">A Markdown link is text plus a destination. When it fails, the destination is being resolved from the wrong place, the heading anchor changed, or the target returns something other than the page you expect.</p>
+      <div class="editorial-meta"><span>Markups Editorial</span><span>Updated December 26, 2026</span><span>6 min read</span></div>
+    </header>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Markups</a></li><li><a href="/blog">Blog</a></li></ol></nav><main class="editorial-main" id="main-content"><aside class="reading-sidebar"><p class="eyebrow">IN THIS ARTICLE</p><nav aria-label="Article contents"><a href="#path-types">Relative, root-relative, and absolute</a><a href="#anchors">Links to headings</a><a href="#special-chars">Spaces, parentheses, and special characters</a><a href="#reference">Reference-style links</a><a href="#looks-broken">Links that look broken but are not</a><a href="#diagnosis">Diagnosis table</a><a href="#sources">Sources and further reading</a></nav><a class="sidebar-back" href="/blog">← All articles</a></aside><article class="card article-body">
+<p>Broken Markdown links are rarely a syntax problem. The brackets and parentheses parsed, the link is clickable, and the browser went somewhere. What went wrong is usually how the destination was resolved or what the target returned. Start by checking the link type.</p>
 
-[Installation section](#installation)</code></pre><h2 id="section-2">Check the destination behavior</h2><p>Heading fragments depend on how a renderer generates IDs. Renaming a heading, duplicate headings and punctuation can change those fragments. Copy the actual heading link when possible. For URLs containing spaces or parentheses, use supported escaping or angle-bracket destination syntax and test the full address.</p><h2 id="section-3">A repeatable debugging sequence</h2><ol><li>Save the failing source before editing it.</li><li>Remove surrounding content until a few lines reproduce the symptom.</li><li>Compare that sample with the destination documentation.</li><li>Change one thing at a time and check both source and output.</li><li>Restore the surrounding document and inspect the delivered version.</li></ol><p>This separates syntax errors from missing renderer features and inaccessible files. An example that works in one preview can still fail in the final publishing workflow.</p><h2 id="section-4">Keep the repair portable</h2><p>Record any required renderer extensions beside the example. Keep essential meaning in ordinary paragraphs and retain the editable original. Check links, assets and formatting after moving the file. Previewing locally helps diagnose the source; the final check belongs where people will actually read it.</p><h2 id="section-5">When a preview tool helps</h2><p>A side-by-side preview makes small source changes easier to inspect. Markups is one option for trying the example, but its renderer settings can differ from the publishing destination. Compare the destination output before considering the problem solved.</p><section class="article-sources"><h2 id="section-6">Sources and related reading</h2><p><a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#links">Primary syntax documentation</a> and the <a href="/blog/commonmark-vs-gfm-markdown">CommonMark and GFM compatibility guide</a>.</p></section><aside class="editorial-note">Prepared with AI assistance using primary documentation. Renderer versions and configuration can affect these examples.</aside></article></main></div><script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
+<h2 id="path-types">Relative, root-relative, and absolute</h2>
+<p>There are three kinds of destinations, and they resolve differently:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Form</th><th>Example</th><th>Resolved from</th></tr></thead>
+  <tbody>
+    <tr><td>Relative</td><td><code>[Setup](./docs/setup.md)</code></td><td>The folder containing the current Markdown file</td></tr>
+    <tr><td>Root-relative</td><td><code>[Home](/docs/)</code></td><td>The host's root: repository root on GitHub, site root on a static site</td></tr>
+    <tr><td>Absolute</td><td><code>[GitHub](https://github.com/)</code></td><td>The full URL as written</td></tr>
+  </tbody>
+</table></div>
+<p>Given a file at <code>docs/guide.md</code>, the relative link <code>./setup.md</code> points at <code>docs/setup.md</code>, while <code>../README.md</code> points at the repository root. Moving the Markdown file changes what <code>./</code> and <code>../</code> mean, so a link that worked in one folder can break after a reorganization. A root-relative link is not automatically the repository root: on a documentation site it points at the site root, which may be a subpath.</p>
+
+<h2 id="anchors">Links to headings</h2>
+<p>A fragment link such as <code>[Installation](#installation)</code> jumps to an element whose <code>id</code> matches the fragment. Markdown has no built-in heading ID syntax; the renderer generates IDs from the heading text. Most renderers lowercase the text, replace spaces with hyphens, and strip punctuation, so <code>## Install on Windows</code> becomes <code>#install-on-windows</code>. Duplicate headings usually get numeric suffixes such as <code>-1</code> and <code>-2</code>.</p>
+<p>Because the algorithm is renderer-specific, a fragment can work in one preview and fail on another site. Renaming a heading changes its ID and breaks every link to it. The reliable approach is to render the page, copy the actual link target from the heading, and update links whenever a heading is renamed. Markups generates heading IDs with a heading-ID extension; the exact slug rules may differ elsewhere.</p>
+
+<h2 id="special-chars">Spaces, parentheses, and special characters</h2>
+<p>A link destination cannot contain spaces unless it is wrapped in angle brackets or percent-encoded. Parentheses inside a destination must be balanced or escaped, otherwise the parser closes the link early.</p>
+<pre><code>[Spec](&lt;my file (v2).md&gt;)
+[Spec](my%20file%20%28v2%29.md)</code></pre>
+<p>The angle-bracket form is the easiest to read. For URLs, prefer percent-encoding: a space becomes <code>%20</code>, and a literal percent sign becomes <code>%25</code>. Do not encode the whole URL; encode only the characters that need it.</p>
+
+<h2 id="reference">Reference-style links</h2>
+<p>When the same URL appears many times, or when long URLs make the prose hard to read, use a reference link:</p>
+<pre><code>Read the [CommonMark specification][cm] before publishing.
+
+[cm]: https://spec.commonmark.org/0.31.2/</code></pre>
+<p>The label in the second pair of brackets matches a link reference definition elsewhere in the document. Labels are case-insensitive. Definitions are not rendered as visible text, so they can live at the bottom of the file. A missing or misspelled definition leaves the link text as plain text, which is a common reason a link "disappears".</p>
+
+<h2 id="looks-broken">Links that look broken but are not</h2>
+<ul>
+  <li><strong>A relative <code>.md</code> link works on GitHub but 404s on a static site.</strong> GitHub resolves <code>./setup.md</code> to the file in the repository; a published site may serve <code>/docs/setup/</code> or <code>/docs/setup.html</code> instead. Use the URL form the destination actually serves.</li>
+  <li><strong>The target redirects.</strong> A redirect is not a broken link, but the final URL may differ from the one you wrote. Check the address bar after clicking.</li>
+  <li><strong>A login page or soft 404 returns HTTP 200.</strong> The link is technically valid and still useless to readers. Open it in a private window to see what an anonymous visitor gets.</li>
+  <li><strong>Case differences.</strong> GitHub and Linux servers are case-sensitive; <code>./Docs/Setup.md</code> and <code>./docs/setup.md</code> are different paths.</li>
+  <li><strong>Links inside code blocks.</strong> Text inside backticks or a fenced block is not a link. If you are showing Markdown syntax, that is expected.</li>
+</ul>
+
+<h2 id="diagnosis">Diagnosis table</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td>Link text is not clickable</td><td>Missing destination, unbalanced brackets, or missing reference definition</td><td>Check the parentheses and the reference label</td></tr>
+    <tr><td>404 after clicking a relative link</td><td>Path resolved from a different folder or the file moved</td><td>Fix <code>./</code> and <code>../</code> for the current document location</td></tr>
+    <tr><td>Fragment link does nothing</td><td>Heading ID differs from the fragment</td><td>Copy the rendered heading link; update after renaming</td></tr>
+    <tr><td>Link breaks at a space or parenthesis</td><td>Unescaped destination</td><td>Use angle brackets or percent-encoding</td></tr>
+    <tr><td>Works on GitHub, 404 on the site</td><td>Published URL uses a different extension or path</td><td>Link to the published URL form</td></tr>
+    <tr><td>Link works for you, not for others</td><td>Private target or login page</td><td>Use a public destination or explain the access requirement</td></tr>
+  </tbody>
+</table></div>
+<p>Paste a link into the <a href="/">Markups editor</a> to check the syntax in preview. The <a href="/seo/cheatsheet">Markdown cheatsheet</a> has a short link reference, and the <a href="/markdown-guide">Markdown guide</a> covers heading IDs and renderer behavior.</p>
+
+<section class="article-sources"><h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://spec.commonmark.org/0.31.2/#links">CommonMark specification: Links</a> and <a href="https://spec.commonmark.org/0.31.2/#link-reference-definitions">Link reference definitions</a></li>
+  <li><a href="https://github.github.com/gfm/">GitHub Flavored Markdown specification</a></li>
+  <li><a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#links">GitHub Docs: Basic writing and formatting syntax — Links</a></li>
+  <li><a href="/blog/markdown-images-not-showing">Markdown images not showing</a> and the <a href="/markdown-guide">Markups Markdown guide</a></li>
+</ul>
+</section>
+<aside class="editorial-note">Prepared with AI assistance using the linked primary documentation. Examples describe a writing workflow; support depends on the destination renderer and its configuration.</aside>
+<p class="quiet-tool-link">Want to inspect a small example? <a href="/">Try it in a Markdown preview</a>, then verify your publishing destination.</p>
+<p><a href="/blog">All Markdown articles</a></p>
+</article></main></div>
+<script src="/js/editorial.js" defer></script><script type="module" src="/src/editorialTelemetry.js"></script>
 </body></html>
