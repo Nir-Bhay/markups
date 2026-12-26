@@ -5,7 +5,7 @@
  * suggestions are offered from the app menu.
  */
 
-import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
+import { getMonaco } from '../../core/editor/monaco-loader.js';
 import Typo from 'typo-js';
 import { collectSpellTargets } from './engine.js';
 
@@ -79,6 +79,8 @@ export function refreshSpellMarkers() {
     if (!editor) return;
     const model = editor.getModel();
     if (!model) return;
+    const monaco = getMonaco();
+    if (!monaco) return;
 
     if (!dictionary || !isSpellcheckEnabled()) {
         monaco.editor.setModelMarkers(model, OWNER, []);
@@ -124,7 +126,7 @@ export function setupSpellcheck(editor) {
     editor.onDidScrollChange?.(schedule);
     schedule();
     if (typeof window !== 'undefined') {
-        window.__getSpellMarkers = () => monaco.editor.getModelMarkers({ owner: OWNER });
+        window.__getSpellMarkers = () => getMonaco()?.editor.getModelMarkers({ owner: OWNER }) ?? [];
     }
 }
 
@@ -144,6 +146,8 @@ export function spellSuggestionsAtCursor() {
     if (!/^[A-Za-z][A-Za-z']+$/.test(word) || word.length < 2) return null;
     if (isKnown(word)) return null;
     const suggestions = (dictionary.suggest(word) || []).slice(0, 5);
+    const monaco = getMonaco();
+    if (!monaco) return null;
     return {
         word,
         suggestions,

@@ -4,8 +4,7 @@
  * @module core/editor
  */
 
-import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
-import 'monaco-editor/esm/vs/basic-languages/markdown/markdown.contribution';
+import { getMonaco, loadMonaco } from './monaco-loader.js';
 import { setupMonacoWorkers } from './workers.js';
 import { defineCustomThemes, THEMES } from './themes.js';
 import { eventBus, EVENTS } from '../../utils/eventBus.js';
@@ -40,11 +39,13 @@ class EditorService {
      * @param {Object} options - Editor options
      * @returns {Object} Monaco editor instance
      */
-    initialize(container, options = {}) {
+    async initialize(container, options = {}) {
         if (this.initialized) {
             console.warn('Editor already initialized');
             return this.editor;
         }
+
+        const monaco = await loadMonaco();
 
         // Define custom themes
         defineCustomThemes(monaco);
@@ -336,7 +337,8 @@ class EditorService {
      * @param {string} theme - Theme ID
      */
     setTheme(theme) {
-        if (THEMES[theme]) {
+        const monaco = getMonaco();
+        if (THEMES[theme] && monaco) {
             monaco.editor.setTheme(theme);
             this.currentTheme = theme;
             eventBus.emit(EVENTS.THEME_CHANGED, { theme });
@@ -375,7 +377,8 @@ class EditorService {
      * @param {string} owner - Marker owner ID
      */
     setMarkers(markers, owner = 'custom') {
-        if (!this.editor) return;
+        const monaco = getMonaco();
+        if (!this.editor || !monaco) return;
 
         const monacoMarkers = markers.map(m => ({
             severity: m.severity || monaco.MarkerSeverity.Warning,
@@ -398,7 +401,8 @@ class EditorService {
      * @param {string} owner - Marker owner ID
      */
     clearMarkers(owner = 'custom') {
-        if (!this.editor) return;
+        const monaco = getMonaco();
+        if (!this.editor || !monaco) return;
         monaco.editor.setModelMarkers(this.editor.getModel(), owner, []);
     }
 

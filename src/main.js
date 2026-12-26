@@ -1,6 +1,5 @@
 import Storehouse from './utils/storehouse-compat.js';
-import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
-import 'monaco-editor/esm/vs/basic-languages/markdown/markdown.contribution';
+import { loadMonaco } from './core/editor/monaco-loader.js';
 import { marked } from 'marked';
 import 'github-markdown-css/github-markdown-light.css';
 import exportCss from './styles/export.css?raw';
@@ -11,6 +10,12 @@ import { safeBase64FromArrayBuffer } from './utils/file.js';
 import { modesManager } from './features/modes/index.js';
 import { setupSpellcheck } from './features/spellcheck/index.js';
 import { blankFrontMatterLines, parseFrontMatter, renderFrontMatterCard } from './utils/front-matter.js';
+
+// Monaco is the largest dependency; start fetching it in parallel with page load
+// and await it before the editor is created.
+let monaco = null;
+const monacoReady = loadMonaco();
+monacoReady.catch(() => {});
 
 // html2pdf / html2canvas / jspdf — lazy-loaded on first export (P3-T1)
 let _html2pdf = null;
@@ -130,6 +135,7 @@ import {
     transformSelection,
     clearMarkdownFormatting,
     initToolbarDensity,
+    initPremiumToolbarChrome,
 } from './features/toolbar/index.js';
 import { focusManager } from './features/focus/index.js';
 import { typewriterManager } from './features/typewriter/index.js';
@@ -1874,6 +1880,7 @@ const updateLintUI = (issues) => {
 };
 
 const updateEditorMarkers = (issues) => {
+    if (!monaco) return;
     const markers = issues.map(issue => ({
         severity: monaco.MarkerSeverity.Warning,
         message: issue.errorDescription,
@@ -5350,10 +5357,10 @@ const initDarkMode = (settings) => {
 const applyDarkMode = (enabled) => {
     if (enabled) {
         document.body.classList.add('dark-mode');
-        monaco.editor.setTheme('vs-dark');
+        monaco?.editor.setTheme('vs-dark');
     } else {
         document.body.classList.remove('dark-mode');
-        monaco.editor.setTheme('vs');
+        monaco?.editor.setTheme('vs');
     }
 };
 
@@ -5958,7 +5965,7 @@ const defineCustomThemes = () => {
 };
 
 const applyTheme = (theme) => {
-    monaco.editor.setTheme(theme);
+    monaco?.editor.setTheme(theme);
 
     // Remove all theme classes
     document.body.classList.remove('dark-mode', 'light-mode', 'hc-mode');
@@ -8079,6 +8086,17 @@ const setupGlobalEscapeKey = () => {
 
 // ----- entry point -----
 const initializeApp = async () => {
+    // Bind the visible shell controls before the editor bundle arrives so the
+    // toolbar and view controls respond immediately on slow connections.
+    setupToolbar();
+    initToolbarDensity();
+    initPremiumToolbarChrome();
+    setupFocusMode();
+    setupTypewriterButton();
+    setupFullscreenButton();
+    setupViewButtons();
+
+    monaco = await monacoReady;
     // Define custom Monaco themes first
     defineCustomThemes();
 
@@ -8101,11 +8119,9 @@ const initializeApp = async () => {
     }
 
     // Initialize UI components
-    setupToolbar();
     // Bind the always-visible AI entry point before later async tab hydration.
     // Users can open the lazy-loaded panel as soon as the editor is ready.
     setupAiWriterButton();
-    initToolbarDensity();
     if (document.getElementById('enhanced-toolbar')) {
         toolbarManager.initialize('#enhanced-toolbar', { render: false });
     }
@@ -8134,10 +8150,6 @@ const initializeApp = async () => {
     initCursorSync(cursorSyncSettings);
 
     setupScrollSyncButton();
-    setupFocusMode();
-    setupTypewriterButton();
-    setupFullscreenButton();
-    setupViewButtons();
     setupLivePreviewEdit();
     setupVideoControls();
     setupImageControls();

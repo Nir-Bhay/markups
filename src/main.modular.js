@@ -19,7 +19,6 @@
 // ============================================================
 // Monaco Editor Worker Setup
 // ============================================================
-import 'monaco-editor/esm/vs/basic-languages/markdown/markdown.contribution';
 import editorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
 
 self.MonacoEnvironment = {
