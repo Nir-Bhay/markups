@@ -8085,6 +8085,15 @@ const setupGlobalEscapeKey = () => {
 
 // ----- entry point -----
 const initializeApp = async () => {
+    // Bind the visible shell controls before the editor bundle arrives so the
+    // toolbar and view controls respond immediately on slow connections.
+    setupToolbar();
+    initToolbarDensity();
+    setupFocusMode();
+    setupTypewriterButton();
+    setupFullscreenButton();
+    setupViewButtons();
+
     monaco = await monacoReady;
     // Define custom Monaco themes first
     defineCustomThemes();
@@ -8108,11 +8117,9 @@ const initializeApp = async () => {
     }
 
     // Initialize UI components
-    setupToolbar();
     // Bind the always-visible AI entry point before later async tab hydration.
     // Users can open the lazy-loaded panel as soon as the editor is ready.
     setupAiWriterButton();
-    initToolbarDensity();
     if (document.getElementById('enhanced-toolbar')) {
         toolbarManager.initialize('#enhanced-toolbar', { render: false });
     }
@@ -8141,10 +8148,6 @@ const initializeApp = async () => {
     initCursorSync(cursorSyncSettings);
 
     setupScrollSyncButton();
-    setupFocusMode();
-    setupTypewriterButton();
-    setupFullscreenButton();
-    setupViewButtons();
     setupLivePreviewEdit();
     setupVideoControls();
     setupImageControls();
