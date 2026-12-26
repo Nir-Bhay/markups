@@ -37,7 +37,7 @@
 | `/blog/markdown-meeting-notes-template` | index,follow / self | Yes | Meeting-notes template and task-list semantics; sources cited |
 | `/blog/github-readme-template` | index,follow / self | Yes | README structure and GitHub Markdown behavior; sources cited |
 | `/blog/safe-markdown-html-rendering` | index,follow / self | Yes | Sanitizer/parser pipeline checked against current source; not a security guarantee |
-| `/seo/best-markdown-editor-for-developers` | noindex / self | No | Keep out until evidence-backed and approved |
+| `/seo/best-markdown-editor-for-developers` | index,follow / self | Yes | Rewritten 2026-12-26 as a neutral evaluation guide comparing Markups, Typora, StackEdit, and VS Code with facts verified against official docs; cites sources and states limits |
 | `/seo/stackedit-alternative` | index,follow / self | Yes | Rewritten 2026-12-26 with facts verified against stackedit.io and the StackEdit repository; cites sources and states limits |
 | `/seo/typora-alternative` | index,follow / self | Yes | Rewritten 2026-12-26 with facts verified against typora.io and support.typora.io; cites sources and states limits |
 | `/seo/markups-vs-typora` | index,follow / self | Yes | Rewritten 2026-12-26 as a neutral, dated comparison with verified pricing/platform/feature facts and sources |

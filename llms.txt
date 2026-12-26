@@ -27,6 +27,7 @@
 - [Markups vs Typora comparison](https://markups.dev/seo/markups-vs-typora)
 - [Typora alternative guide](https://markups.dev/seo/typora-alternative)
 - [StackEdit alternative guide](https://markups.dev/seo/stackedit-alternative)
+- [Best Markdown editor for developers](https://markups.dev/seo/best-markdown-editor-for-developers)
 - [Markdown table generator](https://markups.dev/tools/markdown-table-editor)
 
 ## Important limitations
