@@ -180,6 +180,9 @@ export function Footer({ stars }: { stars: StarState }) {
           <a href={REPOSITORY_URL} target="_blank" rel="noreferrer">GitHub repository</a>
           <a href="#workspace">Interactive example</a>
           <a href="#privacy-details">Privacy details</a>
+          <a href="/about">About Markups</a>
+          <a href="/editorial-policy">Editorial policy</a>
+          <a href="/changelog">Changelog</a>
           <a href="/privacy-policy">Privacy policy</a>
           <a href="/terms">Terms of use</a>
           <a href="/cookie-policy">Cookie policy</a>

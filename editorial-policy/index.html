@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index,follow">
+  <title>Editorial Policy — Markups</title>
+  <meta name="description"
+    content="How Markups Editorial researches, writes, reviews, and updates its Markdown guides: primary sources, AI-assistance disclosure, update dates, and how to report a correction.">
+  <link rel="canonical" href="https://markups.dev/editorial-policy">
+  <link rel="stylesheet" href="/css/content-pages.css">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://markups.dev/editorial-policy">
+  <meta property="og:title" content="Editorial Policy — Markups">
+  <meta property="og:description"
+    content="How Markups Editorial researches, writes, reviews, and updates its Markdown guides: primary sources, AI-assistance disclosure, update dates, and corrections.">
+  <meta property="og:image" content="https://markups.dev/image/og-image.png">
+  <meta property="og:site_name" content="Markups">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Editorial Policy — Markups">
+  <meta name="twitter:description"
+    content="How Markups Editorial researches, writes, reviews, and updates its Markdown guides.">
+  <meta name="twitter:image" content="https://markups.dev/image/og-image.png">
+
+  <!-- JSON-LD: WebPage + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://markups.dev/editorial-policy#page",
+        "url": "https://markups.dev/editorial-policy",
+        "name": "Editorial Policy",
+        "description": "How Markups Editorial researches, writes, reviews, and updates its Markdown guides: primary sources, AI-assistance disclosure, update dates, and how to report a correction.",
+        "isPartOf": { "@type": "WebSite", "name": "Markups", "url": "https://markups.dev/" },
+        "publisher": { "@type": "Organization", "name": "Markups", "url": "https://markups.dev/", "sameAs": ["https://github.com/Nir-Bhay/markups"] },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Markups", "item": "https://markups.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Editorial Policy", "item": "https://markups.dev/editorial-policy" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="eyebrow">Trust · Editorial</div>
+      <h1>Editorial Policy</h1>
+      <p class="lede">How Markups Editorial researches, writes, reviews, and updates the Markdown guides, examples, and blog articles on markups.dev.</p>
+      <div class="actions">
+        <a class="button primary" href="/">Open the editor →</a>
+        <a class="button" href="/about">About Markups</a>
+        <a class="button ghost" href="https://github.com/Nir-Bhay/markups/issues">Report a correction</a>
+      </div>
+      <p class="meta">Route: /editorial-policy · Updated: December 26, 2026</p>
+    </header>
+
+    <main class="content">
+      <section class="card">
+        <h2>Who writes the content</h2>
+        <p>Guides, examples, and articles are published under the name <strong>Markups Editorial</strong> and maintained by Nirbhay (<a href="https://github.com/Nir-Bhay">Nir-Bhay</a>), the maintainer of the open-source Markups project. See <a href="/about">About Markups</a> for project ownership and contact details.</p>
+      </section>
+
+      <section class="card">
+        <h2>How articles are researched</h2>
+        <ul>
+          <li><strong>Primary documentation first.</strong> Syntax and behavior claims cite the CommonMark specification, the GitHub Flavored Markdown specification, GitHub Docs, KaTeX documentation, Mermaid documentation, MDN, or the relevant standard.</li>
+          <li><strong>Markups behavior is checked against the product.</strong> Statements about what Markups supports are checked against the current source and the live editor, and the guide states the date of that check.</li>
+          <li><strong>Examples are runnable.</strong> Code samples are written to be pasted into the editor or a destination renderer, and the article explains what the output should look like.</li>
+          <li><strong>Limits are stated.</strong> Where a feature depends on the destination renderer, the article says so instead of promising identical output everywhere.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>AI assistance</h2>
+        <p>Some articles were prepared with AI assistance using the linked primary documentation. Each article carries an editorial note that discloses this, and articles are reviewed before publishing. Examples are checked in the editor, and claims that cannot be supported by a source or by the product are removed rather than softened.</p>
+      </section>
+
+      <section class="card">
+        <h2>Update dates</h2>
+        <p>Every article shows an <strong>Updated</strong> date. The <code>dateModified</code> value in the article's structured data reflects substantive changes such as corrected facts, new examples, or rewritten sections. Cosmetic edits do not change the date.</p>
+      </section>
+
+      <section class="card">
+        <h2>What we do not do</h2>
+        <ul>
+          <li>No fabricated benchmarks, statistics, or test results.</li>
+          <li>No unsupported competitive claims. Comparison pages stay out of the index until they are tested and evidence-backed.</li>
+          <li>No paid links or sponsored rankings.</li>
+          <li>No guarantees about search ranking, AI citations, or performance on a specific destination.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="corrections">
+        <h2>Corrections</h2>
+        <p>If a page is wrong or out of date, open an issue at <a href="https://github.com/Nir-Bhay/markups/issues">github.com/Nir-Bhay/markups/issues</a> with the page URL and what is incorrect. Confirmed corrections are fixed and the page's update date is bumped. For privacy questions, see the <a href="/privacy-policy">privacy policy</a>.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a href="/about">About</a>
+      <a href="/editorial-policy">Editorial policy</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/license">License</a>
+      <a href="/privacy-policy">Privacy</a>
+    </footer>
+  </div>
+</body>
+
+</html>
