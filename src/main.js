@@ -1,6 +1,5 @@
 import Storehouse from './utils/storehouse-compat.js';
-import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
-import 'monaco-editor/esm/vs/basic-languages/markdown/markdown.contribution';
+import { loadMonaco } from './core/editor/monaco-loader.js';
 import { marked } from 'marked';
 import 'github-markdown-css/github-markdown-light.css';
 import exportCss from './styles/export.css?raw';
@@ -11,6 +10,12 @@ import { safeBase64FromArrayBuffer } from './utils/file.js';
 import { modesManager } from './features/modes/index.js';
 import { setupSpellcheck } from './features/spellcheck/index.js';
 import { blankFrontMatterLines, parseFrontMatter, renderFrontMatterCard } from './utils/front-matter.js';
+
+// Monaco is the largest dependency; start fetching it in parallel with page load
+// and await it before the editor is created.
+let monaco = null;
+const monacoReady = loadMonaco();
+monacoReady.catch(() => {});
 
 // html2pdf / html2canvas / jspdf — lazy-loaded on first export (P3-T1)
 let _html2pdf = null;
@@ -1874,6 +1879,7 @@ const updateLintUI = (issues) => {
 };
 
 const updateEditorMarkers = (issues) => {
+    if (!monaco) return;
     const markers = issues.map(issue => ({
         severity: monaco.MarkerSeverity.Warning,
         message: issue.errorDescription,
@@ -5349,10 +5355,10 @@ const initDarkMode = (settings) => {
 const applyDarkMode = (enabled) => {
     if (enabled) {
         document.body.classList.add('dark-mode');
-        monaco.editor.setTheme('vs-dark');
+        monaco?.editor.setTheme('vs-dark');
     } else {
         document.body.classList.remove('dark-mode');
-        monaco.editor.setTheme('vs');
+        monaco?.editor.setTheme('vs');
     }
 };
 
@@ -5957,7 +5963,7 @@ const defineCustomThemes = () => {
 };
 
 const applyTheme = (theme) => {
-    monaco.editor.setTheme(theme);
+    monaco?.editor.setTheme(theme);
 
     // Remove all theme classes
     document.body.classList.remove('dark-mode', 'light-mode', 'hc-mode');
@@ -8078,6 +8084,7 @@ const setupGlobalEscapeKey = () => {
 
 // ----- entry point -----
 const initializeApp = async () => {
+    monaco = await monacoReady;
     // Define custom Monaco themes first
     defineCustomThemes();
 

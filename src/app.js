@@ -216,7 +216,7 @@ class App {
             const savedFontSize = storageService.get(STORAGE_KEYS.FONT_SIZE) || APP_CONFIG.DEFAULT_FONT_SIZE;
             const savedTheme = storageService.get(STORAGE_KEYS.EDITOR_THEME) || 'vs';
 
-            editorService.initialize(this.containers.editor, {
+            await editorService.initialize(this.containers.editor, {
                 fontSize: savedFontSize,
                 theme: savedTheme
             });
