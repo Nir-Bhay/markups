@@ -107,7 +107,7 @@ async function runPlaywright() {
         env: {
             ...process.env,
             PLAYWRIGHT_PORT: String(PORT),
-            PLAYWRIGHT_MANAGED_SERVER: '1'
+            PLAYWRIGHT_EXTERNAL_SERVER: '1'
         },
         stdio: 'inherit',
         windowsHide: true

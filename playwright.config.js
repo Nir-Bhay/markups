@@ -24,10 +24,9 @@ export default defineConfig({
         screenshot: 'only-on-failure',
         video: process.env.PLAYWRIGHT_VIDEO === 'off' ? 'off' : 'retain-on-failure'
     },
-    // scripts/run-e2e.mjs owns the server lifecycle and validates the served
-    // entry before launching Playwright. Avoid Playwright starting a second
-    // Vite process on the same port in CI.
-    webServer: process.env.PLAYWRIGHT_MANAGED_SERVER === '1' ? undefined : {
+    // scripts/run-e2e.mjs owns the Vite process and its cleanup lifecycle.
+    // Do not let Playwright start a second server on the same port in that path.
+    webServer: process.env.PLAYWRIGHT_EXTERNAL_SERVER ? undefined : {
         command: `vite --host ${HOST} --port ${PORT}`,
         url: baseURL,
         reuseExistingServer: !process.env.CI,
