@@ -21,6 +21,7 @@
 - [Mermaid examples](https://markups.dev/seo/examples/mermaid)
 - [KaTeX math examples](https://markups.dev/seo/examples/math)
 - [PDF tutorial](https://markups.dev/seo/tutorials/markdown-to-pdf)
+- [Markdown table generator](https://markups.dev/tools/markdown-table-editor)
 
 ## Important limitations
 PDF export is image-based, not searchable/selectable text. Word-compatible .doc is HTML-based and is not native .docx. Markdown extensions such as Mermaid and KaTeX need compatible renderers. Normal writing uses browser storage; optional AI features can send user-selected text to model providers.

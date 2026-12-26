@@ -92,7 +92,7 @@ for (const entry of readdirSync(projectRoot, { withFileTypes: true })) {
     }
 }
 
-['landing', 'seo', 'blog', 'markdown-guide', 'policy', 'strategy', 'privacy-policy', 'terms', 'cookie-policy', 'accessibility'].forEach((folder) => {
+['landing', 'seo', 'blog', 'markdown-guide', 'tools', 'policy', 'strategy', 'privacy-policy', 'terms', 'cookie-policy', 'accessibility'].forEach((folder) => {
     collectHtmlInputs(resolve(projectRoot, folder), input);
 });
 
@@ -108,7 +108,7 @@ function rewriteCleanHtmlRoute(req, _res, next) {
     const path = (q >= 0 ? raw.slice(0, q) : raw).replace(/\/$/, '');
     // Resolve editorial pages added while the dev server is already running.
     // Build inputs are collected at startup, so that snapshot can miss new posts.
-    const isEditorialPage = /^\/(?:blog|markdown-guide)(?:\/[a-z0-9-]+)*$/.test(path)
+    const isEditorialPage = /^\/(?:blog|markdown-guide|tools)(?:\/[a-z0-9-]+)*$/.test(path)
         && existsSync(resolve(projectRoot, '.' + path, 'index.html'));
     if (publicHtmlRoutes.has(path) || isEditorialPage) {
         req.url = path + '/index.html' + (q < 0 ? '' : raw.slice(q));

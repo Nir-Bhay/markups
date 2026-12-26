@@ -35,6 +35,7 @@ const entries = [
   ['/seo/examples/mermaid', 'seo/examples/mermaid/index.html'],
   ['/seo/examples/math', 'seo/examples/math/index.html'],
   ['/seo/tutorials/markdown-to-pdf', 'seo/tutorials/markdown-to-pdf/index.html'],
+  ['/tools/markdown-table-editor', 'tools/markdown-table-editor/index.html'],
   ['/seo/stackedit-alternative', 'seo/stackedit-alternative/index.html'],
   ['/seo/typora-alternative', 'seo/typora-alternative/index.html'],
   ['/seo/markups-vs-typora', 'seo/markups-vs-typora/index.html'],
