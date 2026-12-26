@@ -92,7 +92,7 @@ for (const entry of readdirSync(projectRoot, { withFileTypes: true })) {
     }
 }
 
-['landing', 'seo', 'blog', 'markdown-guide', 'tools', 'policy', 'strategy', 'privacy-policy', 'terms', 'cookie-policy', 'accessibility'].forEach((folder) => {
+['landing', 'seo', 'blog', 'markdown-guide', 'tools', 'about', 'editorial-policy', 'changelog', 'policy', 'strategy', 'privacy-policy', 'terms', 'cookie-policy', 'accessibility'].forEach((folder) => {
     collectHtmlInputs(resolve(projectRoot, folder), input);
 });
 

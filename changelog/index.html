@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index,follow">
+  <title>Markups Changelog — Release Notes</title>
+  <meta name="description"
+    content="Release notes for Markups: new features, fixes, and security updates in the free browser Markdown editor, with links to the public GitHub history.">
+  <link rel="canonical" href="https://markups.dev/changelog">
+  <link rel="stylesheet" href="/css/content-pages.css">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://markups.dev/changelog">
+  <meta property="og:title" content="Markups Changelog — Release Notes">
+  <meta property="og:description"
+    content="Release notes for Markups: new features, fixes, and security updates in the free browser Markdown editor.">
+  <meta property="og:image" content="https://markups.dev/image/og-image.png">
+  <meta property="og:site_name" content="Markups">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Markups Changelog — Release Notes">
+  <meta name="twitter:description"
+    content="Release notes for Markups: new features, fixes, and security updates.">
+  <meta name="twitter:image" content="https://markups.dev/image/og-image.png">
+
+  <!-- JSON-LD: WebPage + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://markups.dev/changelog#page",
+        "url": "https://markups.dev/changelog",
+        "name": "Markups Changelog",
+        "description": "Release notes for Markups: new features, fixes, and security updates in the free browser Markdown editor.",
+        "isPartOf": { "@type": "WebSite", "name": "Markups", "url": "https://markups.dev/" },
+        "publisher": { "@type": "Organization", "name": "Markups", "url": "https://markups.dev/", "sameAs": ["https://github.com/Nir-Bhay/markups"] },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Markups", "item": "https://markups.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Changelog", "item": "https://markups.dev/changelog" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="eyebrow">Changelog</div>
+      <h1>Markups Changelog</h1>
+      <p class="lede">Notable changes to the Markups editor and site. The format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and versions follow <a href="https://semver.org/">Semantic Versioning</a>.</p>
+      <div class="actions">
+        <a class="button primary" href="/">Open the editor →</a>
+        <a class="button" href="https://github.com/Nir-Bhay/markups/releases">GitHub releases</a>
+        <a class="button ghost" href="https://github.com/Nir-Bhay/markups/commits/main">Commit history</a>
+      </div>
+      <p class="meta">Route: /changelog · Updated: December 26, 2026</p>
+    </header>
+
+    <main class="content">
+      <section class="card">
+        <h2>Unreleased</h2>
+        <p class="smallprint">Changes merged to <code>main</code> since the last tagged release.</p>
+        <h3>Changed</h3>
+        <ul>
+          <li>The editor engine (Monaco) now loads on demand. Initial critical-path JavaScript dropped from about 3.2 MB raw (~837 KB gzip) to about 0.97 MB raw (~265 KB gzip).</li>
+          <li>Updated dependencies to resolve npm audit findings; the audit now reports 0 known vulnerabilities.</li>
+        </ul>
+        <h3>Fixed</h3>
+        <ul>
+          <li>Share actions are disabled until their handlers are ready, so early clicks no longer do nothing.</li>
+          <li>Local images persist reliably in WebKit browsers.</li>
+          <li>The test harness no longer starts a duplicate Playwright Vite server.</li>
+        </ul>
+        <h3>Added</h3>
+        <ul>
+          <li>Google Search Console verification file for markups.dev.</li>
+          <li>GitHub issue forms and a pull request template.</li>
+        </ul>
+        <h3>Content</h3>
+        <ul>
+          <li>Expanded the online Markdown editor guide, the Markdown XSS guide, and the CommonMark vs GFM guide.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>2.1.0 — September 19, 2026</h2>
+        <h3>Added</h3>
+        <ul>
+          <li>Command palette, backlinks, slash commands, custom CSS, and Vim mode.</li>
+          <li>Recent-tabs dropdown in the header, sorted by last modified.</li>
+          <li>Private URL share (<code>#s=</code>) plus file share for larger documents.</li>
+          <li>Isolated image, GIF, and video customize: changing one item's size or alignment no longer reloads the whole preview.</li>
+        </ul>
+        <h3>Fixed</h3>
+        <ul>
+          <li>Sibling image, GIF, and video bleed during resize and layout customize.</li>
+          <li>HTML and picture images with colliding URLs no longer steal Markdown image indexes.</li>
+          <li>Share modal layout when <code>/css/premium-ui.css</code> was cached as immutable.</li>
+          <li>PDF export failure ("Unable to find element in cloned iframe") with html2canvas and CSP.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>2.0.1 — September 6, 2026</h2>
+        <h3>Security</h3>
+        <ul>
+          <li>Closed three XSS risks in the search, templates, and snippets panel UIs by escaping user-controlled strings.</li>
+          <li>Added escape coverage for video-controls attribute rendering as defense in depth.</li>
+        </ul>
+        <h3>Fixed</h3>
+        <ul>
+          <li>Mermaid and Math (KaTeX) settings checkboxes now toggle rendering.</li>
+          <li>Mermaid rendering and KaTeX output are gated on the current preview settings.</li>
+          <li>Removed debug console output from the PWA setup.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Earlier releases</h2>
+        <p>Release notes for v1.1.3, v1.1.2, and v1.1.0 are on <a href="https://github.com/Nir-Bhay/markups/releases">GitHub releases</a>. The full commit history is public at <a href="https://github.com/Nir-Bhay/markups/commits/main">github.com/Nir-Bhay/markups</a>.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a href="/about">About</a>
+      <a href="/editorial-policy">Editorial policy</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/license">License</a>
+      <a href="/privacy-policy">Privacy</a>
+    </footer>
+  </div>
+</body>
+
+</html>

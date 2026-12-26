@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index,follow">
+  <title>About Markups — Free, Open-Source Markdown Editor</title>
+  <meta name="description"
+    content="Markups is a free, open-source Markdown editor for the browser, maintained by Nirbhay (Nir-Bhay) on GitHub. Learn what Markups is, who maintains it, and how the editorial content is produced.">
+  <link rel="canonical" href="https://markups.dev/about">
+  <link rel="stylesheet" href="/css/content-pages.css">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://markups.dev/about">
+  <meta property="og:title" content="About Markups — Free, Open-Source Markdown Editor">
+  <meta property="og:description"
+    content="Markups is a free, open-source Markdown editor for the browser, maintained by Nirbhay (Nir-Bhay) on GitHub.">
+  <meta property="og:image" content="https://markups.dev/image/og-image.png">
+  <meta property="og:site_name" content="Markups">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About Markups — Free, Open-Source Markdown Editor">
+  <meta name="twitter:description"
+    content="Markups is a free, open-source Markdown editor for the browser, maintained by Nirbhay (Nir-Bhay) on GitHub.">
+  <meta name="twitter:image" content="https://markups.dev/image/og-image.png">
+
+  <!-- JSON-LD: AboutPage + Organization + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://markups.dev/about#page",
+        "url": "https://markups.dev/about",
+        "name": "About Markups",
+        "description": "Markups is a free, open-source Markdown editor for the browser, maintained by Nirbhay (Nir-Bhay) on GitHub.",
+        "isPartOf": { "@type": "WebSite", "name": "Markups", "url": "https://markups.dev/" },
+        "mainEntity": { "@id": "https://markups.dev/#organization" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://markups.dev/#organization",
+        "name": "Markups",
+        "url": "https://markups.dev/",
+        "logo": { "@type": "ImageObject", "url": "https://markups.dev/image/og-image.png" },
+        "sameAs": ["https://github.com/Nir-Bhay/markups"],
+        "member": {
+          "@type": "Person",
+          "name": "Nirbhay",
+          "alternateName": "Nir-Bhay",
+          "url": "https://github.com/Nir-Bhay"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Markups", "item": "https://markups.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "About", "item": "https://markups.dev/about" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="eyebrow">About</div>
+      <h1>About Markups</h1>
+      <p class="lede">Markups is a free, open-source Markdown editor for the browser. It is maintained in the open on GitHub by Nirbhay (Nir-Bhay), with no account and no paywall on markups.dev.</p>
+      <div class="actions">
+        <a class="button primary" href="/">Open the editor →</a>
+        <a class="button" href="https://github.com/Nir-Bhay/markups">GitHub repository</a>
+        <a class="button ghost" href="/editorial-policy">Editorial policy</a>
+      </div>
+      <p class="meta">Route: /about · Updated: December 26, 2026</p>
+    </header>
+
+    <main class="content">
+      <section class="card">
+        <h2>What Markups is</h2>
+        <p>Markups is a browser-based Markdown editor with a Monaco editing pane (the engine used in VS Code) and a live preview. It supports GitHub Flavored Markdown tables and task lists, code highlighting, Mermaid diagrams, and KaTeX math. Documents can be exported as Markdown, standalone HTML, image-based PDF, Word-compatible <code>.doc</code>, or PNG, and shared by link.</p>
+        <p>Normal editing runs entirely in the page. Drafts are stored in browser storage, and there is no account requirement for local editing. The source code is public under the MIT license at <a href="https://github.com/Nir-Bhay/markups">github.com/Nir-Bhay/markups</a>.</p>
+      </section>
+
+      <section class="card">
+        <h2>Who maintains it</h2>
+        <p>Markups is maintained by <strong>Nirbhay</strong> (<a href="https://github.com/Nir-Bhay">Nir-Bhay</a> on GitHub). The repository, issue tracker, and release history are public. Bug reports, feature requests, and corrections go through <a href="https://github.com/Nir-Bhay/markups/issues">GitHub issues</a>.</p>
+        <p>The project is a single-user editor in the browser. It is not a hosted wiki, not a multiplayer document, and not a folder of Markdown files on disk the way Obsidian or Typora is.</p>
+      </section>
+
+      <section class="card">
+        <h2>How it is funded</h2>
+        <p>The hosted editor at <a href="https://markups.dev">markups.dev</a> is free to use. There is no account and no paywall. The code is MIT-licensed, so you can inspect it, run it locally, or self-host it.</p>
+      </section>
+
+      <section class="card">
+        <h2>How the content is produced</h2>
+        <p>The Markdown guide, cheatsheet, examples, and blog articles are written and reviewed by Markups Editorial. Articles cite primary documentation such as the CommonMark specification, the GitHub Flavored Markdown specification, GitHub Docs, KaTeX documentation, and Mermaid documentation. Some articles were prepared with AI assistance using those sources; each article carries an editorial note and is reviewed before publishing.</p>
+        <p>Every article shows an <strong>Updated</strong> date, and substantive changes update the <code>dateModified</code> value in its structured data. Read the full <a href="/editorial-policy">editorial policy</a> for the research, review, and correction process.</p>
+      </section>
+
+      <section class="card">
+        <h2>Contact and corrections</h2>
+        <ul>
+          <li><strong>Bugs and feature requests:</strong> <a href="https://github.com/Nir-Bhay/markups/issues">github.com/Nir-Bhay/markups/issues</a></li>
+          <li><strong>Content corrections:</strong> open an issue with the page URL and what is wrong; see the <a href="/editorial-policy#corrections">correction process</a>.</li>
+          <li><strong>Privacy:</strong> see the <a href="/privacy-policy">privacy policy</a>.</li>
+          <li><strong>Release history:</strong> see the <a href="/changelog">changelog</a>.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a href="/about">About</a>
+      <a href="/editorial-policy">Editorial policy</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/license">License</a>
+      <a href="/privacy-policy">Privacy</a>
+    </footer>
+  </div>
+</body>
+
+</html>
