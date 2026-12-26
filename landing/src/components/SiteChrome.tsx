@@ -169,6 +169,7 @@ export function Footer({ stars }: { stars: StarState }) {
           <a href="/markdown-guide">Complete Markdown guide</a>
           <a href="/blog">Markdown blog & templates</a>
           <a href="/seo/cheatsheet">Markdown cheatsheet</a>
+          <a href="/tools/markdown-table-editor">Markdown table generator</a>
           <a href="/seo/markdown-live-preview-editor">Live preview guide</a>
           <a href="/seo/examples/mermaid">Mermaid examples</a>
           <a href="/seo/examples/math">Math examples</a>
