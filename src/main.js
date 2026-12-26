@@ -135,6 +135,7 @@ import {
     transformSelection,
     clearMarkdownFormatting,
     initToolbarDensity,
+    initPremiumToolbarChrome,
 } from './features/toolbar/index.js';
 import { focusManager } from './features/focus/index.js';
 import { typewriterManager } from './features/typewriter/index.js';
@@ -8089,6 +8090,7 @@ const initializeApp = async () => {
     // toolbar and view controls respond immediately on slow connections.
     setupToolbar();
     initToolbarDensity();
+    initPremiumToolbarChrome();
     setupFocusMode();
     setupTypewriterButton();
     setupFullscreenButton();
