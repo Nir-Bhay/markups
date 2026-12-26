@@ -67,6 +67,7 @@ test('stores images in IndexedDB even when the legacy localStorage image mirror 
     await page.goto('/');
     await expect(page.locator('#editor')).toBeVisible();
     await expect(page.locator('#image-input')).toHaveAttribute('data-ready', 'true');
+    await page.waitForFunction(() => typeof window.editor?.getValue === 'function');
     await page.locator('#editor').click();
     await page.keyboard.press('Control+End');
     await page.locator('#image-input').setInputFiles({
