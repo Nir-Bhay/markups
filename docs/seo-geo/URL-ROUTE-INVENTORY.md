@@ -38,9 +38,9 @@
 | `/blog/github-readme-template` | index,follow / self | Yes | README structure and GitHub Markdown behavior; sources cited |
 | `/blog/safe-markdown-html-rendering` | index,follow / self | Yes | Sanitizer/parser pipeline checked against current source; not a security guarantee |
 | `/seo/best-markdown-editor-for-developers` | noindex / self | No | Keep out until evidence-backed and approved |
-| `/seo/stackedit-alternative` | noindex / self | No | No unsupported competitive claims |
-| `/seo/typora-alternative` | noindex / self | No | No unsupported competitive claims |
-| `/seo/markups-vs-typora` | noindex / self | No | Do not index untested comparisons |
+| `/seo/stackedit-alternative` | index,follow / self | Yes | Rewritten 2026-12-26 with facts verified against stackedit.io and the StackEdit repository; cites sources and states limits |
+| `/seo/typora-alternative` | index,follow / self | Yes | Rewritten 2026-12-26 with facts verified against typora.io and support.typora.io; cites sources and states limits |
+| `/seo/markups-vs-typora` | index,follow / self | Yes | Rewritten 2026-12-26 as a neutral, dated comparison with verified pricing/platform/feature facts and sources |
 | `/seo/markdown-to-docx` | noindex / self | No | Current Word output is HTML `.doc`, not native DOCX |
 | `/seo/global-growth-playbook` | noindex source / not published by branch build | No | Internal operating content must stay out of published artifacts |
 | `/robots.txt` | crawl rules, not HTML | N/A | Real file must remain; GSC submitted-sitemap error is separate |

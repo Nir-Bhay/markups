@@ -24,6 +24,9 @@
 - [Mermaid examples](https://markups.dev/seo/examples/mermaid)
 - [KaTeX math examples](https://markups.dev/seo/examples/math)
 - [PDF tutorial](https://markups.dev/seo/tutorials/markdown-to-pdf)
+- [Markups vs Typora comparison](https://markups.dev/seo/markups-vs-typora)
+- [Typora alternative guide](https://markups.dev/seo/typora-alternative)
+- [StackEdit alternative guide](https://markups.dev/seo/stackedit-alternative)
 - [Markdown table generator](https://markups.dev/tools/markdown-table-editor)
 
 ## Important limitations
