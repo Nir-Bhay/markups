@@ -24,7 +24,8 @@ describe('LocalMediaStore', () => {
         const result = await store.migrateLegacy(legacy);
 
         expect(result).toEqual({ copied: 1, invalid: 1 });
-        expect(database.rows.get('img_1_a').blob.type).toBe('image/png');
+        expect(database.rows.get('img_1_a').mimeType).toBe('image/png');
+        expect(database.rows.get('img_1_a').data).toBeInstanceOf(ArrayBuffer);
         expect(legacy.img_1_a).toBe(png);
     });
 
@@ -35,7 +36,7 @@ describe('LocalMediaStore', () => {
         await expect(store.migrateLegacy({ img_1_a: png })).rejects.toMatchObject({ name: 'QuotaExceededError' });
     });
 
-    it('falls back to binary storage when WebKit cannot persist Blobs', async () => {
+    it('stores binary images when WebKit cannot persist Blobs', async () => {
         const database = createMediaDb();
         const put = database.media.put;
         database.media.put = async (row) => {
@@ -49,7 +50,7 @@ describe('LocalMediaStore', () => {
         expect(row.blob).toBeUndefined();
         expect(row.data).toBeInstanceOf(ArrayBuffer);
         expect(row.bytes).toBe(row.data.byteLength);
-        expect(row.type).toBe('image/png');
+        expect(row.mimeType).toBe('image/png');
         await expect(new LocalMediaStore(database).getDataUrl('img_1_a')).resolves.toBe(png);
         const entries = await store.previewEntries();
         expect(entries).toEqual([['img_1_a', expect.stringMatching(/^blob:/)]]);
@@ -58,7 +59,16 @@ describe('LocalMediaStore', () => {
         await expect(store.migrateLegacy({ img_1_a: png })).resolves.toEqual({ copied: 0, invalid: 0 });
     });
 
-    it('does not retry quota errors or hide a failed binary fallback', async () => {
+    it('reads binary image rows saved with the earlier type metadata', async () => {
+        const database = createMediaDb();
+        const blob = imageDataToBlob(png);
+        database.rows.set('img_1_a', { data: await blob.arrayBuffer(), type: blob.type });
+        const store = new LocalMediaStore(database);
+        await expect(store.getDataUrl('img_1_a')).resolves.toBe(png);
+        await expect(store.portableMarkdown('![x](markups-img:img_1_a)')).resolves.toContain(png);
+    });
+
+    it('does not retry or hide binary storage quota errors', async () => {
         const database = createMediaDb();
         const quota = new DOMException('Full', 'QuotaExceededError');
         const writes = [];
@@ -69,11 +79,6 @@ describe('LocalMediaStore', () => {
         const store = new LocalMediaStore(database);
         await expect(store.putDataUrl('img_1_a', png)).rejects.toBe(quota);
         expect(writes).toHaveLength(1);
-        database.media.put = async (row) => {
-            if (row.blob) throw new DOMException('Error preparing Blob/File data to be stored in object store', 'UnknownError');
-            throw quota;
-        };
-        await expect(store.putDataUrl('img_1_a', png)).rejects.toBe(quota);
     });
 
     it('enforces a bounded aggregate local image budget before adding media', async () => {

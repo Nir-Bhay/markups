@@ -24,18 +24,18 @@ export default defineConfig({
         screenshot: 'only-on-failure',
         video: process.env.PLAYWRIGHT_VIDEO === 'off' ? 'off' : 'retain-on-failure'
     },
-    ...(process.env.PLAYWRIGHT_EXTERNAL_SERVER === '1' ? {} : {
-        webServer: {
-            command: `vite --host ${HOST} --port ${PORT}`,
-            url: baseURL,
-            reuseExistingServer: !process.env.CI,
-            timeout: 60_000,
-            env: {
-                ...process.env,
-                MARKUPS_ENTRY: process.env.MARKUPS_ENTRY || ''
-            }
+    // scripts/run-e2e.mjs owns the Vite process and its cleanup lifecycle.
+    // Do not let Playwright start a second server on the same port in that path.
+    webServer: process.env.PLAYWRIGHT_EXTERNAL_SERVER ? undefined : {
+        command: `vite --host ${HOST} --port ${PORT}`,
+        url: baseURL,
+        reuseExistingServer: !process.env.CI,
+        timeout: 60_000,
+        env: {
+            ...process.env,
+            MARKUPS_ENTRY: process.env.MARKUPS_ENTRY || ''
         }
-    }),
+    },
     projects: [
         {
             name: `${browser}-${entryLabel}`,

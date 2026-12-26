@@ -1,5 +1,5 @@
 import { db } from './database.js';
-import { readFileAsArrayBuffer, sanitizeSvgToDataUrl, validateImageSignature } from '../../utils/file.js';
+import { sanitizeSvgToDataUrl, validateImageSignature } from '../../utils/file.js';
 
 const ID_PATTERN = /^img_[a-zA-Z0-9_]{1,120}$/;
 const REF_PATTERN = /markups-img:(img_\w+)/g;
@@ -34,9 +34,13 @@ export function blobToImageData(blob) {
     });
 }
 
-function storedImageBlob(row) {
-    if (row?.blob) return row.blob;
-    if (row?.data instanceof ArrayBuffer) return new Blob([row.data], { type: row.type });
+function mediaRowToBlob(row) {
+    if (typeof Blob !== 'undefined' && row?.blob instanceof Blob) return row.blob;
+    const data = row?.data;
+    if (data instanceof ArrayBuffer || ArrayBuffer.isView(data)) {
+        const mimeType = typeof row.mimeType === 'string' ? row.mimeType : row.type;
+        return new Blob([data], { type: typeof mimeType === 'string' ? mimeType : 'application/octet-stream' });
+    }
     return null;
 }
 
@@ -44,26 +48,29 @@ export class LocalMediaStore {
     constructor(database = db) { this.db = database; }
 
     async storeBlob(id, blob) {
-        const write = async (image) => {
+        // Resolve Blob data before opening a Dexie transaction. WebKit can
+        // auto-commit a transaction while Blob.arrayBuffer() is pending.
+        const data = await blob.arrayBuffer();
+        const write = async () => {
             const existing = await this.db.media.get(id);
             const rows = await this.db.media.toArray();
             const total = rows.reduce((sum, row) => sum + (Number(row.bytes) || Number(row.blob?.size) || 0), 0);
             if (total - (Number(existing?.bytes) || Number(existing?.blob?.size) || 0) + blob.size > MAX_LOCAL_MEDIA_TOTAL_BYTES) {
                 throw new DOMException('Local image storage limit reached.', 'QuotaExceededError');
             }
-            await this.db.media.put({ id, ...image, bytes: blob.size, createdAt: Date.now() });
+            // Store the bytes rather than a Blob: WebKit can reject Blob values
+            // in IndexedDB with UnknownError even when the database is writable.
+            // Keep reading older `{ blob }` rows in mediaRowToBlob above.
+            await this.db.media.put({
+                id,
+                data,
+                mimeType: blob.type,
+                bytes: blob.size,
+                createdAt: Date.now()
+            });
         };
-        const persist = (image) => typeof this.db.transaction === 'function'
-            ? this.db.transaction('rw', this.db.media, () => write(image))
-            : write(image);
-        try {
-            await persist({ blob });
-        } catch (error) {
-            // WebKit ephemeral sessions cannot persist Blob/File values in IndexedDB.
-            if (error.name !== 'UnknownError' || !/preparing Blob\/File/.test(error.message)) throw error;
-            const data = await readFileAsArrayBuffer(blob);
-            await persist({ data, type: blob.type });
-        }
+        if (typeof this.db.transaction === 'function') await this.db.transaction('rw', this.db.media, write);
+        else await write();
     }
 
     async putDataUrl(id, value) {
@@ -76,7 +83,7 @@ export class LocalMediaStore {
     async getDataUrl(id, fallback = null) {
         if (!ID_PATTERN.test(id)) return null;
         const row = await this.db.media.get(id);
-        const blob = storedImageBlob(row);
+        const blob = mediaRowToBlob(row);
         if (blob) return blobToImageData(blob);
         if (typeof fallback === 'string' && fallback.startsWith('data:image/')) {
             return blobToImageData(imageDataToBlob(fallback));
@@ -105,10 +112,13 @@ export class LocalMediaStore {
 
     async previewEntries() {
         const rows = await this.db.media.toArray();
-        return Promise.all(rows.map(async row => {
-            const blob = storedImageBlob(row);
-            return [row.id, typeof URL.createObjectURL === 'function' ? URL.createObjectURL(blob) : await blobToImageData(blob)];
-        }));
+        return Promise.all(rows.map(async (row) => {
+            const blob = mediaRowToBlob(row);
+            if (!blob) return null;
+            return [row.id, typeof URL.createObjectURL === 'function'
+                ? URL.createObjectURL(blob)
+                : await blobToImageData(blob)];
+        })).then(entries => entries.filter(Boolean));
     }
 
     async portableMarkdown(markdown, fallback = new Map()) {
@@ -118,7 +128,7 @@ export class LocalMediaStore {
         const data = new Map();
         for (const id of ids) {
             const row = await this.db.media.get(id);
-            const blob = storedImageBlob(row);
+            const blob = mediaRowToBlob(row);
             if (blob) data.set(id, await blobToImageData(blob));
             else if (typeof fallback.get(id) === 'string' && fallback.get(id).startsWith('data:image/')) {
                 const cleanBlob = imageDataToBlob(fallback.get(id));
