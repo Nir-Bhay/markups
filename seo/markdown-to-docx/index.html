@@ -1,8 +1,7 @@
 <!--
   Page: /seo/markdown-to-docx
   Target keyword: "markdown to docx"
-  Last updated: 2026-06-12
-  Word count: ~1050
+  Last updated: 2026-12-26
 -->
 <!doctype html>
 <html lang="en">
@@ -10,61 +9,196 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, follow">
-  <title>Word button saves HTML as .doc | Markups</title>
+  <meta name="robots" content="index,follow">
+  <title>Markdown to Word (.doc/.docx): What Markups Exports and How to Get DOCX - Markups</title>
   <meta name="description"
-    content="The Word button saves Word-compatible HTML as a .doc file. It is not an OOXML DOCX and does not include Word review markup.">
+    content="Markups' Word export saves Word-compatible HTML as a .doc file, not native DOCX. Here is what the export contains, how to open it, and how to convert Markdown to real .docx with Pandoc or LibreOffice.">
   <link rel="canonical" href="https://markups.dev/seo/markdown-to-docx">
   <link rel="stylesheet" href="/css/content-pages.css">
 
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://markups.dev/seo/markdown-to-docx">
-  <meta property="og:title" content="Word button saves HTML as .doc | Markups">
+  <meta property="og:title" content="Markdown to Word (.doc/.docx): What Markups Exports and How to Get DOCX - Markups">
   <meta property="og:description"
-    content="The Word button saves Word-compatible HTML as a .doc file. It is not an OOXML DOCX.">
+    content="Markups' Word export saves Word-compatible HTML as a .doc file, not native DOCX. Learn what it contains and how to get real .docx with Pandoc or LibreOffice.">
   <meta property="og:image" content="https://markups.dev/image/og-image.png">
   <meta property="og:site_name" content="Markups">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Word button saves HTML as .doc | Markups">
+  <meta name="twitter:title" content="Markdown to Word (.doc/.docx): What Markups Exports and How to Get DOCX - Markups">
   <meta name="twitter:description"
-    content="The Word button saves Word-compatible HTML as a .doc file. It is not an OOXML DOCX.">
+    content="What Markups' Word-compatible .doc export contains and how to convert Markdown to native .docx.">
   <meta name="twitter:image" content="https://markups.dev/image/og-image.png">
 
-  <!-- JSON-LD: Article + HowTo + FAQPage -->
-
+  <!-- JSON-LD: Article + FAQPage + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://markups.dev/seo/markdown-to-docx#article",
+        "headline": "Markdown to Word: .doc Export and Native DOCX",
+        "description": "Markups' Word export saves Word-compatible HTML as a .doc file, not native DOCX. What the export contains, how to open it, and how to convert Markdown to real .docx.",
+        "datePublished": "2026-04-26",
+        "dateModified": "2026-12-26",
+        "author": { "@type": "Organization", "name": "Markups Editorial", "url": "https://markups.dev/about" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Markups",
+          "logo": { "@type": "ImageObject", "url": "https://markups.dev/image/og-image.png" }
+        },
+        "mainEntityOfPage": "https://markups.dev/seo/markdown-to-docx",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Markups export native DOCX?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The Word button in Markups saves Word-compatible HTML with a .doc extension. It is not an OOXML .docx file." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Microsoft Word open the .doc file from Markups?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Word-compatible software can open the exported HTML-based .doc file, but it may show a format warning. Save a copy as .docx from Word or LibreOffice if you need native DOCX." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I convert Markdown to native DOCX?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Use a converter that writes OOXML, such as Pandoc (pandoc input.md -o output.docx) or LibreOffice (open the file and save as .docx). Inspect the result before sending it." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the PDF export different?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Markups PDF export is image-based: the page is a picture of the preview, so text selection and link behavior are not guaranteed." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Markups", "item": "https://markups.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Markdown to Word", "item": "https://markups.dev/seo/markdown-to-docx" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
   <div class="page-shell">
     <header class="hero">
-      <div class="eyebrow">SEO / Conversion</div>
-      <h1>The Word button saves HTML as a .doc file</h1>
-      <p class="lede">The Word button saves Word-compatible HTML as a .doc file. It does not create an OOXML DOCX. No account is required.</p>
+      <div class="eyebrow">Export guide</div>
+      <h1>Markdown to Word: .doc Export and Native DOCX</h1>
+      <p class="lede">The Word button in Markups saves Word-compatible HTML as a <code>.doc</code> file. It is not a native OOXML <code>.docx</code>. This page explains exactly what the export contains, how to open it, and how to produce a real <code>.docx</code> when you need one.</p>
       <div class="actions">
-        <a class="button primary" href="https://markups.dev">Try Markups Free →</a>
-        <a class="button" href="/seo/markdown-to-pdf">Markdown to PDF</a>
-        <a class="button ghost" href="/seo/online-markdown-editor">Online editor</a>
+        <a class="button primary" href="/">Open the editor →</a>
+        <a class="button" href="/seo/markdown-to-html">Markdown to HTML</a>
+        <a class="button ghost" href="/seo/markdown-to-pdf">Markdown to PDF</a>
       </div>
-      <p class="meta">Route: /seo/markdown-to-docx · Last updated: 2026-06-12 · Reading time: ~6 min</p>
+      <p class="meta">Route: /seo/markdown-to-docx · Last updated: 2026-12-26 · Reading time: ~5 min</p>
     </header>
 
     <main class="content">
       <section class="card">
         <h2>What the Word button actually saves</h2>
-        <p>The Word button does not create an OOXML DOCX. It saves Word-compatible HTML as a file with a <code>.doc</code> name. Word review markup is not part of that file.</p>
-        <p>The PDF button saves a picture of the preview, not a text PDF. No account is required.</p>
-        <p>Open <a href="https://markups.dev">markups.dev</a>.</p>
+        <p>The Word export in Markups writes an HTML document with a <code>.doc</code> file extension. Word-compatible software such as Microsoft Word or LibreOffice can open it, but the file is HTML inside, not an OOXML package. It does not contain Word review markup, tracked changes, or native Word styles.</p>
+        <p>If you need a file that is genuinely <code>.docx</code> — for example to meet a submission requirement or to edit with tracked changes — convert the Markdown with a tool that writes OOXML, or open the exported file in Word or LibreOffice and save it as <code>.docx</code>.</p>
+      </section>
+
+      <section class="card">
+        <h2>What the .doc export contains</h2>
+        <ul>
+          <li><strong>Rendered document structure:</strong> headings, paragraphs, lists, tables, blockquotes, and code blocks from the preview.</li>
+          <li><strong>Inline formatting:</strong> bold, italic, strikethrough, links, and inline code.</li>
+          <li><strong>Images and diagrams:</strong> content that appears in the preview, subject to how the receiving application handles embedded HTML.</li>
+          <li><strong>Not included:</strong> native Word styles, comments, tracked changes, headers and footers, or a table of contents field.</li>
+        </ul>
+        <p>Because the file is HTML, the receiving application decides how faithfully it maps the markup to Word styles. Inspect the opened document before sending it to someone else.</p>
+      </section>
+
+      <section class="card">
+        <h2>How to get native DOCX from Markdown</h2>
+        <ol>
+          <li><strong>Pandoc.</strong> Convert the Markdown file directly: <code>pandoc input.md -o output.docx</code>. Pandoc writes a real OOXML document and can apply a reference document for styles.</li>
+          <li><strong>LibreOffice.</strong> Open the exported <code>.doc</code> or HTML file in LibreOffice Writer and use Save As → Word 2007–365 (<code>.docx</code>).</li>
+          <li><strong>Microsoft Word.</strong> Open the exported <code>.doc</code>, accept any format warning, then use Save As → Word Document (<code>.docx</code>).</li>
+        </ol>
+        <p>Conversion tools differ in how they handle tables, math, and diagrams. Check the converted file, especially equations and Mermaid diagrams, before treating it as final.</p>
+      </section>
+
+      <section class="card">
+        <h2>Markups .doc vs native .docx</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Markups .doc export</th>
+                <th>Native .docx</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>File format</td>
+                <td>HTML saved with a .doc extension</td>
+                <td>OOXML package</td>
+              </tr>
+              <tr>
+                <td>Opens in Word / LibreOffice</td>
+                <td>Yes, with a format warning</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td>Tracked changes and comments</td>
+                <td>No</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td>Native Word styles</td>
+                <td>No</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td>How to produce it</td>
+                <td>Export → Word (.doc) in Markups</td>
+                <td>Pandoc, or Save As .docx from Word / LibreOffice</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>FAQ</h2>
+        <p><strong>Does Markups export native DOCX?</strong> No. The Word button in Markups saves Word-compatible HTML with a .doc extension. It is not an OOXML .docx file.</p>
+        <p><strong>Can Microsoft Word open the .doc file from Markups?</strong> Word-compatible software can open the exported HTML-based .doc file, but it may show a format warning. Save a copy as .docx from Word or LibreOffice if you need native DOCX.</p>
+        <p><strong>How do I convert Markdown to native DOCX?</strong> Use a converter that writes OOXML, such as Pandoc (pandoc input.md -o output.docx) or LibreOffice (open the file and save as .docx). Inspect the result before sending it.</p>
+        <p><strong>Is the PDF export different?</strong> Yes. Markups PDF export is image-based: the page is a picture of the preview, so text selection and link behavior are not guaranteed.</p>
+      </section>
+
+      <section class="card">
+        <h2>Sources and further reading</h2>
+        <ul>
+          <li><a href="https://pandoc.org/MANUAL.html">Pandoc User's Guide</a> — DOCX output and reference documents</li>
+          <li><a href="https://www.libreoffice.org/get-help/documentation/">LibreOffice documentation</a> — opening and saving Word formats</li>
+          <li><a href="/seo/markdown-to-html">Markdown to HTML guide</a>, <a href="/seo/markdown-to-pdf">Markdown to PDF guide</a>, and the <a href="/markdown-guide">Markups Markdown guide</a></li>
+        </ul>
+        <p class="smallprint">Reviewed by Markups Editorial · Last reviewed December 26, 2026 · <a href="/editorial-policy">Editorial policy</a> · <a href="/about">About Markups</a></p>
       </section>
     </main>
 
     <footer class="footer">
-      <a href="/seo/markdown-to-pdf">Markdown to PDF</a>
       <a href="/seo/markdown-to-html">Markdown to HTML</a>
-      <a href="/seo/tutorials/markdown-to-pdf">PDF tutorial</a>
-      <a href="/seo/cheatsheet">Cheatsheet</a>
+      <a href="/seo/markdown-to-pdf">Markdown to PDF</a>
+      <a href="/seo/online-markdown-editor">Online Markdown editor</a>
+      <a href="/about">About</a>
+      <a href="/editorial-policy">Editorial policy</a>
     </footer>
   </div>
 </body>
