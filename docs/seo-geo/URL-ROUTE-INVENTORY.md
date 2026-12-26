@@ -41,7 +41,7 @@
 | `/seo/stackedit-alternative` | index,follow / self | Yes | Rewritten 2026-12-26 with facts verified against stackedit.io and the StackEdit repository; cites sources and states limits |
 | `/seo/typora-alternative` | index,follow / self | Yes | Rewritten 2026-12-26 with facts verified against typora.io and support.typora.io; cites sources and states limits |
 | `/seo/markups-vs-typora` | index,follow / self | Yes | Rewritten 2026-12-26 as a neutral, dated comparison with verified pricing/platform/feature facts and sources |
-| `/seo/markdown-to-docx` | noindex / self | No | Current Word output is HTML `.doc`, not native DOCX |
+| `/seo/markdown-to-docx` | index,follow / self | Yes | Rewritten 2026-12-26: explains that Word output is HTML `.doc` (not native DOCX) and how to convert to `.docx` with Pandoc or LibreOffice; cites sources |
 | `/seo/global-growth-playbook` | noindex source / not published by branch build | No | Internal operating content must stay out of published artifacts |
 | `/robots.txt` | crawl rules, not HTML | N/A | Real file must remain; GSC submitted-sitemap error is separate |
 | `/sitemap.xml` | XML sitemap, not HTML | N/A | Branch 16-URL inventory; GSC warning on production needs owner UI |

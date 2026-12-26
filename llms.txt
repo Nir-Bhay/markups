@@ -12,6 +12,7 @@
 - [Online Markdown editor guide](https://markups.dev/seo/online-markdown-editor)
 - [Markdown to PDF (image-based)](https://markups.dev/seo/markdown-to-pdf)
 - [Markdown to HTML](https://markups.dev/seo/markdown-to-html)
+- [Markdown to Word (.doc/.docx)](https://markups.dev/seo/markdown-to-docx)
 - [Live preview](https://markups.dev/seo/markdown-live-preview-editor)
 - [Cheatsheet](https://markups.dev/seo/cheatsheet)
 - [Detailed Markdown guide](https://markups.dev/markdown-guide)
