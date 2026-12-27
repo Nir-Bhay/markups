@@ -114,6 +114,10 @@ export function refreshSpellMarkers() {
 
 function schedule() {
     clearTimeout(timer);
+    if (!isSpellcheckEnabled()) {
+        refreshSpellMarkers();
+        return;
+    }
     timer = setTimeout(() => {
         loadDictionary().then(() => refreshSpellMarkers()).catch(() => {});
     }, 200);
@@ -123,8 +127,9 @@ export function setupSpellcheck(editor) {
     if (!editor) return;
     editorRef = editor;
     editor.onDidChangeModelContent(schedule);
-    editor.onDidScrollChange?.(schedule);
-    schedule();
+    editor.onDidScrollChange?.(() => {
+        if (dictionary) refreshSpellMarkers();
+    });
     if (typeof window !== 'undefined') {
         window.__getSpellMarkers = () => getMonaco()?.editor.getModelMarkers({ owner: OWNER }) ?? [];
     }
@@ -189,5 +194,9 @@ export function toggleSpellcheck() {
     } catch {
         // ignore storage failures
     }
-    refreshSpellMarkers();
+    if (isSpellcheckEnabled()) {
+        schedule();
+    } else {
+        refreshSpellMarkers();
+    }
 }

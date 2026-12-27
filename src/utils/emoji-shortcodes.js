@@ -10,22 +10,7 @@
  * @module utils/emoji-shortcodes
  */
 
-import { gemoji } from 'gemoji';
-
-/**
- * Map of GitHub emoji shortcode (without colons, including aliases like `+1`)
- * -> the Unicode emoji character.
- */
-const emojiMap = {};
-for (const entry of gemoji) {
-    if (!entry || !Array.isArray(entry.names)) continue;
-    for (const name of entry.names) {
-        const key = String(name || '').trim();
-        if (key && entry.emoji && !Object.prototype.hasOwnProperty.call(emojiMap, key)) {
-            emojiMap[key] = entry.emoji;
-        }
-    }
-}
+import { emojiMap } from './emoji-shortcodes-data.js';
 
 /**
  * Build an accessible emoji span with `role="img"` and `aria-label` so screen
