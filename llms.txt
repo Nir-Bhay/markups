@@ -58,3 +58,6 @@ The Markdown guide lists features checked in current source. No public, committe
 - [Markdown Links Not Working? Check Paths and Headings](https://markups.dev/blog/markdown-links-not-working)
 
 - [Markdown troubleshooting hub](https://markups.dev/blog/markdown-troubleshooting)
+
+## Sitemap
+- [Sitemap](https://markups.dev/sitemap.xml)
