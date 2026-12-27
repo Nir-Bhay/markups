@@ -31,7 +31,7 @@ function offlineAssetManifest() {
                 // chunks are cached on demand by the service worker. Post-order
                 // keeps empty HTML-entry chunks out of the manifest.
                 const assets = Object.keys(bundle)
-                    .filter(file => /^assets\/(?:main-|editor\.api-|editor\.worker-|editor-)[^/]*\.(?:js|css)$/.test(file))
+                    .filter(file => /^assets\/(?:main-|editor\.api-|editor\.worker-|editor-|markdown\.contribution-)[^/]*\.(?:js|css)$/.test(file))
                     .map(file => '/' + file);
                 this.emitFile({ type: 'asset', fileName: 'precache-manifest.json', source: JSON.stringify(assets) });
             }
