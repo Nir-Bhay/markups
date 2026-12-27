@@ -24,11 +24,17 @@ function prismLanguageImports() {
 function offlineAssetManifest() {
     return {
         name: 'markups-offline-assets',
-        generateBundle(_options, bundle) {
-            // Include lazy chunks too: first-load imports can complete before
-            // the new worker controls the page, so request caching alone misses them.
-            const assets = Object.keys(bundle).filter(file => /\.(?:js|css|woff2?)$/.test(file)).map(file => '/' + file);
-            this.emitFile({ type: 'asset', fileName: 'precache-manifest.json', source: JSON.stringify(assets) });
+        generateBundle: {
+            order: 'post',
+            handler(_options, bundle) {
+                // Precache the app shell and the editor runtime only; other lazy
+                // chunks are cached on demand by the service worker. Post-order
+                // keeps empty HTML-entry chunks out of the manifest.
+                const assets = Object.keys(bundle)
+                    .filter(file => /^assets\/(?:main-|editor\.api-|editor\.worker-|editor-|markdown\.contribution-)[^/]*\.(?:js|css)$/.test(file))
+                    .map(file => '/' + file);
+                this.emitFile({ type: 'asset', fileName: 'precache-manifest.json', source: JSON.stringify(assets) });
+            }
         }
     };
 }
