@@ -8358,7 +8358,7 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     });
 }
 
-window.addEventListener("load", () => {
+document.addEventListener("DOMContentLoaded", () => {
     initializeApp().catch((error) => {
         console.error('Failed to initialize app:', error);
     });
