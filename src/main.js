@@ -2,7 +2,6 @@ import Storehouse from './utils/storehouse-compat.js';
 import { loadMonaco } from './core/editor/monaco-loader.js';
 import { marked } from 'marked';
 import 'github-markdown-css/github-markdown-light.css';
-import exportCss from './styles/export.css?raw';
 import { sanitizePreviewHtml, ensurePreviewLinksOpenInNewTab, escapeHtml, sanitizeMarkdownAlt } from './utils/sanitize.js';
 import { trackEditorStartOnce, trackExportCompleted } from './utils/productAnalytics.js';
 import { initializeTelemetry } from './utils/telemetryBootstrap.js';
@@ -41,6 +40,20 @@ async function getJsPDF() {
         _jsPDF = mod.jsPDF;
     }
     return _jsPDF;
+}
+// Export-only styles and PDF workbench helpers — lazy-loaded on first export.
+let _exportCss = null;
+let _pdfPrep = null;
+async function getExportCss() {
+    if (_exportCss === null) {
+        const mod = await import('./styles/export.css?raw');
+        _exportCss = mod.default;
+    }
+    return _exportCss;
+}
+async function getPdfPrep() {
+    if (!_pdfPrep) _pdfPrep = await import('./services/export/pdfPrep.js');
+    return _pdfPrep;
 }
 
 // Monaco Editor Worker Setup
@@ -153,17 +166,6 @@ import { debounce } from './utils/debounce.js';
 import { shouldRenderMermaid, shouldRenderKatex } from './utils/preview-gates.js';
 import { createHeadingIdAllocator } from './utils/heading-ids.js';
 import { markdownToPlainText, TXT_WARN_BYTES, TXT_PREVIEW_WARN_BYTES } from './services/export/txt.js';
-import {
-    convertMermaidSvgsToImages,
-    createExportWorkbench,
-    destroyExportWorkbench,
-    pickExportTimeoutMs,
-    pickHtml2CanvasScale,
-    raceExportJob,
-    renderWorkbenchToPdf,
-    stripExportChrome,
-    captureSubtreeCanvas
-} from './services/export/pdfPrep.js';
 
 // Import UI components from modular architecture
 import { showToast } from './ui/toast/index.js';
@@ -3660,6 +3662,7 @@ const exportToPDF = async () => {
 const exportToHTML = async () => {
     const title = getActiveDocTitle();
     const filename = getExportFilename('html');
+    const exportCss = await getExportCss();
     let content;
     try { content = await getPortablePreviewHtml(); }
     catch (error) { showToast(error?.message || 'Could not prepare images for HTML export.', 'error'); return; }
@@ -3805,6 +3808,7 @@ const exportToTXT = () => {
 const exportToPNG = async () => {
     showToast('Generating image...', 'info', 2000);
     try {
+        const { captureSubtreeCanvas } = await getPdfPrep();
         const html2canvas = await getHtml2Canvas();
         const element = document.querySelector('#output');
 
@@ -3824,7 +3828,8 @@ const exportToPNG = async () => {
 };
 
 // Print document
-const printDocument = () => {
+const printDocument = async () => {
+    const exportCss = await getExportCss();
     const content = document.getElementById('output').innerHTML;
     const title = getActiveDocTitle();
     const printWindow = window.open('', '_blank');
@@ -4577,6 +4582,7 @@ const exportToPDFWithOptions = async () => {
     const abort = new AbortController();
     activeExportAbort = abort;
     const { signal } = abort;
+    const { createExportWorkbench, convertMermaidSvgsToImages, pickHtml2CanvasScale, pickExportTimeoutMs, renderWorkbenchToPdf, raceExportJob, destroyExportWorkbench } = await getPdfPrep();
 
     try {
         const paperSize = document.getElementById('export-paper-size')?.value || 'letter';
@@ -4692,6 +4698,7 @@ const exportToPDFWithOptions = async () => {
 };
 
 const exportToHTMLWithOptions = async () => {
+    const exportCss = await getExportCss();
     const theme = document.getElementById('export-html-theme')?.value || 'light';
     const includeCSS = document.getElementById('export-include-css')?.checked ?? true;
     const minify = document.getElementById('export-minify-html')?.checked ?? false;
@@ -4765,6 +4772,7 @@ ${content}
 };
 
 const exportToPNGWithOptions = async () => {
+    const { stripExportChrome, convertMermaidSvgsToImages, raceExportJob, captureSubtreeCanvas, pickExportTimeoutMs } = await getPdfPrep();
     const widthInput = document.getElementById('export-image-width')?.value || '1200 px';
     const resolution = parseInt(document.getElementById('export-resolution')?.value || '2');
     const transparentBg = document.getElementById('export-transparent-bg')?.checked ?? false;
@@ -4857,7 +4865,8 @@ const exportToPNGWithOptions = async () => {
     }
 };
 
-const printDocumentWithOptions = () => {
+const printDocumentWithOptions = async () => {
+    const exportCss = await getExportCss();
     const paperSize = document.getElementById('print-paper-size')?.value || 'a4';
     const orientation = document.getElementById('print-orientation')?.value || 'portrait';
     const margins = document.getElementById('print-margins')?.value || 'default';

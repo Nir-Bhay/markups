@@ -29,7 +29,7 @@ describe('HTML export works offline (Issue L9)', () => {
 
     it('main.js imports the inline export CSS bundle', () => {
         const js = load(MAIN_JS);
-        expect(js).toMatch(/import\s+exportCss\s+from\s+['"]\.\/styles\/export\.css\?raw['"]/);
+        expect(js).toMatch(/import\s*\(\s*['"]\.\/styles\/export\.css\?raw['"]\s*\)/);
     });
 
     it('src/styles/export.css exists and contains the github-markdown-light base styles', () => {
