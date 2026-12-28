@@ -14,6 +14,9 @@
   <meta name="description"
     content="Create and edit GitHub Flavored Markdown tables in your browser: add rows and columns, set alignment, paste from a spreadsheet, and copy clean GFM source.">
   <link rel="canonical" href="https://markups.dev/tools/markdown-table-editor">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/content-pages.css">
   <link rel="stylesheet" href="/css/table-editor.css">
 
@@ -98,7 +101,7 @@
   </script>
 </head>
 
-<body>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
   <div class="page-shell">
     <header class="hero">
       <div class="eyebrow">Free tool · No signup</div>
@@ -112,7 +115,7 @@
       <p class="meta">Route: /tools/markdown-table-editor · Updated: December 26, 2026 · Runs in your browser</p>
     </header>
 
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
       <section class="card tool-card" id="table-editor" aria-labelledby="tool-title">
         <div class="tool-head">
           <h2 id="tool-title">Visual table editor</h2>
@@ -165,7 +168,7 @@
       <section class="card">
         <h2>GFM table syntax</h2>
         <p>A Markdown table is a header row, a delimiter row, and zero or more body rows. Pipes separate cells; the delimiter row uses hyphens and optional colons to set alignment.</p>
-        <pre><code>| Task | Owner | Status |
+        <pre tabindex="0"><code>| Task | Owner | Status |
 | --- | --- | :---: |
 | Draft outline | Maya | Done |
 | Review examples | Team | In progress |</code></pre>
@@ -181,7 +184,7 @@
 
       <section class="card">
         <h2>Where Markdown tables render</h2>
-        <div class="table-wrap"><table>
+        <div class="table-wrap" tabindex="0"><table>
           <thead><tr><th>Destination</th><th>Pipe tables</th><th>Notes</th></tr></thead>
           <tbody>
             <tr><td>GitHub (README, issues, wikis)</td><td>Yes</td><td>GFM tables with alignment; escaped pipes work in cells.</td></tr>

@@ -51,6 +51,24 @@ function appendScript(document, { src, async = false, defer = false, onerror } =
     return script;
 }
 
+function loadGtagWhenIdle(window, document, src) {
+    const append = () => appendScript(document, { src, async: true });
+    if (typeof window.addEventListener !== 'function') {
+        append();
+        return;
+    }
+    let loaded = false;
+    const schedule = () => {
+        if (loaded) return;
+        loaded = true;
+        if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(append, { timeout: 3000 });
+        else window.setTimeout(append, 1500);
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+    window.setTimeout(schedule, 5000);
+}
+
 /** Load only low-data telemetry on the canonical editor host and safe URLs. */
 export function initializeTelemetry({ window = globalThis.window, document = globalThis.document, pageTitle = 'Markups editor' } = {}) {
     if (!window?.location || !document?.head || typeof document.createElement !== 'function') return null;
@@ -64,7 +82,7 @@ export function initializeTelemetry({ window = globalThis.window, document = glo
 
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
-    appendScript(document, { src: `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`, async: true });
+    loadGtagWhenIdle(window, document, `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`);
     window.gtag('js', new Date());
     window.gtag('config', GA_ID, {
         page_location: policy.pageLocation,

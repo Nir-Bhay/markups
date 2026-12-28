@@ -832,6 +832,22 @@ body.dark-mode .header-tab .tab-name:hover {
 }
 
 /* ==================== TOOLBAR ==================== */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.toolbar-region {
+  display: contents;
+}
+
 .premium-toolbar {
   display: flex;
   align-items: center;
@@ -6778,7 +6794,7 @@ body.dark-mode .front-matter-card {
   padding: 0.2em 0.4em;
   background: var(--bg-tertiary);
   border-radius: var(--radius-sm);
-  color: var(--accent-error);
+  color: #b91c1c;
 }
 
 .markdown-body pre {

@@ -14,6 +14,9 @@
   <meta name="description"
     content="Write Markdown in your browser with live preview, GFM tables, code highlighting, Mermaid diagrams, KaTeX math, and PDF or HTML export. No account needed.">
   <link rel="canonical" href="https://markups.dev/seo/online-markdown-editor">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/content-pages.css">
 
   <!-- Open Graph -->
@@ -128,7 +131,7 @@
   </script>
 </head>
 
-<body>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
   <div class="page-shell">
     <header class="hero">
       <div class="eyebrow">SEO / Markdown</div>
@@ -142,7 +145,7 @@
       <p class="meta">Route: /seo/online-markdown-editor · Updated: December 26, 2026 · Reading time: ~6 min</p>
     </header>
 
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
       <section class="card">
         <h2>What is an online markdown editor?</h2>
         <p>An <strong>online Markdown editor</strong> lets you write a plain-text <code>.md</code> document and see how a renderer formats it, without installing a desktop editor. Markups opens to a split editor and preview; the source remains Markdown, while the preview shows the rendered document.</p>
@@ -152,7 +155,7 @@
       <section class="card" id="try-example">
         <h2>Try a small Markdown example</h2>
         <p>Paste this into the editor to see a GFM task list and table render side by side with the source:</p>
-        <pre><code># Release checklist
+        <pre tabindex="0"><code># Release checklist
 
 A short update for the team.
 
@@ -219,7 +222,7 @@ A short update for the team.
 
       <section class="card">
         <h2>Choose an export that fits the job</h2>
-        <div class="table-wrap"><table>
+        <div class="table-wrap" tabindex="0"><table>
           <thead><tr><th>Format</th><th>Useful for</th><th>Limit to know</th></tr></thead>
           <tbody>
             <tr><td>Markdown (.md)</td><td>Editing, version control, and moving the source to another tool.</td><td>Rendered output can differ between Markdown dialects.</td></tr>

@@ -7,6 +7,9 @@
   <title>Markdown Guide: Syntax, Extensions, and Markups Support</title>
   <meta name="description" content="A detailed Markdown guide covering core syntax, GitHub Flavored Markdown, diagrams, math, safe rendering, portability, Markups features, and export limitations.">
   <link rel="canonical" href="https://markups.dev/markdown-guide">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/content-pages.css">
   <link rel="stylesheet" href="/css/editorial.css">
   <meta property="og:type" content="article">
@@ -68,7 +71,7 @@
 }
   </script>
 </head>
-<body>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
   <div class="page-shell editorial-shell">
     <header class="hero">
       <div class="eyebrow">Markups Guide · Markdown reference</div>
@@ -81,7 +84,7 @@
       <div class="editorial-meta"><span>Markups Editorial</span><span>Verified November 4, 2026</span><span>About 16 min read</span></div>
     </header>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Markups</a></li><li aria-current="page">Markdown guide</li></ol></nav>
-    <main class="editorial-main">
+    <main class="editorial-main" id="main-content" tabindex="-1">
       <article class="card article-body">
         <p><strong>Markdown is plain text with lightweight markers for document structure.</strong> A Markdown file stores headings, paragraphs, lists, links, and code in a text format that people can edit in many tools. A Markdown processor turns that source into HTML or another presentation. Core Markdown syntax is portable; extensions such as tables, diagrams, or math depend on the processor and the destination where the file is viewed.</p>
 
@@ -108,7 +111,7 @@
         <h2 id="core-syntax">Core syntax and examples</h2>
         <h3>Headings and paragraphs</h3>
         <p>Use one to six number signs for a heading. Put a blank line between paragraphs to make their separation explicit.</p>
-        <pre><code># Main heading
+        <pre tabindex="0"><code># Main heading
 ## Section heading
 
 This is one paragraph.
@@ -117,11 +120,11 @@ This is another paragraph.</code></pre>
 
         <h3>Emphasis</h3>
         <p>Single asterisks or underscores commonly mark emphasis; double characters mark stronger emphasis. For portable writing, keep the markers around a complete word or phrase.</p>
-        <pre><code>*emphasis* and **strong emphasis**</code></pre>
+        <pre tabindex="0"><code>*emphasis* and **strong emphasis**</code></pre>
 
         <h3>Lists</h3>
         <p>Unordered lists use a hyphen, plus sign, or asterisk. Ordered lists use numbers followed by a period. Indent nested items consistently.</p>
-        <pre><code>- Draft the note
+        <pre tabindex="0"><code>- Draft the note
 - Review the examples
   - Check the rendered preview
 
@@ -130,12 +133,12 @@ This is another paragraph.</code></pre>
 
         <h3>Links and images</h3>
         <p>Links place the label in square brackets and the destination in parentheses. An image adds an exclamation mark before the same pattern. Add useful alternative text because the image itself may not load or be visible to every reader.</p>
-        <pre><code>[Markdown guide](https://example.com/guide)
+        <pre tabindex="0"><code>[Markdown guide](https://example.com/guide)
 ![Flow diagram showing the review steps](review-flow.png)</code></pre>
 
         <h3>Blockquotes and code</h3>
         <p>Start quoted lines with <code>&gt;</code>. Use a backtick around inline code and a fenced block for multiple lines. Add a language after the opening fence when the renderer supports code highlighting.</p>
-        <pre><code>&gt; Keep the source readable for the next person.
+        <pre tabindex="0"><code>&gt; Keep the source readable for the next person.
 
 Use `npm run build` to create the production bundle.
 
@@ -147,7 +150,7 @@ console.log(heading);
 
         <h2 id="dialects">CommonMark, GFM, and extensions</h2>
         <p>Syntax beyond the shared baseline can be useful, but it is not guaranteed to travel with a file. The table below describes broad compatibility, not a promise that every renderer behaves identically.</p>
-        <div class="table-wrap"><table>
+        <div class="table-wrap" tabindex="0"><table>
           <thead><tr><th>Feature</th><th>Common usage</th><th>Portability note</th></tr></thead>
           <tbody>
             <tr><td>Headings, paragraphs, lists, emphasis, quotes, links, code fences</td><td>Core Markdown patterns</td><td>Widely supported; exact edge-case parsing can still differ.</td></tr>
@@ -205,7 +208,7 @@ console.log(heading);
 
         <h2 id="integration">Integrating Markdown in an application</h2>
         <p>A typical web application separates parsing from sanitization. The following browser example is illustrative; adjust imports, configuration, allowed HTML, and error handling to your application.</p>
-        <pre><code>import { marked } from "marked";
+        <pre tabindex="0"><code>import { marked } from "marked";
 import DOMPurify from "dompurify";
 
 marked.setOptions({ gfm: true });
