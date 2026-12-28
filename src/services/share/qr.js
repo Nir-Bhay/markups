@@ -6,13 +6,9 @@
  */
 
 import qrcodeFactory from './vendor/qrcode.js';
+import { QR_MAX_CHARS, qrFits } from './qrLimits.js';
 
-// Byte-mode QR v40-L holds 2953 bytes; stay well under for reliable scanning.
-export const QR_MAX_CHARS = 2000;
-
-export function qrFits(text) {
-    return String(text ?? '').length > 0 && String(text ?? '').length <= QR_MAX_CHARS;
-}
+export { QR_MAX_CHARS, qrFits };
 
 /**
  * Build an accessible SVG string for `text`. Throws when too long.

@@ -12,7 +12,7 @@ import {
 } from './linkShare.js';
 import { shareFileOrDownload, shareLinkViaNative } from './fileShare.js';
 import { uploadLargeDocAsLink } from './pasteFallback.js';
-import { buildQrSvg, downloadQrPng, qrFits } from './qr.js';
+import { qrFits } from './qrLimits.js';
 
 function toast(message, type = 'info') {
     try {
@@ -61,7 +61,7 @@ export function closeShareModal() {
     lastTrigger = null;
 }
 
-function renderQr(containerId, downloadBtnId, hintId, url) {
+async function renderQr(containerId, downloadBtnId, hintId, url, isCurrent = () => true) {
     const container = document.getElementById(containerId);
     const downloadBtn = downloadBtnId ? document.getElementById(downloadBtnId) : null;
     const hint = hintId ? document.getElementById(hintId) : null;
@@ -79,6 +79,8 @@ function renderQr(containerId, downloadBtnId, hintId, url) {
         return '';
     }
     try {
+        const { buildQrSvg } = await import('./qr.js');
+        if (!isCurrent()) return '';
         const svg = buildQrSvg(url);
         container.innerHTML = svg;
         container.hidden = false;
@@ -86,6 +88,7 @@ function renderQr(containerId, downloadBtnId, hintId, url) {
         if (hint) hint.hidden = true;
         return svg;
     } catch {
+        if (!isCurrent()) return '';
         container.innerHTML = '';
         container.hidden = true;
         if (downloadBtn) downloadBtn.disabled = true;
@@ -112,7 +115,7 @@ export async function refreshShareLink() {
             output.placeholder = 'Link too large — use file share below.';
             if (copyBtn) copyBtn.disabled = true;
             if (nativeBtn) nativeBtn.disabled = true;
-            renderQr('share-qr', 'share-qr-download-btn', 'share-qr-hint', '');
+            await renderQr('share-qr', 'share-qr-download-btn', 'share-qr-hint', '');
             updateLinkMeter(0);
             setStatus(result.reason, true);
             return;
@@ -120,7 +123,15 @@ export async function refreshShareLink() {
         output.value = result.url;
         if (copyBtn) copyBtn.disabled = false;
         if (nativeBtn) nativeBtn.disabled = false;
-        currentLinkQrSvg = renderQr('share-qr', 'share-qr-download-btn', 'share-qr-hint', result.url);
+        const svg = await renderQr(
+            'share-qr',
+            'share-qr-download-btn',
+            'share-qr-hint',
+            result.url,
+            () => token === shareRefreshToken
+        );
+        if (token !== shareRefreshToken) return;
+        currentLinkQrSvg = svg;
         updateLinkMeter(result.url.length);
         setStatus(`Link ready (${result.url.length} chars). Anyone opening it sees the same doc on this site.`);
     } catch {
@@ -143,6 +154,7 @@ async function handleQrDownload(kind) {
     const svg = kind === 'paste' ? currentPasteQrSvg : currentLinkQrSvg;
     if (!svg) return;
     try {
+        const { downloadQrPng } = await import('./qr.js');
         await downloadQrPng(svg, kind === 'paste' ? 'markups-paste-qr.png' : 'markups-share-qr.png');
         toast('QR code downloaded', 'success');
     } catch {
@@ -217,7 +229,7 @@ async function handlePasteUpload(event) {
             output.value = result.url;
             try { output.select(); } catch { /* ignore */ }
         }
-        currentPasteQrSvg = renderQr('share-paste-qr', 'share-paste-qr-download-btn', '', result.url);
+        currentPasteQrSvg = await renderQr('share-paste-qr', 'share-paste-qr-download-btn', '', result.url);
         await copyToClipboard(result.url);
         setStatus(`Public link ready via ${result.provider}. It may expire; do not upload sensitive docs. Link copied.`);
         toast('Public paste link ready', 'success');

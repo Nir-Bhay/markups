@@ -6,4 +6,5 @@
 export * from './linkShare.js';
 export * from './fileShare.js';
 export * from './pasteFallback.js';
-export { buildQrSvg, qrFits, QR_MAX_CHARS } from './qr.js';
+export { buildQrSvg } from './qr.js';
+export { qrFits, QR_MAX_CHARS } from './qrLimits.js';
