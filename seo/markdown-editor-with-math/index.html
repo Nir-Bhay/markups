@@ -1,0 +1,191 @@
+<!--
+  Page: /seo/markdown-editor-with-math
+  Target keyword: "markdown editor with math"
+  Last updated: 2026-12-28
+-->
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index,follow">
+  <title>Markdown Editor with Math Support (KaTeX, Free Online)</title>
+  <meta name="description" content="Write inline and block LaTeX equations in Markdown and see them typeset with KaTeX in a live preview. Free browser editor with HTML, PDF, and Markdown export.">
+  <link rel="canonical" href="https://markups.dev/seo/markdown-editor-with-math">
+  <link rel="stylesheet" href="/css/content-pages.css">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://markups.dev/seo/markdown-editor-with-math">
+  <meta property="og:title" content="Markdown Editor with Math Support (KaTeX, Free Online)">
+  <meta property="og:description" content="Write inline and block LaTeX equations in Markdown and see them typeset with KaTeX in a live preview. Free browser editor with HTML, PDF, and Markdown export.">
+  <meta property="og:image" content="https://markups.dev/image/og-image.png">
+  <meta property="og:site_name" content="Markups">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Markdown Editor with Math Support (KaTeX, Free Online)">
+  <meta name="twitter:description" content="Write inline and block LaTeX equations in Markdown and see them typeset with KaTeX in a live preview. Free browser editor with HTML, PDF, and Markdown export.">
+  <meta name="twitter:image" content="https://markups.dev/image/og-image.png">
+
+  <!-- JSON-LD: Article + FAQPage + BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://markups.dev/seo/markdown-editor-with-math#article",
+      "headline": "Markdown Editor with Math Support (KaTeX)",
+      "description": "Write inline and block LaTeX equations in Markdown and see them typeset with KaTeX in a live preview. Free browser editor with HTML, PDF, and Markdown export.",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": { "@type": "Organization", "name": "Markups Editorial", "url": "https://markups.dev/about" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Markups",
+        "logo": { "@type": "ImageObject", "url": "https://markups.dev/image/og-image.png" }
+      },
+      "mainEntityOfPage": "https://markups.dev/seo/markdown-editor-with-math",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I write math in Markdown?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use $...$ for inline math and put $$ on its own lines around display math. Markups renders both with KaTeX when Math Rendering is on." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Markups support LaTeX math?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, for the LaTeX commands KaTeX supports. Package-specific commands, custom macros, and \\label/\\ref cross-references are not part of KaTeX core." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my equation not rendering?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Check that the closing $ is at the end of the text or followed by whitespace or punctuation, that there is a space before an opening $, that Math Rendering is on under Settings → Preview, and that the formula uses supported commands." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export equations to PDF or HTML?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. HTML export preserves the rendered equations. PDF export is image-based, so equations appear as part of the page image and are not selectable text. Inspect the exported file before sharing." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Markups", "item": "https://markups.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Markdown Editor with Math", "item": "https://markups.dev/seo/markdown-editor-with-math" }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="eyebrow">Guide</div>
+      <h1>undefined</h1>
+      <p class="lede">If your notes or docs include equations, you need a Markdown editor that typesets them instead of showing raw LaTeX. Markups renders inline and block math with KaTeX in its live preview, runs in your browser, and needs no account. This page covers the syntax Markups accepts, how to preview it, and what survives export.</p>
+      <div class="actions">
+        <a class="button primary" href="/">Open the editor →</a>
+        <a class="button" href="/tools">All Markdown tools</a>
+        <a class="button ghost" href="/seo/cheatsheet">Cheatsheet</a>
+      </div>
+      <p class="meta">Route: /seo/markdown-editor-with-math · Last updated: 2026-12-28 · Reading time: ~5 min</p>
+    </header>
+
+    <main class="content">
+      <section class="card">
+        <h2>How math in Markdown works</h2>
+        <p>Core Markdown has no math syntax. Math support comes from a renderer extension — usually KaTeX or MathJax — and the extension decides which delimiters and LaTeX commands work. Markups uses KaTeX through the <code>marked-katex-extension</code> plugin. That means common LaTeX formulas render quickly in the preview, while package-specific commands, custom macros, and cross-references such as <code>\label</code> and <code>\ref</code> are not part of KaTeX core. Keep the <code>.md</code> source and test formulas in the destination renderer if portability matters.</p>
+      </section>
+
+      <section class="card">
+        <h2>How to write math in Markups</h2>
+        <ul>
+        <li><strong>Inline math:</strong> wrap the expression in single dollar signs, for example <code>$E = mc^2$</code>. Put a space before the opening <code>$</code>; a dollar sign glued to the previous word is not treated as math.</li>
+        <li><strong>Display math:</strong> put <code>$$</code> on its own line, the expression on the next line, and a matching <code>$$</code> on the closing line. A single-line <code>$$x = \frac{1}{2}$$</code> also renders as display math.</li>
+        <li><strong>Delimiter rule:</strong> the closing delimiter must sit at the end of the text or be followed by whitespace or punctuation. This is why currency prose such as <code>It costs $5 and $10</code> stays as text in Markups.</li>
+        <li><strong>Toggle:</strong> <strong>Settings → Preview → Math Rendering</strong> is on by default. Turning it off removes the formulas from the preview and does not restore the TeX source there; the source stays in the editor.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Worked example: inline and block equations</h2>
+        <p>Input:</p>
+        <pre><code class="language-markdown"># Quadratic formula
+
+        For $a \neq 0$, the roots are:
+
+        $$
+        x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+        $$
+
+        The sum of the first $n$ integers is:
+
+        $$
+        \sum_{i=1}^{n} i = \frac{n(n+1)}{2}
+        $$
+        </code></pre>
+        <p>What renders: an H1 heading, a sentence with <code>a ≠ 0</code> typeset inline, a centered display equation with a fraction, plus-minus sign, and square root, then a second centered equation with a summation and fraction. In the preview, the equations are KaTeX HTML, not images.</p>
+      </section>
+
+      <section class="card">
+        <h2>What renders well — and what to avoid</h2>
+        <ul>
+        <li><strong>Works well:</strong> fractions (<code>\frac</code>), roots (<code>\sqrt</code>), sums (<code>\sum</code>), integrals (<code>\int</code>), Greek letters, subscripts and superscripts, matrices, <code>aligned</code> blocks, and <code>\text{...}</code> for words inside math.</li>
+        <li><strong>Avoid:</strong> <code>\label</code> and <code>\ref</code> cross-references, package-specific commands that KaTeX does not implement, and custom macros that are not configured in the host page.</li>
+        <li><strong>Errors:</strong> KaTeX renders an error in place of a formula it cannot parse — for example, an unknown command shows in red in the preview. The rest of the document still renders. Reduce the failing formula to the smallest expression that still fails and check the <a href="https://katex.org/docs/supported.html">KaTeX supported functions</a> list.</li>
+        <li><strong>Dollar signs in prose:</strong> escape a literal dollar sign as <code>\$5</code> or put it in a code span when a sentence contains prices.</li>
+        </ul>
+        <p>The <a href="/seo/examples/math">KaTeX math examples</a> page has more copy-paste formulas, and <a href="/blog/math-in-markdown-portability">Math in Markdown: KaTeX syntax and portability</a> compares KaTeX and MathJax delimiters.</p>
+      </section>
+
+      <section class="card">
+        <h2>Exporting math-heavy documents</h2>
+        <ul>
+        <li><strong>HTML:</strong> a standalone <code>.html</code> file built from the rendered preview; rendered equations are preserved. See <a href="/seo/markdown-to-html">Markdown to HTML</a>.</li>
+        <li><strong>PDF:</strong> an image-based picture of the preview, so equations are part of the page image and are not selectable text. See <a href="/seo/markdown-to-pdf">Markdown to PDF</a>.</li>
+        <li><strong>Word (<code>.doc</code>):</strong> Word-compatible HTML saved as <code>.doc</code>, not native <code>.docx</code>; check how Word renders the equations. See <a href="/seo/markdown-to-docx">Markdown to Word</a>.</li>
+        <li><strong>Markdown:</strong> keeps the LaTeX source, which is the most portable copy.</li>
+        </ul>
+        <p>Inspect exported files before sharing, especially long equations near page breaks. The <a href="/seo/compatibility-lab">Compatibility Lab</a> includes a math block you can use to test the whole pipeline.</p>
+      </section>
+
+      <section class="card">
+        <h2>Math in Markdown vs a full LaTeX workflow</h2>
+        <p>Markdown plus KaTeX is a good fit for lecture notes, lab reports, engineering docs, data-science write-ups, and blog posts where equations sit next to prose. It is not a replacement for a full LaTeX thesis pipeline: there is no bibliography system, theorem environment, or cross-reference engine built in. If you need those, write in LaTeX or use a tool that supports them, and keep Markdown for notes and drafts.</p>
+        <p>For more, see the <a href="/seo/cheatsheet">Markdown cheatsheet</a>, the <a href="/markdown-guide">Markdown guide</a>, and the <a href="/seo/online-markdown-editor">online Markdown editor</a>. If your documents also include diagrams, see the <a href="/seo/markdown-editor-with-mermaid">Markdown editor with Mermaid</a> page.</p>
+      </section>
+
+      <section class="card">
+        <h2>FAQ</h2>
+        <h3>How do I write math in Markdown?</h3>
+        <p>Use <code>$...$</code> for inline math and put <code>$$</code> on its own lines around display math. Markups renders both with KaTeX when Math Rendering is on.</p>
+        <h3>Does Markups support LaTeX math?</h3>
+        <p>Yes, for the LaTeX commands KaTeX supports. Package-specific commands, custom macros, and <code>\label</code>/<code>\ref</code> cross-references are not part of KaTeX core.</p>
+        <h3>Why is my equation not rendering?</h3>
+        <p>Check that the closing <code>$</code> is at the end of the text or followed by whitespace or punctuation, that there is a space before an opening <code>$</code>, that Math Rendering is on under Settings → Preview, and that the formula uses supported commands.</p>
+        <h3>Can I export equations to PDF or HTML?</h3>
+        <p>Yes. HTML export preserves the rendered equations. PDF export is image-based, so equations appear as part of the page image and are not selectable text. Inspect the exported file before sharing.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a href="/tools">All Markdown tools</a>
+      <a href="/seo/cheatsheet">Cheatsheet</a>
+      <a href="/markdown-guide">Markdown guide</a>
+      <a href="/about">About</a>
+      <a href="/editorial-policy">Editorial policy</a>
+    </footer>
+  </div>
+</body>
+
+</html>
