@@ -13,6 +13,9 @@
   <title>Markdown to Text: Convert Markdown to Plain Text (.txt)</title>
   <meta name="description" content="Convert Markdown to plain text in your browser. See how Markups' Text export handles headings, links, lists, code, tables, and word wrap, then download a .txt.">
   <link rel="canonical" href="https://markups.dev/seo/markdown-to-text">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/content-pages.css">
 
   <!-- Open Graph -->
@@ -87,7 +90,7 @@
   </script>
 </head>
 
-<body>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
   <div class="page-shell">
     <header class="hero">
       <div class="eyebrow">Guide</div>
@@ -101,7 +104,7 @@
       <p class="meta">Route: /seo/markdown-to-text · Last updated: 2026-12-28 · Reading time: ~5 min</p>
     </header>
 
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
       <section class="card">
         <h2>What &quot;Markdown to text&quot; means</h2>
         <p>Converting Markdown to text means removing the formatting syntax — <code>#</code> headings, <code>**</code> emphasis, link brackets, table pipes, and code fences — while keeping the words and structure readable in a plain-text context. It is different from converting Markdown to HTML: HTML keeps formatting for a browser, while plain text is for places that show raw characters.</p>
@@ -183,7 +186,7 @@
       <section class="card">
         <h2>Worked example: Markdown in, plain text out</h2>
         <p>Input:</p>
-        <pre><code class="language-markdown"># Release checklist
+        <pre tabindex="0"><code class="language-markdown"># Release checklist
 
         Ship **v2.1** with *no* regressions. See [the runbook](https://markups.dev/docs/runbook).
 
@@ -210,7 +213,7 @@
         ![Architecture diagram](arch.png)
         </code></pre>
         <p>Output with default settings (Word Wrap on, Frontmatter off):</p>
-        <pre><code class="language-text">RELEASE CHECKLIST
+        <pre tabindex="0"><code class="language-text">RELEASE CHECKLIST
 
         Ship v2.1 with no regressions. See the runbook
         (https://markups.dev/docs/runbook).
@@ -242,7 +245,7 @@
         </code></pre>
         <p>Notice what changed: the heading is uppercase, emphasis markers are gone, the link keeps its URL in parentheses, task-list markers stay as <code>[x]</code>/<code>[ ]</code>, numbered-list numbers are dropped, the code block is wrapped in <code>[CODE: js]</code> markers, inline code becomes quoted text, table pipes are spaced, the horizontal rule becomes a line, and the image becomes an alt-text placeholder. The link line wraps at 80 columns because Word Wrap is on.</p>
         <p>With <strong>Include Frontmatter</strong> on, the file starts with a header block like:</p>
-        <pre><code class="language-text">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        <pre tabindex="0"><code class="language-text">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         Document: Release checklist
         Date: 2026-12-28
         Words: 57

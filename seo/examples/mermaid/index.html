@@ -15,6 +15,9 @@
   <meta name="description"
     content="Copy-paste Mermaid diagram examples for flowcharts, sequence diagrams, Gantt charts, ER diagrams, and class diagrams. Render them live in the Markups editor.">
   <link rel="canonical" href="https://markups.dev/seo/examples/mermaid">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/content-pages.css">
 
   <!-- Open Graph -->
@@ -112,7 +115,7 @@
   </script>
 </head>
 
-<body>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
   <div class="page-shell">
     <header class="hero">
       <div class="eyebrow">SEO / Examples</div>
@@ -128,7 +131,7 @@
       <p class="meta">Route: /seo/examples/mermaid · Last updated: 2026-12-26 · Reading time: ~5 min</p>
     </header>
 
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
       <section class="card">
         <h2>Direct answer</h2>
         <p>Mermaid is useful when you want fast, text-based diagrams for docs, architecture notes, and workflows.
@@ -139,7 +142,7 @@
       <section class="card grid two">
         <div>
           <h2>Flowchart</h2>
-          <pre>```mermaid
+          <pre tabindex="0">```mermaid
 graph TD
   A[Idea] --> B[Draft]
   B --> C[Preview]
@@ -148,7 +151,7 @@ graph TD
         </div>
         <div>
           <h2>Sequence diagram</h2>
-          <pre>```mermaid
+          <pre tabindex="0">```mermaid
 sequenceDiagram
   participant U as User
   participant M as Markups
@@ -160,7 +163,7 @@ sequenceDiagram
 
       <section class="card">
         <h2>Gantt timeline</h2>
-        <pre>```mermaid
+        <pre tabindex="0">```mermaid
 gantt
   title Markdown workflow
   dateFormat  YYYY-MM-DD
@@ -173,7 +176,7 @@ gantt
 
       <section class="card">
         <h2>Entity-Relationship diagram</h2>
-        <pre>```mermaid
+        <pre tabindex="0">```mermaid
 erDiagram
   USER ||--o{ POST : writes
   POST ||--|{ COMMENT : has
@@ -184,7 +187,7 @@ erDiagram
       <section class="card grid two">
         <div>
           <h2>Class diagram</h2>
-          <pre>```mermaid
+          <pre tabindex="0">```mermaid
 classDiagram
   class User {
     +id: int
@@ -201,7 +204,7 @@ classDiagram
         </div>
         <div>
           <h2>State diagram</h2>
-          <pre>```mermaid
+          <pre tabindex="0">```mermaid
 stateDiagram-v2
   [*] --> Draft
   Draft --> Review
@@ -213,7 +216,7 @@ stateDiagram-v2
 
       <section class="card">
         <h2>Pie chart</h2>
-        <pre>```mermaid
+        <pre tabindex="0">```mermaid
 pie showData
   title Documentation effort
   "Drafting"   : 40

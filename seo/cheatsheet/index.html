@@ -15,6 +15,9 @@
   <meta name="description"
     content="A free Markdown cheatsheet covering headings, lists, links, tables, code blocks, Mermaid diagrams, and KaTeX math. Copy examples and try them in the editor.">
   <link rel="canonical" href="https://markups.dev/seo/cheatsheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/content-pages.css">
 
   <!-- Open Graph -->
@@ -112,7 +115,7 @@
   </script>
 </head>
 
-<body>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
   <div class="page-shell">
     <header class="hero">
       <div class="eyebrow">SEO / Tutorial</div>
@@ -128,7 +131,7 @@
       <p class="meta">Route: /seo/cheatsheet · Last updated: 2026-12-26 · Reading time: ~6 min</p>
     </header>
 
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
       <section class="card">
         <h2>Direct answer</h2>
         <p>Markdown is a plain-text format for writing structured documents fast. The most useful patterns are
@@ -138,7 +141,7 @@
 
       <section class="card">
         <h2>Common syntax reference</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0">
           <table>
             <thead>
               <tr>
@@ -217,7 +220,7 @@
         <h2>Lists and tasks</h2>
         <p>Lists are the workhorse of structured writing. Unordered lists use dashes, asterisks, or plus signs.
           Ordered lists use numbers followed by a period. Task lists use square brackets.</p>
-<pre>- Bullet item
+<pre tabindex="0">- Bullet item
 - Another bullet item
   - Nested bullet
 - Final bullet
@@ -236,7 +239,7 @@
       <section class="card">
         <h2>Tables</h2>
         <p>GitHub Flavored Markdown supports pipe-style tables with optional alignment colons.</p>
-<pre>| Column      | Type   | Notes                  |
+<pre tabindex="0">| Column      | Type   | Notes                  |
 |-------------|--------|------------------------|
 | id          | int    | Primary key            |
 | name        | string | Display label          |
@@ -248,27 +251,27 @@
         <div>
           <h2>Useful blocks</h2>
           <h3>Task list</h3>
-          <pre>- [x] Write draft
+          <pre tabindex="0">- [x] Write draft
 - [ ] Review
 - [ ] Export</pre>
           <h3>Quote</h3>
-          <pre>&gt; Write once, preview instantly, export cleanly.</pre>
+          <pre tabindex="0">&gt; Write once, preview instantly, export cleanly.</pre>
           <h3>Footnote-style reference</h3>
-          <pre>Use a link, then add a reference list at the bottom of the document.
+          <pre tabindex="0">Use a link, then add a reference list at the bottom of the document.
 
 [^1]: Source: markups.dev</pre>
         </div>
         <div>
           <h2>Advanced blocks</h2>
           <h3>Mermaid flowchart</h3>
-          <pre>```mermaid
+          <pre tabindex="0">```mermaid
 graph TD
   A[Start] --> B[Write]
   B --> C[Preview]
   C --> D[Export]
 ```</pre>
           <h3>Mermaid sequence</h3>
-          <pre>```mermaid
+          <pre tabindex="0">```mermaid
 sequenceDiagram
   participant U as User
   participant M as Markups
@@ -276,7 +279,7 @@ sequenceDiagram
   M-->>U: Render preview
 ```</pre>
           <h3>Math (inline and block)</h3>
-          <pre>Inline: $E = mc^2$
+          <pre tabindex="0">Inline: $E = mc^2$
 Block:
 $$
 \int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}

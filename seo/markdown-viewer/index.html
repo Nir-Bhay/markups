@@ -13,6 +13,9 @@
   <title>Markdown Viewer Online: Open .md Files in Your Browser</title>
   <meta name="description" content="View Markdown online: open a .md file, paste Markdown, or load a share link, then switch to Preview mode for tables, code, math, and Mermaid. No account.">
   <link rel="canonical" href="https://markups.dev/seo/markdown-viewer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/content-pages.css">
 
   <!-- Open Graph -->
@@ -87,7 +90,7 @@
   </script>
 </head>
 
-<body>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
   <div class="page-shell">
     <header class="hero">
       <div class="eyebrow">Guide</div>
@@ -101,7 +104,7 @@
       <p class="meta">Route: /seo/markdown-viewer · Last updated: 2026-12-28 · Reading time: ~5 min</p>
     </header>
 
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
       <section class="card">
         <h2>What a Markdown viewer does</h2>
         <p>A Markdown viewer turns <code>.md</code> source into a readable page: headings, lists, links, tables, code blocks, and any extensions the renderer supports. Markups is editor-first, but its full-width <strong>Preview</strong> layout hides the source pane. It runs in the browser, is free and open source (MIT), and needs no account.</p>
@@ -135,7 +138,7 @@
       <section class="card">
         <h2>Worked example: raw Markdown to rendered page</h2>
         <p>Paste this into the editor and switch to Preview:</p>
-        <pre><code class="language-markdown"># Sprint review
+        <pre tabindex="0"><code class="language-markdown"># Sprint review
 
         - [x] Demo recorded
         - [ ] Notes published

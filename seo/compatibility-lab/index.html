@@ -7,6 +7,9 @@
   <title>Markdown Compatibility Test: Mermaid, Math, Tables | Markups</title>
   <meta name="description" content="Download a reproducible Markdown test file with Mermaid, KaTeX, tables and code. Learn what to check in a browser preview, HTML, PDF and Word export.">
   <link rel="canonical" href="https://markups.dev/seo/compatibility-lab">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/content-pages.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Markups">
@@ -62,7 +65,7 @@
 }
   </script>
 </head>
-<body>
+<body><a class="skip-link" href="#content">Skip to content</a>
   <div class="page-shell">
     <header class="hero">
       <div class="eyebrow">Open testing / Practical documentation</div>
@@ -75,7 +78,7 @@
       </div>
       <p class="meta">Updated 26 December 2026 · Reproducible example · No registration</p>
     </header>
-    <main class="content" id="content">
+    <main class="content" id="content" tabindex="-1">
       <section class="card">
         <h2>What the fixture covers</h2>
         <p>The same source file exercises a realistic API design note. It intentionally uses a small subset of Markdown so it can be inspected in other editors too.</p>
@@ -92,7 +95,7 @@
         <div>
           <h2>1. Verify the Markdown table</h2>
           <p>After pasting the fixture, check that the preview shows three columns and an aligned numeric column. Also check the task-list checkboxes and code highlighting.</p>
-          <pre>| Field | Type | Required |
+          <pre tabindex="0">| Field | Type | Required |
 | :--- | :--- | :---: |
 | request_id | string | Yes |
 | elapsed_ms | number | Yes |</pre>
@@ -100,7 +103,7 @@
         <div>
           <h2>2. Verify the Mermaid diagram</h2>
           <p>The flowchart should show <strong>Write Markdown → Render preview → Visual check → Export</strong>, with a loop back to editing when changes are needed.</p>
-          <pre>&#96;&#96;&#96;mermaid
+          <pre tabindex="0">&#96;&#96;&#96;mermaid
 flowchart LR
   A[Write Markdown] --&gt; B[Render preview]
   B --&gt; C{Visual check}
@@ -112,7 +115,7 @@ flowchart LR
       <section class="card">
         <h2>3. Verify the KaTeX math</h2>
         <p>Check that the preview typesets an inline fraction and a centered display equation, rather than showing raw dollar signs. If math rendering is turned off, behavior can differ between editors.</p>
-        <pre>Inline: $r = \frac{n_{\mathrm{done}}}{n_{\mathrm{total}}}$
+        <pre tabindex="0">Inline: $r = \frac{n_{\mathrm{done}}}{n_{\mathrm{total}}}$
 
 Display:
 $$

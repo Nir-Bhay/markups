@@ -14,6 +14,9 @@
   <meta name="description"
     content="Markups' Word export saves Word-compatible HTML as a .doc file, not native DOCX. What it contains, how to open it, and how to get real .docx.">
   <link rel="canonical" href="https://markups.dev/seo/markdown-to-docx">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/content-pages.css">
 
   <!-- Open Graph -->
@@ -90,7 +93,7 @@
   </script>
 </head>
 
-<body>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
   <div class="page-shell">
     <header class="hero">
       <div class="eyebrow">Export guide</div>
@@ -104,7 +107,7 @@
       <p class="meta">Route: /seo/markdown-to-docx · Last updated: 2026-12-26 · Reading time: ~5 min</p>
     </header>
 
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
       <section class="card">
         <h2>What the Word button actually saves</h2>
         <p>The Word export in Markups writes an HTML document with a <code>.doc</code> file extension. Word-compatible software such as Microsoft Word or LibreOffice can open it, but the file is HTML inside, not an OOXML package. It does not contain Word review markup, tracked changes, or native Word styles.</p>
@@ -134,7 +137,7 @@
 
       <section class="card">
         <h2>Markups .doc vs native .docx</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0">
           <table>
             <thead>
               <tr>

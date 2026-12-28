@@ -113,8 +113,8 @@
 </head>
 
 <body class="view-split" data-clarity-mask="True">
-    <section class="crawl-summary">
-        <h1>Free online Markdown editor</h1>
+    <section class="crawl-summary" aria-label="About Markups">
+        <h2>Free online Markdown editor</h2>
         <p>A free online Markdown editor in the browser, with live split preview and no signup.</p>
         <p>PDF export is a picture of the preview. The Word button saves Word-compatible HTML as a .doc file. A mermaid block becomes an SVG after the first paint, not on the first paint. Turning math off removes the formula and does not restore the TeX source.</p>
         <h2>Common questions</h2>
@@ -126,17 +126,19 @@
         <p>A mermaid block becomes an SVG after the first paint, not on the first paint.</p>
         <h3>What happens if math is turned off?</h3>
         <p>Turning math off removes the formula and does not restore the TeX source. YouTube insert is included.</p>
-        <p><a href="/landing">Landing</a></p>
+        <p><a href="/landing" tabindex="-1">Landing</a></p>
     </section>
 
     <!-- Skip Navigation Link (accessibility) -->
-    <a href="#editor" class="skip-nav-link" id="skip-nav-link">Skip to editor</a>
+    <nav class="skip-nav" aria-label="Skip navigation">
+        <a href="#editor" class="skip-nav-link" id="skip-nav-link">Skip to editor</a>
+    </nav>
 
     <!-- ==================== HEADER ==================== -->
     <header class="premium-header" role="banner">
         <!-- Brand -->
-        <a class="header-brand" href="/" aria-label="Markups home" title="Go to Markups home">
-            <div class="brand-logo">M</div>
+        <a class="header-brand" href="/" title="Go to Markups home">
+            <div class="brand-logo" aria-hidden="true">M</div>
             <h1 class="brand-name">Markups</h1>
         </a>
 
@@ -315,7 +317,7 @@
             <!-- View Mode Toggle -->
             <div class="view-mode-toggle" role="group" aria-label="View mode">
                 <button class="view-mode-btn" id="view-code" data-view="editor" title="Editor only"
-                    aria-label="Editor only">Write</button>
+                    aria-label="Write (editor only)">Write</button>
                 <button class="view-mode-btn active" id="view-split" data-view="split" title="Split view"
                     aria-label="Split view">Split</button>
                 <button class="view-mode-btn" id="view-preview" data-view="preview" title="Preview only"
@@ -421,6 +423,7 @@
     </header>
 
     <!-- ==================== TOOLBAR ==================== -->
+    <section class="toolbar-region" aria-label="Formatting toolbar">
     <div class="premium-toolbar" id="toolbar" role="toolbar" aria-orientation="horizontal"
         aria-label="Formatting toolbar">
         <!-- History -->
@@ -486,11 +489,11 @@
         <!-- Headings -->
         <div class="toolbar-group" data-toolbar-id="headings">
             <button class="toolbar-btn toolbar-btn-text" id="toolbar-h1" title="Heading 1"
-                aria-label="Heading 1">H1</button>
+                aria-label="H1 heading">H1</button>
             <button class="toolbar-btn toolbar-btn-text" id="toolbar-h2" title="Heading 2"
-                aria-label="Heading 2">H2</button>
+                aria-label="H2 heading">H2</button>
             <button class="toolbar-btn toolbar-btn-text" id="toolbar-h3" title="Heading 3"
-                aria-label="Heading 3">H3</button>
+                aria-label="H3 heading">H3</button>
         </div>
 
         <span class="toolbar-divider"></span>
@@ -816,7 +819,7 @@
             </div>
             <div class="toolbar-customize-list" data-toolbar-customize-list></div>
         </div>
-    </div>
+    </div></section>
 
     <!-- Hidden toolbar host for shared advanced popover styles -->
     <div id="enhanced-toolbar" hidden aria-hidden="true" style="display:none;"></div>
@@ -905,7 +908,7 @@
         <!-- Editor Pane -->
         <section class="editor-pane" id="edit">
             <div class="editor-wrapper" id="editor-wrapper">
-                <div id="editor"></div>
+                <div id="editor" tabindex="-1"></div>
             </div>
         </section>
 
@@ -997,7 +1000,7 @@
         <div class="status-spacer"></div>
 
         <button class="status-item status-btn" id="word-wrap-toggle" title="Toggle Word Wrap"
-            aria-label="Toggle Word Wrap">
+            aria-label="Wrap: On — toggle word wrap">
             <span>Wrap: On</span>
         </button>
         <div class="status-divider"></div>

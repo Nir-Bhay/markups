@@ -13,6 +13,9 @@
   <title>Markdown Editor with Math Support (KaTeX, Free Online)</title>
   <meta name="description" content="Write inline and block LaTeX equations in Markdown and see them typeset with KaTeX in a live preview. Free browser editor with HTML, PDF, and Markdown export.">
   <link rel="canonical" href="https://markups.dev/seo/markdown-editor-with-math">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/content-pages.css">
 
   <!-- Open Graph -->
@@ -87,7 +90,7 @@
   </script>
 </head>
 
-<body>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
   <div class="page-shell">
     <header class="hero">
       <div class="eyebrow">Guide</div>
@@ -101,7 +104,7 @@
       <p class="meta">Route: /seo/markdown-editor-with-math · Last updated: 2026-12-28 · Reading time: ~5 min</p>
     </header>
 
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
       <section class="card">
         <h2>How math in Markdown works</h2>
         <p>Core Markdown has no math syntax. Math support comes from a renderer extension — usually KaTeX or MathJax — and the extension decides which delimiters and LaTeX commands work. Markups uses KaTeX through the <code>marked-katex-extension</code> plugin. That means common LaTeX formulas render quickly in the preview, while package-specific commands, custom macros, and cross-references such as <code>\label</code> and <code>\ref</code> are not part of KaTeX core. Keep the <code>.md</code> source and test formulas in the destination renderer if portability matters.</p>
@@ -120,7 +123,7 @@
       <section class="card">
         <h2>Worked example: inline and block equations</h2>
         <p>Input:</p>
-        <pre><code class="language-markdown"># Quadratic formula
+        <pre tabindex="0"><code class="language-markdown"># Quadratic formula
 
         For $a \neq 0$, the roots are:
 

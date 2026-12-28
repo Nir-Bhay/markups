@@ -15,6 +15,9 @@
   <meta name="description"
     content="Copy-paste KaTeX math examples for inline and block equations. Render LaTeX math live in the Markups editor and export to PDF, HTML, or Markdown.">
   <link rel="canonical" href="https://markups.dev/seo/examples/math">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/content-pages.css">
 
   <!-- Open Graph -->
@@ -112,7 +115,7 @@
   </script>
 </head>
 
-<body>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
   <div class="page-shell">
     <header class="hero">
       <div class="eyebrow">SEO / Examples</div>
@@ -128,7 +131,7 @@
       <p class="meta">Route: /seo/examples/math · Last updated: 2026-12-26 · Reading time: ~5 min</p>
     </header>
 
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
       <section class="card">
         <h2>Direct answer</h2>
         <p>KaTeX is the fastest way to render math in markdown documents. It works well for formulas, fractions,
@@ -140,7 +143,7 @@
       <section class="card grid two">
         <div>
           <h2>Inline examples</h2>
-          <pre>Energy equation: $E = mc^2$
+          <pre tabindex="0">Energy equation: $E = mc^2$
 Quadratic formula: $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$
 Probability: $P(A \mid B)$
 Derivative: $\frac{d}{dx} f(x)$
@@ -148,7 +151,7 @@ Integral: $\int_0^1 x^2 \, dx$</pre>
         </div>
         <div>
           <h2>Block examples</h2>
-          <pre>$$
+          <pre tabindex="0">$$
 \frac{d}{dx} e^x = e^x
 $$
 
@@ -164,7 +167,7 @@ $$</pre>
 
       <section class="card">
         <h2>Physics and linear algebra</h2>
-        <pre>$$
+        <pre tabindex="0">$$
 \nabla \cdot \vec{E} = \frac{\rho}{\varepsilon_0}
 $$
 

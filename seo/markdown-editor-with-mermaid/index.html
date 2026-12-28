@@ -13,6 +13,9 @@
   <title>Markdown Editor with Mermaid Diagrams (Free, No Signup)</title>
   <meta name="description" content="Write Mermaid diagrams in Markdown fenced blocks and see them render live. Free browser editor for flowcharts, sequence, Gantt, ER, and state diagrams.">
   <link rel="canonical" href="https://markups.dev/seo/markdown-editor-with-mermaid">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/content-pages.css">
 
   <!-- Open Graph -->
@@ -87,7 +90,7 @@
   </script>
 </head>
 
-<body>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
   <div class="page-shell">
     <header class="hero">
       <div class="eyebrow">Guide</div>
@@ -101,7 +104,7 @@
       <p class="meta">Route: /seo/markdown-editor-with-mermaid · Last updated: 2026-12-28 · Reading time: ~5 min</p>
     </header>
 
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
       <section class="card">
         <h2>How Mermaid works in Markdown</h2>
         <p>Mermaid is a text-to-diagram syntax. You write the diagram as plain text inside a fenced code block tagged <code>mermaid</code>, and a renderer that supports Mermaid turns that block into an SVG diagram. A Markdown viewer without Mermaid support shows the same block as code, which is why keeping the fence in the <code>.md</code> source matters: the diagram stays editable, diffable, and versionable alongside the rest of the document.</p>
@@ -121,7 +124,7 @@
       <section class="card">
         <h2>Worked example: a flowchart from fence to diagram</h2>
         <p>Input:</p>
-        <pre><code class="language-markdown"># Deploy pipeline
+        <pre tabindex="0"><code class="language-markdown"># Deploy pipeline
 
         ```mermaid
         graph LR
@@ -133,7 +136,7 @@
         </code></pre>
         <p>What renders: an H1 heading followed by a left-to-right flowchart. <code>Draft</code> and <code>Review</code> are rectangular nodes, <code>Approved?</code> is a diamond decision node, the <code>Yes</code> edge leads to <code>Publish</code>, and the <code>No</code> edge loops back to <code>Draft</code>. The diagram is an SVG in the preview, not an image file you have to manage.</p>
         <p>A sequence diagram uses the same fence:</p>
-        <pre><code class="language-markdown">```mermaid
+        <pre tabindex="0"><code class="language-markdown">```mermaid
         sequenceDiagram
           participant U as User
           participant M as Markups

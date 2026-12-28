@@ -2946,10 +2946,10 @@ const reset = () => {
     showToast('Editor reset to default content', 'info');
 };
 
-const presetValue = (value) => {
+const presetValue = (value, { focus = true } = {}) => {
     editor?.setValue(value);
     editor?.revealPosition({ lineNumber: 1, column: 1 });
-    editor?.focus();
+    if (focus) editor?.focus();
     hasEdited = false;
     setHasEdited(false);
 };
@@ -7643,6 +7643,7 @@ const setupWordWrapToggle = () => {
         isWrapped = !isWrapped;
         editor?.updateOptions({ wordWrap: isWrapped ? 'on' : 'off' });
         btn.querySelector('span').textContent = isWrapped ? 'Wrap: On' : 'Wrap: Off';
+        btn.setAttribute('aria-label', (isWrapped ? 'Wrap: On' : 'Wrap: Off') + ' — toggle word wrap');
         showToast(isWrapped ? 'Word wrap enabled' : 'Word wrap disabled', 'info', 1000);
     });
 };
@@ -8122,9 +8123,9 @@ const initializeApp = async () => {
         });
     }
     if (lastContent) {
-        presetValue(lastContent);
+        presetValue(lastContent, { focus: false });
     } else {
-        presetValue(defaultInput);
+        presetValue(defaultInput, { focus: false });
     }
 
     // Initialize UI components
@@ -8292,16 +8293,6 @@ const initializeApp = async () => {
             onMarkdownChange: applyMarkdownFromPreviewEdit
         }))
         .catch((err) => console.warn('Image resize module load error:', err));
-
-    // Auto-focus the editor so users can start typing immediately on load.
-    // Skip on touch devices where the on-screen keyboard would jump up
-    // and steal viewport space.
-    if (editor && !('ontouchstart' in window)) {
-        // Defer focus to next tick so layout settles first
-        setTimeout(() => {
-            try { editor.focus(); } catch (_e) { /* ignore */ }
-        }, 0);
-    }
 
     // Slash commands menu — lazy-loaded after editor init (Sprint 3.3)
     setupSlashCommands();
