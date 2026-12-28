@@ -35,47 +35,80 @@
 
   <!-- JSON-LD: Article + FAQPage -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://markups.dev/seo/cheatsheet#article",
-        "headline": "Markdown Cheatsheet (Free, with Examples)",
-        "description": "A complete markdown cheatsheet with headings, lists, tables, code blocks, Mermaid, and KaTeX math.",
-        "datePublished": "2026-04-26",
-        "dateModified": "2026-12-26",
-        "author": { "@type": "Organization", "name": "Markups", "url": "https://markups.dev" },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Markups",
-          "logo": { "@type": "ImageObject", "url": "https://markups.dev/image/og-image.png" }
-        },
-        "mainEntityOfPage": "https://markups.dev/seo/cheatsheet",
-        "inLanguage": "en"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://markups.dev/seo/cheatsheet#article",
+      "headline": "Markdown Cheatsheet (Free, with Examples)",
+      "description": "A complete markdown cheatsheet with headings, lists, tables, code blocks, Mermaid, and KaTeX math.",
+      "datePublished": "2026-04-26",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Organization",
+        "name": "Markups",
+        "url": "https://markups.dev"
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is the best way to learn markdown?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Use a cheatsheet like this one with copy-pasteable examples, and try them in a live preview editor like Markups. Real-time feedback is the fastest way to internalize the syntax." }
-          },
-          {
-            "@type": "Question",
-            "name": "Is markdown beginner friendly?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Markdown is plain text with a few simple symbols for headings, lists, links, and emphasis. Most people learn the basics in under 30 minutes." }
-          },
-          {
-            "@type": "Question",
-            "name": "Where can I try these markdown examples?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Open the Markups editor at markups.dev to paste the examples from this cheatsheet and see the rendered output in real time." }
+      "publisher": {
+        "@type": "Organization",
+        "name": "Markups",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://markups.dev/image/og-image.png"
+        }
+      },
+      "mainEntityOfPage": "https://markups.dev/seo/cheatsheet",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the best way to learn markdown?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a cheatsheet like this one with copy-pasteable examples, and try them in a live preview editor like Markups. Real-time feedback is the fastest way to internalize the syntax."
           }
-        ]
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "Is markdown beginner friendly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Markdown is plain text with a few simple symbols for headings, lists, links, and emphasis. Most people learn the basics in under 30 minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I try these markdown examples?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open the Markups editor at markups.dev to paste the examples from this cheatsheet and see the rendered output in real time."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Markups",
+          "item": "https://markups.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Markdown Cheatsheet (Free, with Examples)",
+          "item": "https://markups.dev/seo/cheatsheet"
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 
@@ -313,6 +346,7 @@ $$</pre>
     </main>
 
     <footer class="footer">
+      <a href="/tools">All Markdown tools</a>
       <a href="/seo/examples/mermaid">Mermaid examples</a>
       <a href="/seo/examples/math">Math examples</a>
       <a href="/seo/tutorials/markdown-to-pdf">PDF tutorial</a>

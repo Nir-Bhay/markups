@@ -35,57 +35,96 @@
 
   <!-- JSON-LD: Article + FAQPage -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://markups.dev/seo/online-markdown-editor#article",
-        "headline": "Free Online Markdown Editor with Live Preview",
-        "description": "Use a browser-based Markdown editor with live preview, GFM tables and task lists, Mermaid diagrams, KaTeX math, and practical export limits explained.",
-        "datePublished": "2026-04-26",
-        "dateModified": "2026-12-26",
-        "author": { "@type": "Organization", "name": "Markups", "url": "https://markups.dev" },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Markups",
-          "logo": { "@type": "ImageObject", "url": "https://markups.dev/image/og-image.png" }
-        },
-        "mainEntityOfPage": "https://markups.dev/seo/online-markdown-editor",
-        "inLanguage": "en"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://markups.dev/seo/online-markdown-editor#article",
+      "headline": "Free Online Markdown Editor with Live Preview",
+      "description": "Use a browser-based Markdown editor with live preview, GFM tables and task lists, Mermaid diagrams, KaTeX math, and practical export limits explained.",
+      "datePublished": "2026-04-26",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Organization",
+        "name": "Markups",
+        "url": "https://markups.dev"
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is this online markdown editor free?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The hosted editor is free to use and does not require an account." }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need to install anything?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No installation is needed for normal browser use. A first visit needs a network connection; cached later visits may work offline in some conditions, but offline access is not guaranteed." }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I export to PDF and HTML?",
-            "acceptedAnswer": { "@type": "Answer", "text": "The editor exports image-based PDF, standalone HTML, and Markdown. The PDF is a visual export, so text selection and link behavior are not guaranteed." }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it support Mermaid diagrams and KaTeX math?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Markups renders Mermaid diagrams and KaTeX math in its preview; those extensions are not part of core Markdown and may not render the same way in every destination." }
-          },
-          {
-            "@type": "Question",
-            "name": "Is my content private?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Normal editing and autosave store drafts in your browser. If you choose AI Writer, the prompt and selected document context are sent to the provider you configure." }
+      "publisher": {
+        "@type": "Organization",
+        "name": "Markups",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://markups.dev/image/og-image.png"
+        }
+      },
+      "mainEntityOfPage": "https://markups.dev/seo/online-markdown-editor",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this online markdown editor free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The hosted editor is free to use and does not require an account."
           }
-        ]
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to install anything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No installation is needed for normal browser use. A first visit needs a network connection; cached later visits may work offline in some conditions, but offline access is not guaranteed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export to PDF and HTML?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The editor exports image-based PDF, standalone HTML, and Markdown. The PDF is a visual export, so text selection and link behavior are not guaranteed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it support Mermaid diagrams and KaTeX math?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Markups renders Mermaid diagrams and KaTeX math in its preview; those extensions are not part of core Markdown and may not render the same way in every destination."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my content private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Normal editing and autosave store drafts in your browser. If you choose AI Writer, the prompt and selected document context are sent to the provider you configure."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Markups",
+          "item": "https://markups.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free online Markdown editor with live preview",
+          "item": "https://markups.dev/seo/online-markdown-editor"
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 
@@ -224,6 +263,7 @@ A short update for the team.
     </main>
 
     <footer class="footer">
+      <a href="/tools">All Markdown tools</a>
       <a href="/seo/markdown-live-preview-editor">Live preview editor</a>
       <a href="/seo/markdown-to-pdf">Markdown to PDF</a>
       <a href="/seo/markdown-to-html">Markdown to HTML</a>

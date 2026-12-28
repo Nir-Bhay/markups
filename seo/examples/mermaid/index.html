@@ -35,47 +35,80 @@
 
   <!-- JSON-LD: Article + FAQPage -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://markups.dev/seo/examples/mermaid#article",
-        "headline": "Mermaid Diagram Examples (Copy & Paste)",
-        "description": "A library of Mermaid diagram examples that render live inside the Markups markdown editor.",
-        "datePublished": "2026-04-26",
-        "dateModified": "2026-12-26",
-        "author": { "@type": "Organization", "name": "Markups", "url": "https://markups.dev" },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Markups",
-          "logo": { "@type": "ImageObject", "url": "https://markups.dev/image/og-image.png" }
-        },
-        "mainEntityOfPage": "https://markups.dev/seo/examples/mermaid",
-        "inLanguage": "en"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://markups.dev/seo/examples/mermaid#article",
+      "headline": "Mermaid Diagram Examples (Copy & Paste)",
+      "description": "A library of Mermaid diagram examples that render live inside the Markups markdown editor.",
+      "datePublished": "2026-04-26",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Organization",
+        "name": "Markups",
+        "url": "https://markups.dev"
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How do I write a Mermaid diagram in markdown?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Wrap the Mermaid syntax in a fenced code block with the language tag 'mermaid'. Markups renders the diagram in the live preview and in the exported PDF and HTML." }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need JavaScript to write Mermaid?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. You only need a markdown code block with the right syntax. Markups handles the rendering." }
-          },
-          {
-            "@type": "Question",
-            "name": "What diagram types does Mermaid support?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Flowchart, sequence, Gantt, ER, class, state, pie, user journey, and more. Markups supports all of them." }
+      "publisher": {
+        "@type": "Organization",
+        "name": "Markups",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://markups.dev/image/og-image.png"
+        }
+      },
+      "mainEntityOfPage": "https://markups.dev/seo/examples/mermaid",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I write a Mermaid diagram in markdown?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wrap the Mermaid syntax in a fenced code block with the language tag 'mermaid'. Markups renders the diagram in the live preview and in the exported PDF and HTML."
           }
-        ]
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need JavaScript to write Mermaid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You only need a markdown code block with the right syntax. Markups handles the rendering."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What diagram types does Mermaid support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Flowchart, sequence, Gantt, ER, class, state, pie, user journey, and more. Markups supports all of them."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Markups",
+          "item": "https://markups.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mermaid Diagram Examples (Copy & Paste)",
+          "item": "https://markups.dev/seo/examples/mermaid"
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 
@@ -247,6 +280,7 @@ pie showData
     </main>
 
     <footer class="footer">
+      <a href="/tools">All Markdown tools</a>
       <a href="/seo/compatibility-lab">Compatibility Lab</a>
       <a href="/seo/examples/math">Math examples</a>
       <a href="/seo/tutorials/markdown-to-pdf">PDF tutorial</a>

@@ -35,53 +35,103 @@
 
   <!-- JSON-LD: Article + HowTo + FAQPage -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://markups.dev/seo/tutorials/markdown-to-pdf#article",
-        "headline": "Markdown to PDF Tutorial (Step-by-Step)",
-        "description": "A practical tutorial showing how to write, preview, and export markdown to PDF using Markups.",
-        "datePublished": "2026-04-26",
-        "dateModified": "2026-12-26",
-        "author": { "@type": "Organization", "name": "Markups", "url": "https://markups.dev" },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Markups",
-          "logo": { "@type": "ImageObject", "url": "https://markups.dev/image/og-image.png" }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://markups.dev/seo/tutorials/markdown-to-pdf#article",
+      "headline": "Markdown to PDF Tutorial (Step-by-Step)",
+      "description": "A practical tutorial showing how to write, preview, and export markdown to PDF using Markups.",
+      "datePublished": "2026-04-26",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Organization",
+        "name": "Markups",
+        "url": "https://markups.dev"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Markups",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://markups.dev/image/og-image.png"
+        }
+      },
+      "mainEntityOfPage": "https://markups.dev/seo/tutorials/markdown-to-pdf",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to export markdown to PDF with Markups",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Open the editor",
+          "text": "Visit markups.dev and start a new document."
         },
-        "mainEntityOfPage": "https://markups.dev/seo/tutorials/markdown-to-pdf",
-        "inLanguage": "en"
-      },
-      {
-        "@type": "HowTo",
-        "name": "How to export markdown to PDF with Markups",
-        "step": [
-          { "@type": "HowToStep", "name": "Open the editor", "text": "Visit markups.dev and start a new document." },
-          { "@type": "HowToStep", "name": "Write the content", "text": "Use headings, lists, tables, code blocks, Mermaid, and KaTeX as needed." },
-          { "@type": "HowToStep", "name": "Preview and refine", "text": "Use the live preview to check layout, diagrams, and equations." },
-          { "@type": "HowToStep", "name": "Export to PDF", "text": "Click export, choose PDF, and download the file." },
-          { "@type": "HowToStep", "name": "Final QA pass", "text": "Open the PDF, scan headings, tables, and diagrams, and share when ready." }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Will my markdown stay editable after export?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The export creates a PDF copy, but your source markdown remains available in the editor." }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use this for reports and notes?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Markups works well for documents that need clean readable output, from internal reports to client deliverables." }
+        {
+          "@type": "HowToStep",
+          "name": "Write the content",
+          "text": "Use headings, lists, tables, code blocks, Mermaid, and KaTeX as needed."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Preview and refine",
+          "text": "Use the live preview to check layout, diagrams, and equations."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Export to PDF",
+          "text": "Click export, choose PDF, and download the file."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Final QA pass",
+          "text": "Open the PDF, scan headings, tables, and diagrams, and share when ready."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Will my markdown stay editable after export?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The export creates a PDF copy, but your source markdown remains available in the editor."
           }
-        ]
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this for reports and notes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Markups works well for documents that need clean readable output, from internal reports to client deliverables."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Markups",
+          "item": "https://markups.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Markdown to PDF Tutorial (Step-by-Step)",
+          "item": "https://markups.dev/seo/tutorials/markdown-to-pdf"
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 
@@ -207,6 +257,7 @@
     </main>
 
     <footer class="footer">
+      <a href="/tools">All Markdown tools</a>
       <a href="/seo/cheatsheet">Cheatsheet</a>
       <a href="/seo/examples/mermaid">Mermaid examples</a>
       <a href="/seo/examples/math">Math examples</a>

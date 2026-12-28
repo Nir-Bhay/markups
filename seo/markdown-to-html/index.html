@@ -35,57 +35,106 @@
 
   <!-- JSON-LD: Article + HowTo + FAQPage -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://markups.dev/seo/markdown-to-html#article",
-        "headline": "How to Convert Markdown to HTML (Free, 2026 Guide)",
-        "description": "Step-by-step guide to converting markdown to clean HTML using Markups, with tips for static sites and CMS publishing.",
-        "datePublished": "2026-04-26",
-        "dateModified": "2026-12-26",
-        "author": { "@type": "Organization", "name": "Markups", "url": "https://markups.dev" },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Markups",
-          "logo": { "@type": "ImageObject", "url": "https://markups.dev/image/og-image.png" }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://markups.dev/seo/markdown-to-html#article",
+      "headline": "How to Convert Markdown to HTML (Free, 2026 Guide)",
+      "description": "Step-by-step guide to converting markdown to clean HTML using Markups, with tips for static sites and CMS publishing.",
+      "datePublished": "2026-04-26",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Organization",
+        "name": "Markups",
+        "url": "https://markups.dev"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Markups",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://markups.dev/image/og-image.png"
+        }
+      },
+      "mainEntityOfPage": "https://markups.dev/seo/markdown-to-html",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to convert markdown to HTML with Markups",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Open the editor",
+          "text": "Visit markups.dev in any modern browser."
         },
-        "mainEntityOfPage": "https://markups.dev/seo/markdown-to-html",
-        "inLanguage": "en"
-      },
-      {
-        "@type": "HowTo",
-        "name": "How to convert markdown to HTML with Markups",
-        "step": [
-          { "@type": "HowToStep", "name": "Open the editor", "text": "Visit markups.dev in any modern browser." },
-          { "@type": "HowToStep", "name": "Author or paste markdown", "text": "Write headings, lists, tables, code, Mermaid, and KaTeX as needed." },
-          { "@type": "HowToStep", "name": "Preview the rendered HTML", "text": "Use the live preview to confirm the output looks right." },
-          { "@type": "HowToStep", "name": "Export to HTML", "text": "Click the export button and choose HTML. A standalone file with embedded styles is downloaded." }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is the markdown to HTML converter free?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Markups is free with no account, no watermark, and no limit on the number of exports." }
-          },
-          {
-            "@type": "Question",
-            "name": "Does the exported HTML include styles and assets?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Markups produces a standalone HTML file with embedded styles so it renders correctly when opened directly or uploaded to a CMS." }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use the HTML output in static site generators?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The HTML is clean and semantic, and works well with Astro, Hugo, Jekyll, Eleventy, and most CMS platforms." }
+        {
+          "@type": "HowToStep",
+          "name": "Author or paste markdown",
+          "text": "Write headings, lists, tables, code, Mermaid, and KaTeX as needed."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Preview the rendered HTML",
+          "text": "Use the live preview to confirm the output looks right."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Export to HTML",
+          "text": "Click the export button and choose HTML. A standalone file with embedded styles is downloaded."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the markdown to HTML converter free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Markups is free with no account, no watermark, and no limit on the number of exports."
           }
-        ]
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the exported HTML include styles and assets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Markups produces a standalone HTML file with embedded styles so it renders correctly when opened directly or uploaded to a CMS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use the HTML output in static site generators?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The HTML is clean and semantic, and works well with Astro, Hugo, Jekyll, Eleventy, and most CMS platforms."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Markups",
+          "item": "https://markups.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Markdown to HTML Converter (Free, Standalone Output)",
+          "item": "https://markups.dev/seo/markdown-to-html"
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 
@@ -228,6 +277,7 @@
     </main>
 
     <footer class="footer">
+      <a href="/tools">All Markdown tools</a>
       <a href="/seo/markdown-to-pdf">Markdown to PDF</a>
       <a href="/seo/compatibility-lab">Compatibility Lab</a>
       <a href="/seo/markdown-live-preview-editor">Live preview editor</a>
