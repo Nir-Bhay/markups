@@ -35,47 +35,80 @@
 
   <!-- JSON-LD: Article + FAQPage -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://markups.dev/seo/markdown-live-preview-editor#article",
-        "headline": "Markdown live preview editor",
-        "description": "A free markdown editor in the browser, with live split preview and no signup.",
-        "datePublished": "2026-04-26",
-        "dateModified": "2026-12-26",
-        "author": { "@type": "Organization", "name": "Markups", "url": "https://markups.dev" },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Markups",
-          "logo": { "@type": "ImageObject", "url": "https://markups.dev/image/og-image.png" }
-        },
-        "mainEntityOfPage": "https://markups.dev/seo/markdown-live-preview-editor",
-        "inLanguage": "en"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://markups.dev/seo/markdown-live-preview-editor#article",
+      "headline": "Markdown live preview editor",
+      "description": "A free markdown editor in the browser, with live split preview and no signup.",
+      "datePublished": "2026-04-26",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Organization",
+        "name": "Markups",
+        "url": "https://markups.dev"
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is a markdown live preview editor?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A markdown live preview editor renders your markdown in real time as you type. It removes the gap between writing and seeing the formatted result, which catches formatting mistakes earlier." }
-          },
-          {
-            "@type": "Question",
-            "name": "Is Markups free?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Markups is 100% free with no account, no watermark, and no limit on the number of documents." }
-          },
-          {
-            "@type": "Question",
-            "name": "Does the live preview support Mermaid and KaTeX?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Mermaid diagrams and KaTeX math are rendered live in the preview pane, matching what the exported PDF or HTML will show." }
+      "publisher": {
+        "@type": "Organization",
+        "name": "Markups",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://markups.dev/image/og-image.png"
+        }
+      },
+      "mainEntityOfPage": "https://markups.dev/seo/markdown-live-preview-editor",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a markdown live preview editor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A markdown live preview editor renders your markdown in real time as you type. It removes the gap between writing and seeing the formatted result, which catches formatting mistakes earlier."
           }
-        ]
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Markups free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Markups is 100% free with no account, no watermark, and no limit on the number of documents."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the live preview support Mermaid and KaTeX?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Mermaid diagrams and KaTeX math are rendered live in the preview pane, matching what the exported PDF or HTML will show."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Markups",
+          "item": "https://markups.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Markdown Live Preview Editor (Free, No Signup)",
+          "item": "https://markups.dev/seo/markdown-live-preview-editor"
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 
@@ -213,6 +246,7 @@
     </main>
 
     <footer class="footer">
+      <a href="/tools">All Markdown tools</a>
       <a href="/seo/online-markdown-editor">Online markdown editor</a>
       <a href="/seo/markdown-to-pdf">Markdown to PDF</a>
       <a href="/seo/markdown-to-html">Markdown to HTML</a>
