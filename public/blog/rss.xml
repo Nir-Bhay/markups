@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Markups Blog — Markdown guides and troubleshooting</title>
+    <link>https://markups.dev/blog</link>
+    <description>Practical Markdown guides: troubleshooting, templates, tables, math, Mermaid, and exports.</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 26 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <atom:link href="https://markups.dev/blog/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Architecture Decision Record Markdown Template</title>
+      <link>https://markups.dev/blog/architecture-decision-records-markdown-template</link>
+      <guid isPermaLink="true">https://markups.dev/blog/architecture-decision-records-markdown-template</guid>
+      <description>Use this concise Markdown ADR template to record an architecture decision, its context, alternatives, status, and trade-offs in a project repository.</description>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>CommonMark vs GFM: Make Markdown Portable</title>
+      <link>https://markups.dev/blog/commonmark-vs-gfm-markdown</link>
+      <guid isPermaLink="true">https://markups.dev/blog/commonmark-vs-gfm-markdown</guid>
+      <description>CommonMark is the core standard; GFM adds tables, task lists, strikethrough, and autolinks. Compare the dialects and write portable Markdown.</description>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>GitHub README Markdown Template for Projects</title>
+      <link>https://markups.dev/blog/github-readme-template</link>
+      <guid isPermaLink="true">https://markups.dev/blog/github-readme-template</guid>
+      <description>A practical GitHub README template that explains what a project does, how to run it, where to get help, and how to contribute.</description>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>A Markdown Changelog Template People Can Read</title>
+      <link>https://markups.dev/blog/markdown-changelog-template</link>
+      <guid isPermaLink="true">https://markups.dev/blog/markdown-changelog-template</guid>
+      <description>A CHANGELOG.md template in Keep a Changelog format: six change categories, Unreleased section, Semantic Versioning, ISO dates, and before/after examples.</description>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Markdown Code Block Not Highlighting? Check Fences</title>
+      <link>https://markups.dev/blog/markdown-code-block-not-highlighting</link>
+      <guid isPermaLink="true">https://markups.dev/blog/markdown-code-block-not-highlighting</guid>
+      <description>Code shown as plain prose and code shown without color are different problems. Check fences, language identifiers, and renderer support with working examples.</description>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Markdown Images Not Showing? Fix Paths and Access</title>
+      <link>https://markups.dev/blog/markdown-images-not-showing</link>
+      <guid isPermaLink="true">https://markups.dev/blog/markdown-images-not-showing</guid>
+      <description>A broken image in Markdown is usually a path or access problem, not syntax. Check relative paths, spaces, letter case, and the actual image response.</description>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Write Useful AGENTS.md Instructions in Markdown</title>
+      <link>https://markups.dev/blog/markdown-instructions-for-coding-agents</link>
+      <guid isPermaLink="true">https://markups.dev/blog/markdown-instructions-for-coding-agents</guid>
+      <description>A practical AGENTS.md template for coding agents: document project context, useful commands, conventions, and boundaries without bloating instructions.</description>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Line Breaks Not Working in Markdown? Fix Them</title>
+      <link>https://markups.dev/blog/markdown-line-breaks-not-working</link>
+      <guid isPermaLink="true">https://markups.dev/blog/markdown-line-breaks-not-working</guid>
+      <description>A single newline in Markdown is a soft break and renderers differ. Learn hard breaks with two spaces or a backslash, and when to use HTML.</description>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Markdown Links Not Working? Fix Paths and Anchors</title>
+      <link>https://markups.dev/blog/markdown-links-not-working</link>
+      <guid isPermaLink="true">https://markups.dev/blog/markdown-links-not-working</guid>
+      <description>Fix broken Markdown links: relative vs root-relative paths, heading anchors, spaces and parentheses in URLs, reference links, and post-publish 404s.</description>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Markdown Meeting Notes Template (Copy &amp; Paste)</title>
+      <link>https://markups.dev/blog/markdown-meeting-notes-template</link>
+      <guid isPermaLink="true">https://markups.dev/blog/markdown-meeting-notes-template</guid>
+      <description>Copy a practical Markdown meeting-notes template that separates discussion, decisions, action owners, due dates, and open questions.</description>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Markdown Nested Lists Breaking? Check Indentation</title>
+      <link>https://markups.dev/blog/markdown-nested-lists-indentation</link>
+      <guid isPermaLink="true">https://markups.dev/blog/markdown-nested-lists-indentation</guid>
+      <description>Nested Markdown lists break when indentation does not match the parent item's content column. Learn the marker-width rule for bullets and numbered lists.</description>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Markdown Tables: Alignment and Readable Source</title>
+      <link>https://markups.dev/blog/markdown-table-formatting</link>
+      <guid isPermaLink="true">https://markups.dev/blog/markdown-table-formatting</guid>
+      <description>GFM table syntax with working examples: alignment colons, escaped pipes, inline formatting, readable padded source, and mistakes that break a table.</description>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Markdown Troubleshooting: Fix Broken Formatting</title>
+      <link>https://markups.dev/blog/markdown-troubleshooting</link>
+      <guid isPermaLink="true">https://markups.dev/blog/markdown-troubleshooting</guid>
+      <description>Find the fix for broken Markdown images, links, lists, line breaks, code blocks, tables and diagrams. Diagnose syntax, renderer support and missing assets.</description>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Math in Markdown: KaTeX Syntax and Portability</title>
+      <link>https://markups.dev/blog/math-in-markdown-portability</link>
+      <guid isPermaLink="true">https://markups.dev/blog/math-in-markdown-portability</guid>
+      <description>Write math in Markdown with inline and display delimiters, understand KaTeX vs MathJax, avoid dollar-sign pitfalls, and test in the target renderer.</description>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Mermaid Flowcharts in Markdown: Syntax &amp; Workflow</title>
+      <link>https://markups.dev/blog/mermaid-flowchart-markdown</link>
+      <guid isPermaLink="true">https://markups.dev/blog/mermaid-flowchart-markdown</guid>
+      <description>Write Mermaid flowcharts in Markdown: fenced mermaid blocks, node shapes, edge labels, subgraphs, styling, common syntax errors, and renderer support.</description>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Markdown XSS Prevention: Safe HTML Rendering Guide</title>
+      <link>https://markups.dev/blog/safe-markdown-html-rendering</link>
+      <guid isPermaLink="true">https://markups.dev/blog/safe-markdown-html-rendering</guid>
+      <description>Learn how to prevent XSS when rendering Markdown as HTML. Follow the parse-sanitize-render pipeline, review extensions and URLs, and test browser output.</description>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
