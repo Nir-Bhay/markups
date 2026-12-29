@@ -126,7 +126,14 @@ function schedule() {
 export function setupSpellcheck(editor) {
     if (!editor) return;
     editorRef = editor;
-    editor.onDidChangeModelContent(schedule);
+    let sawInitialChange = false;
+    editor.onDidChangeModelContent((event) => {
+        if (!sawInitialChange) {
+            sawInitialChange = true;
+            if (event?.isFlush) return;
+        }
+        schedule();
+    });
     editor.onDidScrollChange?.(() => {
         if (dictionary) refreshSpellMarkers();
     });
