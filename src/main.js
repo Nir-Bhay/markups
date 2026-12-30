@@ -8112,6 +8112,7 @@ const initializeApp = async () => {
     setupTypewriterButton();
     setupFullscreenButton();
     setupViewButtons();
+    setupImportButton();
 
     const lastContent = loadLastContent();
     await loadImageStore(); // Resolve durable images before the first preview.
@@ -8155,7 +8156,6 @@ const initializeApp = async () => {
     setupDownloadButton();
     setupExportPDFButton();
     setupAdditionalExportButtons();
-    setupImportButton();
     setupImageUpload();
     setupHelpButton();
     setupUpdateNotice();
