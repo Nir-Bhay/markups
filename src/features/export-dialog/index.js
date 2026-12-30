@@ -76,7 +76,8 @@ export function initializeExportDialog({ getMarkdown, getPortableMarkdown = asyn
             const markdown = await getPortableMarkdown(getMarkdown());
             const filename = extension => getFilename(extension);
             if (format === 'pdf') await exportManager.toPDF(markdown, filename('pdf'), {
-                jsPDF: { unit: 'mm', format: document.getElementById('export-paper-size')?.value || 'a4', orientation: document.getElementById('export-orientation')?.value || 'portrait' }
+                format: document.getElementById('export-paper-size')?.value || 'a4',
+                orientation: document.getElementById('export-orientation')?.value || 'portrait'
             });
             else if (format === 'docx') await exportManager.toDocx(markdown, filename('doc'));
             else if (format === 'markdown') await exportManager.toMarkdown(markdown, filename('md'));

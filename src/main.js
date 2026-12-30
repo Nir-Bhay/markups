@@ -16,17 +16,9 @@ let monaco = null;
 const monacoReady = loadMonaco();
 monacoReady.catch(() => {});
 
-// html2pdf / html2canvas / jspdf — lazy-loaded on first export (P3-T1)
-let _html2pdf = null;
+// html2canvas / jspdf — lazy-loaded on first export (P3-T1)
 let _html2canvas = null;
 let _jsPDF = null;
-async function getHtml2Pdf() {
-    if (!_html2pdf) {
-        const mod = await import('html2pdf.js');
-        _html2pdf = mod.default;
-    }
-    return _html2pdf;
-}
 async function getHtml2Canvas() {
     if (!_html2canvas) {
         const mod = await import('html2canvas');
@@ -3636,32 +3628,39 @@ const downloadMarkdown = async () => {
 
 const exportToPDF = async () => {
     showToast('Generating PDF...', 'info', 2000);
+    let workbench = null;
+    const { createExportWorkbench, convertMermaidSvgsToImages, pickExportTimeoutMs, renderWorkbenchToPdf, raceExportJob, destroyExportWorkbench } = await getPdfPrep();
     try {
-        const html2pdf = await getHtml2Pdf();
         const element = document.querySelector('#output');
+        if (!element) throw new Error('Output element not found');
         const filename = getExportFilename('pdf');
-        const options = {
-            margin: [0.75, 0.75, 0.75, 0.75],
-            filename: filename,
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: {
-                scale: 2,
-                useCORS: true,
-                logging: false,
-                letterRendering: true
-            },
-            jsPDF: {
-                unit: 'in',
+        workbench = createExportWorkbench(element, { widthCss: '7in' });
+        const svgStats = await convertMermaidSvgsToImages(workbench);
+        if (svgStats.skipped > 0 && svgStats.converted === 0 && svgStats.total > 0) {
+            convertSVGsToImages(workbench);
+        }
+        const [html2canvas, JsPDF] = await Promise.all([getHtml2Canvas(), getJsPDF()]);
+        const contentHeight = Math.max(workbench.scrollHeight, element.scrollHeight || 0);
+        const pdf = await raceExportJob(
+            renderWorkbenchToPdf(workbench, {
+                html2canvas,
+                JsPDF,
                 format: 'letter',
-                orientation: 'portrait'
-            },
-            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
-        };
-
-        await html2pdf().set(options).from(element).save();
+                orientation: 'portrait',
+                margin: [0.75, 0.75, 0.75, 0.75],
+                scale: 2,
+                quality: 0.98,
+                pageNumbers: false
+            }),
+            { timeoutMs: pickExportTimeoutMs(contentHeight), label: 'PDF export' }
+        );
+        destroyExportWorkbench(workbench);
+        workbench = null;
+        pdf.save(filename);
         showToast(`PDF exported: ${filename}`, 'success');
         trackExportCompleted('pdf');
     } catch (_) {
+        destroyExportWorkbench(workbench);
         showToast('Failed to export PDF', 'error');
     }
 };
