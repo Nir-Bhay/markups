@@ -11,12 +11,13 @@ import { eventBus, EVENTS } from '../../utils/eventBus.js';
  * PDF export options
  */
 const DEFAULT_OPTIONS = {
-    margin: 10,
+    margin: [0.394, 0.394, 0.394, 0.394],
     filename: 'document.pdf',
-    image: { type: 'jpeg', quality: 0.98 },
-    html2canvas: { scale: 2, useCORS: true },
-    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+    quality: 0.98,
+    scale: 2,
+    format: 'a4',
+    orientation: 'portrait',
+    pageNumbers: false
 };
 
 /**
@@ -31,27 +32,43 @@ class PDFExporter {
             return PDFExporter.instance;
         }
 
-        this.html2pdf = null;
-        this.loaded = false;
-
         PDFExporter.instance = this;
     }
 
     /**
-     * Load html2pdf library dynamically
-     * @returns {Promise<void>}
+     * Render a container through the shared workbench pipeline
+     * (html2canvas capture, page-by-page jsPDF assembly).
+     * @param {HTMLElement} container - Rendered markdown container
+     * @param {Object} opts - Export options
+     * @returns {Promise<import('jspdf').jsPDF>}
      * @private
      */
-    async _loadLibrary() {
-        if (this.loaded) return;
+    async _renderPdf(container, opts) {
+        const [{ default: html2canvas }, { jsPDF }, prep] = await Promise.all([
+            import('html2canvas'),
+            import('jspdf'),
+            import('./pdfPrep.js')
+        ]);
+        const { createExportWorkbench, convertMermaidSvgsToImages, destroyExportWorkbench, renderWorkbenchToPdf } = prep;
+
+        const widthCss = opts.orientation === 'landscape' ? '277mm' : '190mm';
+        const workbench = createExportWorkbench(container, { widthCss });
 
         try {
-            const module = await import('html2pdf.js');
-            this.html2pdf = module.default;
-            this.loaded = true;
-        } catch (error) {
-            console.error('Failed to load html2pdf:', error);
-            throw new Error('PDF export library not available', { cause: error });
+            await convertMermaidSvgsToImages(workbench);
+
+            return await renderWorkbenchToPdf(workbench, {
+                html2canvas,
+                JsPDF: jsPDF,
+                format: opts.format,
+                orientation: opts.orientation,
+                margin: opts.margin,
+                scale: opts.scale,
+                quality: opts.quality,
+                pageNumbers: opts.pageNumbers
+            });
+        } finally {
+            destroyExportWorkbench(workbench);
         }
     }
 
@@ -62,8 +79,6 @@ class PDFExporter {
      * @returns {Promise<Blob>} PDF blob
      */
     async export(markdown, options = {}) {
-        await this._loadLibrary();
-
         const opts = { ...DEFAULT_OPTIONS, ...options };
 
         // Parse markdown to HTML
@@ -90,10 +105,8 @@ class PDFExporter {
         try {
             eventBus.emit(EVENTS.EXPORT_STARTED, { type: 'pdf' });
 
-            const pdfBlob = await this.html2pdf()
-                .set(opts)
-                .from(container)
-                .outputPdf('blob');
+            const pdf = await this._renderPdf(container, opts);
+            const pdfBlob = pdf.output('blob');
 
             eventBus.emit(EVENTS.EXPORT_COMPLETED, { type: 'pdf' });
 
@@ -111,8 +124,6 @@ class PDFExporter {
      * @param {Object} options - Export options
      */
     async exportAndDownload(markdown, filename = 'document.pdf', options = {}) {
-        await this._loadLibrary();
-
         const opts = { ...DEFAULT_OPTIONS, ...options, filename };
 
         // Parse markdown to HTML
@@ -136,10 +147,8 @@ class PDFExporter {
         try {
             eventBus.emit(EVENTS.EXPORT_STARTED, { type: 'pdf', filename });
 
-            await this.html2pdf()
-                .set(opts)
-                .from(container)
-                .save();
+            const pdf = await this._renderPdf(container, opts);
+            pdf.save(filename);
 
             eventBus.emit(EVENTS.EXPORT_COMPLETED, { type: 'pdf', filename });
         } finally {
