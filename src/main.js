@@ -1213,7 +1213,13 @@ const setupEditor = () => {
         }
         const value = editor?.getValue();
         if (!isApplyingPreviewEdit) {
-            debouncedConvert(value);  // Use debounced version for performance
+            if (initialPreviewMarkdown !== null && value === initialPreviewMarkdown) {
+                initialPreviewMarkdown = null;
+                scrollSync.scheduleRebuildAnchors();
+            } else {
+                initialPreviewMarkdown = null;
+                debouncedConvert(value);  // Use debounced version for performance
+            }
         }
         debouncedSaveCurrentDoc();
         updateStats(value);
@@ -2276,6 +2282,7 @@ const highlightText = () => {
 
 // Convert generation token — drops stale RAF/deferred work when typing continues
 let _convertToken = 0;
+let initialPreviewMarkdown = null;
 
 /**
  * Walk markdown and return start line (1-based) + type for each top-level block.
@@ -8106,12 +8113,19 @@ const initializeApp = async () => {
     setupFullscreenButton();
     setupViewButtons();
 
+    const lastContent = loadLastContent();
+    await loadImageStore(); // Resolve durable images before the first preview.
+    // Paint the preview before Monaco arrives so the first contentful paint
+    // and LCP do not wait on the editor bundle. The editor's setValue below
+    // skips re-rendering when the markdown is unchanged.
+    const initialMarkdown = lastContent || defaultInput;
+    initialPreviewMarkdown = initialMarkdown;
+    convert(initialMarkdown);
+
     monaco = await monacoReady;
     // Define custom Monaco themes first
     defineCustomThemes();
 
-    const lastContent = loadLastContent();
-    await loadImageStore(); // Resolve durable images before the first preview.
     editor = setupEditor();
     setupSpellcheck(editor);
     // Flush any actions queued before the editor was ready (EDITOR_READY)
