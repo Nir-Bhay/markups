@@ -1,13 +1,13 @@
 # Markups
 
-Free browser Markdown editor with a live preview. The editor is Monaco. Parsing, sanitizing, KaTeX, PDF export, and saving all run in the page. A fence tagged `mermaid` is drawn after that first paint, when Settings → Preview → Mermaid Diagrams is on. There is no account and no paywall on [markups.dev](https://markups.dev/).
+Free browser Markdown editor with a live preview, built on Monaco. Parsing, sanitizing, KaTeX, PDF export, and saving all run in the page. A fence tagged `mermaid` is drawn after that first paint, when Settings → Preview → Mermaid Diagrams is on. There is no account and no paywall on [markups.dev](https://markups.dev/).
 
 - **Try the editor:** [Open Markups in your browser](https://markups.dev/)
 - **Learn Markdown:** [Complete guide](https://markups.dev/markdown-guide) · [Troubleshooting](https://markups.dev/blog/markdown-troubleshooting)
 - **Source:** [https://github.com/Nir-Bhay/markups](https://github.com/Nir-Bhay/markups)
 - **License:** [MIT](LICENSE)
 
-The production build uses `src/main.js`. `src/app.js` is a second boot path used only with `--mode modular`. Detailed implementation observations below include historical checks and may lag newer releases; see dated release evidence under `docs/` for validation scope. Optional cloud/provider features require separate configuration and acceptance.
+The production build uses `src/main.js`. `--mode modular` swaps the entry to `src/main.modular.js`, which delegates lifecycle work to `src/app.js`. Detailed implementation observations below include historical checks and may lag newer releases; see dated release evidence under `docs/` for validation scope. Optional cloud/provider features require separate configuration and acceptance.
 
 ## What it is for
 
@@ -49,14 +49,14 @@ Other controls that are on the page and wired in `src/main.js`:
 - **Templates** modal and a **snippets** menu.
 - **Check Markdown** opens the lint panel.
 - **Writing goals** (a daily word target) and **Document statistics**. The status bar shows word count, character count, and a reading-time estimate.
-- **Version history** keeps up to 20 snapshots in localStorage and writes one at most every 60 seconds (`src/features/version-history/index.js`).
+- **Version history** keeps up to 20 snapshots per note in IndexedDB (`note_versions` in `markups_db`) and writes one at most every 60 seconds (`src/features/version-history/index.js`).
 - **Document Mode** (the toolbar marks it Beta) turns the preview into an editable surface and writes the result back into the Monaco buffer.
 - **Import** opens one dialog with three inputs: a local file, a pasted Markups share link (`#s=…`, decoded offline), or an `http(s)` URL. URL import refuses anything over 5 MB (`src/features/import/dialog.js`).
 
 
 Focus mode hides the surrounding chrome and keeps a small dock for zoom and exit (`src/features/focus/index.js`). Escape leaves focus mode when it is on. Typewriter mode keeps the caret line centered while you type (`src/features/typewriter/index.js`). Fullscreen calls `requestFullscreen` on `document.documentElement` and drops the fullscreen class when the browser leaves fullscreen, including when the user presses Escape.
 
-The status bar is updated on every editor change by `updateStats`. Word count strips fenced code, inline code, and the URL part of Markdown links, then splits on whitespace. Character count is the raw length of the buffer. Reading time is `ceil(words / 200)`, from `READING_SPEED_WPM` in `src/config/app.config.js`. The statistics modal also shows paragraphs, an approximate sentence count, and a heading count from the same function.
+The status bar is updated on every editor change by `updateStats`. Word count strips fenced code, inline code, and the URL part of Markdown links, then splits on whitespace. Character count is the raw length of the buffer. Reading time is `ceil(words / 200)`, from `READING_SPEED_WPM` in `src/config/app.config.js`. The statistics modal also shows paragraphs, an approximate sentence count, and a heading count.
 
 **Check Markdown** runs only while its panel is open, and again one second after you type if the panel is still open. `runLinter` in `src/main.js` flags trailing spaces (except a trailing double space, which is a Markdown line break), consecutive blank lines, hard tabs, a missing space after `#`, extra spaces after `#`, and a heading that is not preceded by a blank line. Those are the rules on the hosted page. The separate rule list in `src/features/linter/index.js` is not what this button calls.
 
@@ -67,18 +67,18 @@ Pasted images are kept in a `Map` and mirrored to localStorage key `image_store`
 Typing calls `debouncedConvert`, which waits 300 ms and then runs `convert()`.
 
 1. Image references stored in the browser are turned back into URLs, and image-attribute suffixes plus video-attribute blocks are stripped so they do not show up as raw text.
-2. `marked.parse` runs. Marked 15 is left on its default `gfm: true`, so tables, strikethrough, task lists, and autolinks are parsed. This file also registers `marked-alert` (GitHub-style callouts), `marked-emoji` (with the `gemoji` name list), `marked-highlight` (Prism), and `marked-katex-extension`. `marked-footnote` is registered as well. On 3 October 2026 the preview showed the footnote marker and did not show the definition at the end, so this README does not treat footnotes as rendered. Heading ids are allocated in a custom renderer so the table of contents can link to them.
+2. `marked.parse` runs. Marked 18 is left on its default `gfm: true`, so tables, strikethrough, task lists, and autolinks are parsed. This file also registers `marked-alert` (GitHub-style callouts), `marked-emoji` (with the generated `gemoji` name map), `marked-highlight` (Prism), and `marked-katex-extension`. `marked-footnote` is registered as well: a `[^1]` marker renders as a superscript link to a Footnotes section at the end of the preview (checked against the installed marked 18 and marked-footnote renderer output). Heading ids are allocated in a custom renderer so the table of contents can link to them.
 3. The HTML goes through `sanitizePreviewHtml` in `src/utils/sanitize.js`, which calls DOMPurify. The preview profile forbids `script`, `iframe`, `video`, `audio`, and similar tags. A raw `<iframe>` or `<video>` in the Markdown does not survive this step.
 4. The result is written to `#output`. Custom CSS from Settings → Preview (`localStorage` key `markups_custom_css`) is injected as a `<style>` inside that node.
 5. If Math Rendering is off, every `.katex` and `.katex-display` node is removed. The TeX source is not put back into the preview; it remains only in the editor.
 6. Recognized video URLs are then turned into players in the DOM (YouTube, Vimeo, and direct video URLs handled by `src/utils/video-embed.js`). That happens after sanitizing, which is why the embed is allowed even though a hand-written `<iframe>` is not.
-7. Mermaid is initialized in `src/main.js` with `startOnLoad: false`, `theme: 'default'`, `suppressErrors: true`, and `securityLevel: 'strict'`. If Mermaid Diagrams is on, a later animation frame (after `#output` has been written) replaces each `pre code.language-mermaid` fence with a `div.mermaid` and calls `mermaid.run` on those nodes. The diagram is not on the first paint. Until `mermaid.run` finishes, that node is the `.mermaid` box in `public/css/premium-ui.css` (background `--bg-secondary`, padding). On 3 October 2026, with the toggle on, a fence tagged `mermaid` finished as an SVG flowchart with nodes A and B. If the toggle is off, those fences stay as code blocks. If a `.mermaid` node's text later matches "Syntax error in text" or "Parse error on line", `normalizeMermaidPreviewErrors` replaces that node with a short note. That error branch was not what the live check showed.
+7. Mermaid is initialized in `src/main.js` with `startOnLoad: false`, a `theme` that follows the light/dark UI (`default` or `dark`), `suppressErrors: true`, and `securityLevel: 'strict'`. If Mermaid Diagrams is on, a later animation frame (after `#output` has been written) replaces each `pre code.language-mermaid` fence with a `div.mermaid` and calls `mermaid.run` on those nodes. The diagram is not on the first paint. Until `mermaid.run` finishes, that node is the `.mermaid` box in `public/css/premium-ui.css` (background `--bg-secondary`, padding). On 3 October 2026, with the toggle on, a fence tagged `mermaid` finished as an SVG flowchart with nodes A and B. If the toggle is off, those fences stay as code blocks. If a `.mermaid` node's text later matches "Syntax error in text" or "Parse error on line", `normalizeMermaidPreviewErrors` replaces that node with a short note. That error branch was not what the live check showed.
 
 Both preview toggles live under Settings → Preview and default to on (`src/utils/preview-gates.js`). Syntax highlighting has its own checkbox. Prism grammars are imported explicitly in `src/main.js` (JavaScript, TypeScript, JSX, TSX, Python, JSON, YAML, Bash, SQL, and others). An unknown fence language is left unhighlighted.
 
 ### Math, specifically
 
-`marked.use(markedKatex({ throwOnError: false, output: 'html' }))` is the renderer. The installed `marked-katex-extension` treats inline math as `$...$` or `$$...$$` on one line, and only when the closing delimiter sits at the end of the text or is followed by whitespace or punctuation. Display math is a `$` or `$$` line, the expression, then a matching closing line. `nonStandard` is not enabled, so a dollar sign glued to surrounding words is less likely to be eaten as math.
+`marked.use(markedKatex({ throwOnError: false, output: 'html' }))` is the renderer. The installed `marked-katex-extension` treats inline math as `$...$` or `$$...$$` on one line, and only when the closing delimiter sits at the end of the text or is followed by whitespace or punctuation. Display math is a `$$` opening line, the expression, then a closing `$$` line. `nonStandard` is not enabled, so a dollar sign glued to surrounding words is less likely to be eaten as math.
 
 ### Table of contents and backlinks
 
@@ -86,7 +86,7 @@ The preview has a right-hand **ON THIS PAGE** sidebar (`#toc-sidebar`) with a cl
 
 **Backlinks** is not in the static HTML. After boot, `src/main.js` lazy-loads `src/features/backlinks/panel.js`, which inserts a toolbar button and a second sidebar titled BACKLINKS. That panel indexes `[[wikilink]]` targets across notes stored in IndexedDB. It starts hidden. The close button adds the class `hidden`.
 
-In preview mode an older rule forced `.toc-sidebar { display: flex !important }`, which beat the hidden class, so the close button appeared to do nothing. The rule that ships now is `body.view-preview .toc-sidebar:not(.hidden)` for the shown state, and `display: none !important` when `.hidden` is set, in both preview and split (`public/css/premium-ui.css`). Backlinks reuses `.toc-sidebar`, so the same close behavior covers both panels. This is the CSS served as `/css/premium-ui.css?v=2.1.1`.
+In preview mode an older rule forced `.toc-sidebar { display: flex !important }`, which beat the hidden class, so the close button appeared to do nothing. The rule that ships now is `body.view-preview .toc-sidebar:not(.hidden)` for the shown state, and `display: none !important` when `.hidden` is set, in both preview and split (`public/css/premium-ui.css`). Backlinks reuses `.toc-sidebar`, so the same close behavior covers both panels. This is the CSS served as `/css/premium-ui.css?v=2.1.4`.
 
 ![Edit, render, sanitize, then Mermaid on a later frame, and autosave](docs/readme/architecture.svg)
 
@@ -102,7 +102,7 @@ There is no Markups account. A note is not sent to a Markups API when you type.
 
 The title follows the first heading unless you have renamed the note by hand (`titleLocked`).
 
-If that localStorage write hits a quota error, the app keeps the five most recent documents and tries to delete the dropped notes from IndexedDB so a reload does not bring them back from the file tree. Export anything you cannot afford to lose. Browser storage can be cleared by the user or by the browser.
+If that localStorage write hits a quota error, nothing is pruned: the notes stay in the IndexedDB database and the app warns that the browser backup could not be updated. Export anything you cannot afford to lose. Browser storage can be cleared by the user or by the browser.
 
 Editor settings use a separate localStorage key, `markdown_editor_settings`.
 
@@ -111,7 +111,7 @@ A service worker (`public/sw.js`) is registered from `/sw.js`, and `public/manif
 ![Drafts stay in IndexedDB and localStorage until you export or share](docs/readme/local-data.svg)
 
 
-Version snapshots are separate from the note row. The version-history module stores at most 20 entries under the namespaced localStorage key for version history, and it will not write a new snapshot more often than every 60 seconds. Restoring a snapshot replaces the editor contents. It is a local undo trail, not a remote history.
+Version snapshots are separate from the note row. The version-history module stores at most 20 entries per note in the IndexedDB `note_versions` table, and it will not write a new snapshot more often than every 60 seconds. Restoring a snapshot replaces the editor contents. It is a local undo trail, not a remote history.
 
 ## Export
 
@@ -174,7 +174,7 @@ Downloaded names come from the note title with `<>:"/\\|?*` removed. An empty ti
 
 ## Keyboard shortcuts that the page actually runs
 
-`setupKeyboardShortcuts` in `src/main.js` listens for these. On macOS it treats Cmd as the modifier (`navigator.platform`); elsewhere it uses Ctrl. Find uses Ctrl or Cmd on either platform.
+These are wired in `src/main.js`: `setupKeyboardShortcuts` plus the search-overlay listeners. On macOS it treats Cmd as the modifier (`navigator.platform`); elsewhere it uses Ctrl. Find uses Ctrl or Cmd on either platform.
 
 | Action | Shortcut | Handler |
 |---|---|---|
@@ -183,6 +183,7 @@ Downloaded names come from the note title with `<>:"/\\|?*` removed. An empty ti
 | Open the import dialog | Ctrl/Cmd+O | `importFile` |
 | Open the export modal | Ctrl/Cmd+Shift+E | `openExportModal` |
 | Toggle the help modal | Ctrl/Cmd+H | shows or hides `#help-modal` |
+| Open the command palette | Ctrl/Cmd+Shift+P | `toggleCommandPalette` |
 | Cycle `vs` / `vs-dark` / `hc-black` | Ctrl/Cmd+D | `applyTheme` |
 | Reset to the welcome sample, after a confirm | Ctrl/Cmd+K | `reset` |
 | Bold | Ctrl/Cmd+B | `insertMarkdown('bold')` |
@@ -208,7 +209,7 @@ Checked 3 October 2026 against each product's own site. "not checked" means the 
 
 ## Runtime dependencies
 
-Each line is a direct `dependencies` entry that the production boot imports. Dev tools (Vite, Vitest, Playwright, ESLint, jsdom) are not required to use the hosted app.
+Each line is a direct `dependencies` entry the production app uses. Dev tools (Vite, Vitest, Playwright, ESLint, jsdom) are not required to use the hosted app.
 
 | Package | Where it is used |
 |---|---|
@@ -217,14 +218,14 @@ Each line is a direct `dependencies` entry that the production boot imports. Dev
 | `marked` | `marked.parse` for the preview. Installed default keeps `gfm: true` |
 | `marked-highlight` | Prism highlighting inside Marked |
 | `marked-alert` | GitHub-style alert blocks |
-| `marked-footnote` | `marked.use(markedFootnote())` in `src/main.js`. Live preview on 3 October 2026 showed the marker, not the definition at the end |
+| `marked-footnote` | `marked.use(markedFootnote())` in `src/main.js` |
 | `marked-emoji` | `:shortcode:` emoji in the preview |
 | `marked-katex-extension` | `marked.use(markedKatex(...))` in `src/main.js` |
 | `katex` | Loaded with `katex/dist/katex.min.css`; the extension calls KaTeX |
 | `mermaid` | `mermaid.run` on `language-mermaid` fences after `#output` is painted, `securityLevel: 'strict'` |
 | `prismjs` | Grammars imported from `src/main.js` for fenced code |
 | `dompurify` | `src/utils/sanitize.js`, applied before `#output` is updated |
-| `gemoji` | Emoji name data in `src/utils/emoji-shortcodes.js` |
+| `gemoji` | Source data for the generated `src/utils/emoji-shortcodes-data.js` map; regenerate with `scripts/generate-emoji-map.mjs` |
 | `github-markdown-css` | Preview stylesheet imported from `src/main.js` |
 | `html2pdf.js` | Lazy-loaded for the PDF button |
 | `html2canvas` | Lazy-loaded for the PNG button, and used inside the PDF path |
@@ -256,7 +257,7 @@ Yes, when the fence is tagged `mermaid` and Settings → Preview → Mermaid Dia
 
 ### Do footnotes render?
 
-No. `marked-footnote` is registered in `src/main.js`. On 3 October 2026 the marker showed and the definition did not appear at the end of the preview.
+Yes. `marked-footnote` is registered in `src/main.js`. The `[^1]` marker becomes a superscript link, and the definitions render in a Footnotes section at the end of the preview.
 
 ### Can I close the table of contents in preview mode?
 
@@ -272,7 +273,7 @@ After the app has loaded once, the service worker can serve the cached shell whe
 
 ## Local development
 
-Node.js 18 or newer (`engines` in `package.json`).
+Node.js 22.22.2+, 24.15+, or 26+ (`engines` in `package.json`).
 
 ```bash
 git clone https://github.com/Nir-Bhay/markups.git
@@ -286,11 +287,11 @@ Vite prints the URL, usually `http://localhost:5173`.
 | Script | What it runs |
 |---|---|
 | `npm run dev` | `vite` |
-| `npm run build` | `vite build` into `dist/` |
+| `npm run build` | prerenders the landing page (`scripts/prerender-landing.mjs`), then `vite build` into `dist/` |
 | `npm run preview` | `vite preview` |
 | `npm test` | `vitest run` |
 | `npm run lint` | `eslint src/` |
-| `npm run test:e2e` | `playwright test` |
+| `npm run test:e2e` | `node scripts/run-e2e.mjs` |
 
 `vercel.json` sets the framework to Vite, the build command to `npm run build`, and the output directory to `dist`. Any static host can serve `dist/` the same way.
 
@@ -306,7 +307,8 @@ markups/
 ├── docs/readme/               # Diagrams in this README
 └── src/
     ├── main.js                # Production boot
-    ├── app.js                 # Modular boot, not the hosted entry
+    ├── main.modular.js        # Modular-mode entry (parity checks)
+    ├── app.js                 # Modular-mode orchestrator, not the hosted entry
     ├── core/                  # Editor service, markdown service, Dexie
     ├── features/              # Explorer, TOC, backlinks, focus, vim, …
     ├── services/              # Export, share, autosave, shortcuts, PWA
