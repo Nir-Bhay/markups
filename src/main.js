@@ -3629,8 +3629,8 @@ const downloadMarkdown = async () => {
 const exportToPDF = async () => {
     showToast('Generating PDF...', 'info', 2000);
     let workbench = null;
+    const { createExportWorkbench, convertMermaidSvgsToImages, pickExportTimeoutMs, renderWorkbenchToPdf, raceExportJob, destroyExportWorkbench } = await getPdfPrep();
     try {
-        const { createExportWorkbench, convertMermaidSvgsToImages, pickExportTimeoutMs, renderWorkbenchToPdf, raceExportJob, destroyExportWorkbench } = await getPdfPrep();
         const element = document.querySelector('#output');
         if (!element) throw new Error('Output element not found');
         const filename = getExportFilename('pdf');
