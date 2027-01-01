@@ -62,35 +62,20 @@ self.MonacoEnvironment = {
 // Syntax highlighting
 import { markedHighlight } from 'marked-highlight';
 import Prism from 'prismjs';
+import { ensurePrismLanguages } from './core/highlight/prism-loader.js';
 
-// Import common language support
-import 'prismjs/components/prism-javascript';
+// Prism core already registers markup (HTML/XML/SVG), css, clike and
+// javascript, which covers the common web-dev fences. The small grammars
+// below round out that eager set; rarer ones (java, c family, go, rust,
+// ruby, php, sql, yaml, docker, ini) load on demand per fence language —
+// see convert() and core/highlight/prism-loader.js.
 import 'prismjs/components/prism-typescript';
 import 'prismjs/components/prism-jsx';
 import 'prismjs/components/prism-tsx';
-import 'prismjs/components/prism-css';
 import 'prismjs/components/prism-python';
-import 'prismjs/components/prism-java';
-import 'prismjs/components/prism-c';
-import 'prismjs/components/prism-cpp';
-import 'prismjs/components/prism-csharp';
-import 'prismjs/components/prism-go';
-import 'prismjs/components/prism-rust';
-import 'prismjs/components/prism-ruby';
-import 'prismjs/components/prism-php';
-import 'prismjs/components/prism-sql';
 import 'prismjs/components/prism-bash';
 import 'prismjs/components/prism-json';
-import 'prismjs/components/prism-yaml';
 import 'prismjs/components/prism-markdown';
-import 'prismjs/components/prism-docker';
-import 'prismjs/components/prism-markup'; // HTML, XML, SVG, MathML (Issue #42)
-// prism-markup-templating defines tokenizePlaceholders / buildPlaceholders,
-// which prism-php and other template grammars require. Loading php without it
-// made markup/xml tokenize throw, so ALL code highlighting fell back to plain
-// text in the preview ("everything black"). (Issue #42)
-import 'prismjs/components/prism-markup-templating';
-import 'prismjs/components/prism-ini'; // INI / .gitconfig section highlighting (Issue #44)
 import 'prismjs/themes/prism-tomorrow.css';
 
 // Issue #42: prism-markup already covers XML; keep explicit aliases for fences.
@@ -2619,6 +2604,16 @@ const convert = async (markdown) => {
         }
         if (token !== _convertToken) return;
     }
+
+    // Rare Prism grammars load on demand before parsing so fenced code for
+    // e.g. ```sql highlights exactly like it did when everything shipped
+    // eagerly; common languages resolve synchronously with no round-trip.
+    try {
+        await ensurePrismLanguages(renderableMarkdown, PRISM_LANG_ALIASES);
+    } catch (error) {
+        console.error('Prism grammar preload failed; affected fences stay plain text:', error);
+    }
+    if (token !== _convertToken) return;
 
     const html = marked.parse(renderableMarkdown);
     const localBlobImageUrls = [...collectReferencedImageIds([markdown])]
