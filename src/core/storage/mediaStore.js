@@ -38,7 +38,8 @@ function mediaRowToBlob(row) {
     if (typeof Blob !== 'undefined' && row?.blob instanceof Blob) return row.blob;
     const data = row?.data;
     if (data instanceof ArrayBuffer || ArrayBuffer.isView(data)) {
-        return new Blob([data], { type: typeof row.mimeType === 'string' ? row.mimeType : 'application/octet-stream' });
+        const mimeType = typeof row.mimeType === 'string' ? row.mimeType : row.type;
+        return new Blob([data], { type: typeof mimeType === 'string' ? mimeType : 'application/octet-stream' });
     }
     return null;
 }
